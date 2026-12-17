@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1320"><meta name="referrer" content="no-referrer">
+<title>地下城堡 2 · 冒险配队助手</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122031'/%3E%3Cpath d='M16 2L20 12 30 16 20 20 16 30 12 20 2 16 12 12Z' fill='%23f3ce8c'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{color-scheme:dark;--ink:#e6edf6;--dim:#9fabbc;--hint:#8797ae;--gold:#efcc8d;--edge:#2a394d;--accent:#82d2c6;--red:#ff9488;--yellow:#efc778;--plate:#131f2f;--ground:#0a1320;background:var(--ground)}
+body{margin:0;color:var(--ink);font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,transparent 140px,#0a1320 306px);min-height:100vh;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:none;border:0;padding:0;transition:color .16s,background-color .16s,border-color .16s}button:disabled{opacity:.4;cursor:default}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}i,svg{display:inline-flex;align-items:center;flex:none}svg{vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font:700 39px/1.29 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:3px;color:#fcf2dd;text-shadow:0 2px 12px #080c1240;margin:5px 0 6px}h2{font-size:17px;font-weight:600;letter-spacing:.6px}h3{font-size:15px}
+.scene{position:absolute;inset:0 0 auto;z-index:-1;height:300px;overflow:hidden;background:#0b1626}.scene svg{position:absolute;top:0;left:50%;width:max(100%,1430px);height:auto;transform:translateX(-50%);max-width:1930px}
+main{width:min(1210px,94%);margin:auto;padding:0 0 20px}
+header{height:174px;display:flex;align-items:flex-start;justify-content:space-between;padding:23px 3px 20px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--gold);font-weight:600;letter-spacing:2px}.brand span{height:11px;width:1px;background:#efd7a65c;margin:0 2px}
+.sub{font-size:14px;color:#c0ccda;letter-spacing:.25px}
+.glass{padding:8px 15px;border:1px solid #a1b3c34d;background:#08142685;color:#e9edf3;border-radius:8px;font-size:13px}.glass:hover,.ghost:hover{background:#243448}
+.sheet{background:var(--plate);border:1px solid var(--edge);border-radius:14px;box-shadow:0 9px 24px #02081222;min-width:0}
+.settings{padding:17px 24px 14px;background:linear-gradient(118deg,#172536fa,#142133f7 80%);border-color:#384960}
+.line,.title,.prefs,.more,.actions,.step,.fieldtop,.dialogtop,.summary,.legend,footer{display:flex;align-items:center}
+.line,.prefs,.fieldtop,.summary,.dialogtop,footer{justify-content:space-between}
+.title{gap:9px}.title i{color:var(--gold)}
+#count{font-size:12px;color:var(--dim);border-left:1px solid #3e5068;padding-left:13px;margin-left:4px;line-height:1.1}
+.plain{color:var(--dim);font-size:13px;min-height:28px}.plain:hover,.plain:focus-visible{color:var(--gold)}
+.plain svg{height:16px;width:16px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:13px 0 18px}
+.fieldtop{gap:5px;align-items:baseline;min-height:26px}
+.fieldtop label{display:inline-flex;align-items:center;gap:7px;color:#d7e0ed;font-weight:500;white-space:nowrap}
+.fieldtop label svg{color:#94adc6}
+.fieldtop span{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:63%}
+.field{min-width:0}
+.step{background:#0b1523;border:1px solid #35465b;border-radius:8px;height:44px;margin-top:3px}
+.step:focus-within{border-color:#d5b277;box-shadow:0 0 0 2px #edc47410}
+.step button{width:43px;height:100%;flex:none;color:#adbdcf;border-radius:7px}.step button:hover{background:#223248;color:white}
+.step input{border:0;outline:none;text-align:center;font:600 20px/1.2 "Segoe UI",sans-serif;min-width:0;width:100%;background:none;color:#f0f2f6;letter-spacing:.5px;appearance:textfield;padding:0}
+.step input:focus-visible{outline:none}
+.field.invalid .step{border-color:var(--red)}#error{color:#ffac9e;font-size:13px;padding:0 0 10px}
+.prefs{gap:16px;border-top:1px solid var(--edge);padding-top:13px;font-size:13px;color:#ccd6e3;flex-wrap:wrap}
+.more{gap:13px}
+ .more{gap:20px}.switch{display:flex;gap:9px;align-items:center;position:relative;cursor:pointer;white-space:nowrap}
+.switch input{position:absolute;left:0;opacity:0}.switch span{display:inline-flex;align-items:center;width:31px;height:18px;background:#4c5969;border-radius:13px;transition:.15s}.switch span:before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s;transform:translateX(3px)}
+.switch input:checked+span{background:#389b8b}.switch input:checked+span:before{transform:translateX(16px)}.switch input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+#manage{border-left:1px solid #364557;padding-left:18px}#nb{color:var(--gold)}
+.workspace{display:grid;grid-template-columns: minmax(304px,29.5%) 1fr;gap:18px;align-items:start;margin-top:18px}
+aside{min-width:0}.board{padding:17px 12px 12px}.board .line{margin:0 8px 14px}.micro{font-size:12px;color:var(--dim)}
+#ranks{display:grid;gap:5px}.ranking{display:grid;grid-template-columns:37px 1fr 14px;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 10px;border-radius:9px;border:1px solid transparent;min-height:69px}
+.ranking+.ranking:not(.active){border-top-color:#293647}.ranking:hover{background:#1c2a3d}.ranking.active{background:linear-gradient(100deg,#40392eaa,#302d2860);border-color:#b49359;box-shadow:inset 3px 0 #deb974}
+.ranking>svg{color:#697d98}.ranking.active>svg{color:var(--gold)}
+.ranknum{font:italic 600 22px/1 Georgia,serif;color:#8ca0b7;text-align:center;letter-spacing:-.5px}
+.ranking:first-child .ranknum,.ranking.active .ranknum{color:var(--gold)}
+.teamname{display:block;font-size:14px;letter-spacing:.12px;font-weight:600}.active .teamname{color:#f5daaa}
+.rankpoints{display:flex;gap:12px;align-items:baseline;line-height:1.4;margin-top:3px;font-size:14px;color:#b5c6d9}.active .rankpoints{color:#efd4a0}
+.diff{font-size:11px;color:#98aabd}.win{color:var(--accent);font-size:11px}
+.tip{margin-top:14px;background:linear-gradient(105deg,#252627,#1a2028);border:1px solid #464139;padding:13px 16px;border-radius:12px;font-size:12.5px;color:#c1c4c8;line-height:1.7}.tip strong{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-weight:600;color:#e4c48c;font-size:14px}
+.details{overflow:hidden;scroll-margin-top:10px}
+.summary{padding:17px 23px 15px;gap:10px;position:relative;background:linear-gradient(110deg,#1a2b40,#162436 84%);border-bottom:1px solid #2b3c51}
+.eyebrow{font-size:13px;color:#b3c2d4;display:flex;align-items:center;gap:10px}.eyebrow b{font-weight:600;font-size:14px;color:var(--gold)}.eyebrow span{padding-left:10px;border-left:1px solid #415067;line-height:1.1}
+.big{font-size:34px;line-height:1.2;font-weight:650;letter-spacing:-.6px;color:#f5d295;margin-top:5px}
+.big small{font-size:.65em}.big em{font-size:12px;letter-spacing:0;font-weight:400;font-style:normal;color:var(--dim);margin-left:10px}
+.primary,.ghost{font-weight:600;min-height:36px;border:1px solid #edcf93;background:#efcd91;color:#27221b;border-radius:7px;padding:7px 15px;font-size:13px;white-space:nowrap}.primary:hover{background:#ffe2aa}
+.ghost{border-color:#3a4a60;background:#1c2a3c;color:#dce6ef}.actions{flex-direction:column;gap:7px}.legend{gap:15px;font-size:12px;color:#b9c4d3}.legend span:before{content:"";width:7px;height:7px;display:inline-block;transform:rotate(45deg);margin-right:7px;background:var(--red)}.legend span+span:before{background:var(--yellow)}
+.row{display:grid;grid-template-columns:1.12fr repeat(4,1fr);align-items:center;column-gap:4px;padding:0 15px}
+.row.labels{min-height:34px;background:#101b2b;font-size:12px;color:var(--dim)}
+.labels span{padding-left:7px}.labels span:first-child{padding-left:9px}.member{min-height:76px;border-bottom:1px solid #263447}.person{display:flex;align-items:center;gap:9px;padding-left:4px}
+.person strong{font-size:15px;font-weight:600;white-space:nowrap}.person small,.gear small{display:block;color:#a1b2c6;font-size:12px;margin-top:3px;font-weight:400}
+.crest{display:flex;flex-shrink:0}.c0{color:#8cbee4}.c1{color:#f2a178}.c2{color:#c2a2ee}.c3{color:#71d4c2}.c4{color:#e08e9f}.c5{color:#eca75a}.c6{color:#f4db8f}
+.gear{display:block;font-weight:500;font-size:14px;text-align:left;padding:8px 7px;border-radius:7px;overflow-wrap:anywhere;line-height:1.42}.gear:hover{background:#29394f}.gear span{display:block}.gear small{color:#94a7be;white-space:nowrap}
+.red{color:var(--red)}.gold{color:var(--yellow)}.slotName{display:none}
+#recipe{padding:13px 22px;background:#122931;color:#aad9cd;line-height:1.65;font-size:13px}.recipeRow{display:flex;align-items:flex-start;gap:9px}.recipeRow svg{margin-top:2px}.recipeRow+.recipeRow{margin-top:5px}
+.explain{display:flex;gap:8px;font-size:12px;color:var(--dim);padding:13px 22px;align-items:flex-start}.explain svg{height:15px;width:15px;margin-top:2px}
+.empty{padding:27px;color:var(--dim);font-size:14px}
+footer{flex-wrap:wrap;color:#8194ad;margin-top:19px;gap:8px 28px;font-size:12px}footer a{display:flex;gap:6px;align-items:center;color:#a5b8cd}footer svg{height:13px;width:13px}
+dialog{border-radius:15px;border:1px solid #42536b;background:#142133;color:var(--ink);width:min(490px,94vw);max-height:90vh;max-height:90dvh;box-shadow:0 24px 80px #0007;padding:0}
+dialog::backdrop{background:#020916b0;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.dialogtop{position:sticky;top:0;z-index:1;padding:15px 21px;border-bottom:1px solid var(--edge);background:#1a2a3d}#close{width:32px;border-radius:5px}#close:hover{background:#354258}#close svg{width:20px;height:20px}
+#modalBody{padding:20px 22px;color:#c1cddb}#modalBody p{margin:0 0 13px}#modalBody h3{color:#f4d9a6;margin-bottom:6px}
+#modalBody b{color:var(--gold)}#modalBody a{display:inline-flex;align-items:center;gap:4px}
+#modalBody table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px}#modalBody :is(td,th){padding:6px 3px;text-align:right;border-bottom:1px solid #2c3d52}#modalBody :is(td,th):first-child{text-align:left}
+#modalBody th{font-weight:400;color:#94a8bf}#modalBody td:last-child{color:var(--ink)}.buttons{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.buttons+.buttons{margin-top:10px}
+.search{display:flex;gap:10px;align-items:center;background:#0c1828;padding:10px 14px;border-radius:7px;color:#acbed2;border:1px solid #344860}.search input{background:none;border:none;outline:none;width:100%;color:var(--ink)}
+.search:focus-within{border-color:var(--gold)}#catalog{margin:10px 0;overflow:auto;max-height:44vh;min-height:100px;overscroll-behavior:contain}
+.checkline{display:flex;align-items:center;gap:8px;padding:10px 1px;border-bottom:1px solid #2b394e;cursor:pointer}
+.checkline:hover{background:#1e3048}.checkline input{width:16px;height:16px;accent-color:var(--gold)}.checkline small{margin-left:auto;text-align:right;color:var(--dim);max-width:49%}
+#toast{position:fixed;z-index:10;left:50%;bottom:32px;transform:translateX(-50%);border:1px solid #457d77;font-size:14px;background:#143737;color:#bdede4;box-shadow:0 10px 26px #0006;padding:11px 21px;border-radius:8px;text-align:center}
+#clipboard{width:100%;background:var(--ground);padding:12px;font-size:14px;border:1px solid var(--edge);border-radius:8px;resize:vertical}
+@media(min-width:1600px){header{height:196px;padding-top:34px}}
+@media(max-width:1180px){.fields{gap:16px}.workspace{gap:14px;grid-template-columns:289px 1fr}.gear{padding-inline:3px;font-size:13px}.person{gap:6px;padding-left:0}.person strong{font-size:14px}.row{padding:0 12px;grid-template-columns:1.15fr repeat(4,1fr)}.labels span{padding-left:3px}.ranking{padding:9px 6px;gap:5px;grid-template-columns:31px 1fr 14px}.board{padding-inline:9px}.teamname{font-size:13px}.crest svg{width:33px;height:33px}.tip{font-size:12px}.scene svg{left:46%}}
+@media(max-width:1010px){main{width:95%}.workspace{grid-template-columns:249px 1fr}.row{padding-inline:9px;gap:4px}.board{padding-inline:7px}.teamname{font-size:12.5px}.ranking{grid-template-columns:25px 1fr 12px}.ranknum{font-size:18px}.rankpoints{gap:6px}.gear{font-size:12px}.person .crest svg{width:28px;height:28px}.person{gap:3px}.person strong{font-size:13px}.gear small,.person small{font-size:11.5px}.settings{padding:15px 17px}.fieldtop span{max-width:56%}.fieldtop label{font-size:13px}.more{gap:12px}#manage{padding-left:12px}.prefs{gap:10px}.fields{gap:11px}.scene svg{left:41%}}
+@media(max-width:880px){.workspace{display:flex;flex-direction:column;gap:15px}.board,.details,.tip{width:100%}aside{display:contents}.board{order:1;padding:14px}.details{order:2}.tip{order:3;margin:0}.board .line{margin:0 4px 9px}.ranking{min-height:45px;grid-template-columns:38px 1fr 18px;padding:7px 10px}.rankinfo{display:flex;justify-content:space-between;align-items:center}.rankpoints{margin-top:0;font-size:14px;gap:12px}.teamname{font-size:14px}.diff,.win{text-align:right;min-width:62px}.gear{font-size:13px}.person .crest svg{width:34px;height:34px}.person{gap:6px}.person strong{font-size:14px}.fields{grid-template-columns:1fr 1fr;gap:12px 20px}.fieldtop span{max-width:65%}.scene svg{left:38%}.prefs{flex-direction:column;align-items:stretch}.more{justify-content:space-between}#manage{border:0}.row{padding:0 15px}.tip{font-size:13px}.sub{font-size:13px}}
+@media(max-width:620px){.scene svg{width:1080px;left:calc(79% - 217px);transform:translateX(-50%);top:0}.scene{height:180px}.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1628b5,transparent 90%)}main{width:calc(100% - 24px)}header{height:137px;padding:16px 4px 8px}.brand{font-size:11px;gap:6px}.brand svg{width:21px;height:21px}h1{font-size:28px;margin:10px 0 5px;letter-spacing:1px}.sub{font-size:11px;max-width:90%;color:#deebf5;line-height:1.4}.glass{font-size:11px;padding:6px 8px;gap:5px;white-space:nowrap}.glass svg{width:15px;height:15px}.settings{padding:12px 14px 9px}.sheet{border-radius:11px}h2{font-size:15px}#count{font-size:11px;padding-left:8px;margin:0}.title{gap:7px}.fields{gap:10px 12px;margin:10px 0 13px}.fieldtop{min-height:20px}.fieldtop label{font-size:12px;gap:4px}.fieldtop label svg{width:14px;height:14px}.fieldtop span{max-width:53%;font-size:10px}.step button{width:33px}.step input{font-size:17px}.step{height:39px}.prefs{padding-top:10px;gap:8px;font-size:12px}.plain{font-size:12px}.more{gap:8px}.board{padding:12px 9px 9px}.ranking{grid-template-columns:24px 1fr 15px;min-height:45px;padding:5px 6px;gap:7px}.teamname,.rankpoints{font-size:13px}.rankpoints{gap:6px}.ranknum{font-size:17px}.diff,.win{min-width:0;font-size:10px}.rankinfo{gap:5px}.rankpoints{flex-shrink:0}.summary{padding:14px 15px}.big{font-size:28px}.big em{font-size:10px;margin-left:7px}.eyebrow{font-size:11px;gap:7px}.eyebrow b{font-size:13px}.primary{font-size:12px;padding:6px 11px;min-height:32px}.legend{font-size:11px}.workspace{margin-top:12px;gap:12px}
+.row.labels{display:none}.row.member{grid-template-columns:1fr 1fr;gap:7px 9px;padding:13px 15px 15px}.person{grid-column:1/-1;gap:10px}.person>div{flex:1;display:flex;justify-content:space-between;align-items:center}.person strong{font-size:16px}.person small{font-size:15px;color:#d4dedf;margin-top:0}.person .crest svg{width:32px;height:32px}.gear{background:#0f1a2a;border:1px solid #243449;padding:8px 10px;font-size:14px}.gear small{display:flex;justify-content:space-between;font-size:11px}.gear .slotName{font-style:normal;display:inline}.gear span{line-height:1.4}.explain,#recipe{padding:12px 14px}.tip{padding:12px 14px}footer{font-size:11px;justify-content:center}.checkline{font-size:13px}#modalBody{padding:15px}.dialogtop{padding:12px 15px}.rankpoints{display:block;text-align:right;line-height:1.25}.rankpoints small{display:block}.scene{opacity:.96}#ranks{gap:2px}}
+@media(max-width:390px){.fieldtop span{max-width:48%}.fieldtop label svg{display:none}.step button{width:28px}.step input{font-size:16px}.ranking{grid-template-columns:22px 1fr 11px;gap:4px}.teamname{font-size:12px}.gear{font-size:13px}.summary .big em{display:none}.sub{max-width:220px}.rankpoints{font-size:12px}}
+@media print{.tools,.prefs,.settings .plain,.step button,.actions button,.tip,dialog,#toast{display:none!important}body{print-color-adjust:exact}.scene{display:none}header{height:auto}.heading{margin:0 auto;text-align:center}.brand{justify-content:center}.workspace{display:block}.details{margin-top:14px;break-inside:avoid}.ranking{min-height:36px;padding:3px 15px}.rankinfo{display:flex;justify-content:space-between}main{width:100%}}
+.discount{display:inline-block;font-size:10px;font-style:normal;color:var(--accent);margin-left:4px}.tip button{color:var(--gold);font-size:12px;margin-top:7px;padding:2px 0}.tip button:hover{text-decoration:underline}
+#jobSelect{padding:6px 12px;border:1px solid var(--edge);background:#0f1a2a;border-radius:6px}#rngCompare td{vertical-align:middle}#rngCompare button{text-align:left;display:block}#rngCompare button:hover{text-decoration:underline}#rngCompare small{color:var(--hint);display:block}.discount-note{background:#0d1b2c;padding:11px 12px;border-radius:8px;color:#cfdbeb}
+@media(max-width:420px){}
+
+.policy,.policy span{display:flex;align-items:center;gap:7px}.policy{min-height:32px;flex-wrap:wrap;gap:7px 18px}.policy b{color:var(--gold);font-weight:600}.policy svg{width:16px;height:16px;color:#a9bacf}.policy span+span{border-left:1px solid #415067;padding-left:18px;line-height:1.1}.policy span+span b{color:var(--accent)}
+@media(max-width:620px){.policy{font-size:12px;gap:4px 10px}.policy span+span{padding-left:10px}.policy svg{display:none}.policy span{gap:5px}.policy{min-height:24px}.discount{font-size:9px}}</style></head><body>
+<div class="scene" aria-hidden="true" id="scene"></div>
+<main>
+<header>
+ <div class="heading"><div class="brand"><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M16 0l4 12 12 4-12 4-4 12-4-12L0 16l12-4ZM16 11l-4 5 4 5 4-5Z"/></svg>地下城堡 2<span></span>黑暗觉醒</div>
+ <h1>冒险配队助手</h1><p class="sub">输入已通关进度，自动比较装备得分最高的五支队伍。</p></div>
+ <div class="tools"><button class="glass" id="help"><i data-icon="help"></i>评分说明</button></div>
+</header>
+<section class="sheet settings" aria-label="通关进度">
+ <div class="line"><div class="title"><i data-icon="sliders"></i><h2>通关进度</h2><span id="count"></span></div><button id="reset" class="plain"><i data-icon="reset"></i>重置</button></div>
+ <div class="fields" id="fields"></div>
+ <div id="error" role="alert" hidden></div>
+ <div class="prefs">
+  <div class="policy"><span><i data-icon="gem"></i>属性饱和度 <b>90%</b></span><span>随机词条装备 <b>整件再乘 70%</b></span></div>
+  <div class="more"><label class="switch"><input type="checkbox" id="craft" checked><span></span>允许自制★</label><button id="manage" class="plain"><i data-icon="block"></i>排除装备<b id="nb"></b></button></div>
+ </div>
+</section>
+<div class="workspace" id="workspace">
+ <aside>
+ <section class="sheet board">
+  <div class="line"><div class="title"><i data-icon="rank"></i><h2>配队排名</h2></div><span class="micro">按装备总分</span></div>
+  <div id="ranks" aria-label="排名前五的配队"></div>
+ </section>
+ <section class="tip" id="tip"></section>
+ </aside>
+ <section class="sheet details" id="details">
+ <div class="summary">
+ <div><div class="eyebrow" id="place"></div><div class="big" id="total" aria-live="polite"></div></div>
+ <div class="actions"><button class="primary" id="copy"><i data-icon="copy"></i>复制配装</button>
+ <div class="legend"><span>红装</span><span>金装</span></div></div></div>
+ <div id="loadout"></div>
+ <div id="recipe"></div>
+ <div class="explain"><i data-icon="info"></i><span id="guide"></span></div>
+ </section>
+</div>
+<footer><span>120 锻 · 仅计算装备加分 · 随机词条装备已折算</span><a href="https://wiki.biligame.com/dxcb2/冒险系统解析" target="_blank" rel="noopener">资料来源　地下城堡 2 BWIKI <i data-icon="link"></i></a></footer>
+<noscript>请在浏览器中开启 JavaScript，以便在本地计算队伍得分。</noscript>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialogtop"><h2 id="modalTitle"></h2><button class="plain" id="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const DB=[
+["星辰之剑",1,"剑",0,[31,0,0,0],"",[[540,760],0,[572,682],[320,452],[308,440],0,0,[836,1386],12]],
+["神谕长剑★",1,"剑",1,[25,0,0,15],"长剑★蓝图",[0,0,0,0,0,0,0,[528,924],20]],
+["红辰光巨剑★",1,"剑",1,[25,3700,0,0],"辰光巨剑★蓝图",[0,0,0,0,0,0,0,[704,1034],10]],
+["天堂之刃★",1,"剑",1,[25,0,90,0],"阔剑★蓝图",[0,0,0,0,0,0,0,[1276,1760],15]],
+["战场余晖",1,"剑",0,[0,0,85,0],"",[[176,308],0,0,0,[528,704],[51,119],[51,119],[550,946],15]],
+["弗鲁梅格之剑",1,"剑",0,[0,0,0,13],"",[[342,536],0,[342,536],[342,536],[166,298],0,0,[616,836],20]],
+["破晓",1,"剑",0,[0,0,0,6],"",[[158,308],0,[158,308],[158,308],[192,356],0,0,[484,704],10]],
+["渎神者",1,"剑",0,[44,0,0,0],"",[[616,880],0,0,0,[554,686],[91,210],[91,210],[1078,1430],15]],
+["通魔战刃",1,"剑",0,[22,0,0,0],"",[[220,418],0,[220,418],[220,418],[220,418],[119,204],[119,204],[990,1320],15]],
+["破晓之剑",1,"剑",0,[0,0,133,0],"",[[232,320],0,[232,320],[232,320],[528,880],[170,238],[170,238],[1034,1445],20]],
+["苍白蔷薇",1,"剑",0,[18,0,0,0],"故国王陵",[[220,440],0,[264,374],[264,374],[220,440],0,0,[484,792],15]],
+["焚金大剑",1,"剑",0,[0,0,0,20],"",[[514,712],[602,712],[536,646],0,[390,558],[71,210],[71,210],[1773,2310],15]],
+["亘古之守望",1,"剑",0,[18,0,0,0],"灵魂神殿",[[202,404],0,[202,404],[202,404],[202,404],0,0,[440,836],15]],
+["红腐蚀之剑★",1,"剑",1,[25,0,0,0],"腐蚀之剑★蓝图",[0,0,0,0,0,[68,136],[68,136],[594,990],15,15]],
+["鱼肠剑",1,"剑",0,[16,0,0,0],"云之国系列任务",[[166,298],0,[298,536],[298,536],[166,298],0,0,[616,836],15]],
+["处决之剑",0,"剑",0,[3,0,0,0],"裁判所",[[33,66],0,0,0,[66,101],0,0,[352,484]]],
+["璀璨遗迹长剑",0,"剑",0,[0,0,0,1],"遗迹兑换",[[132,236],0,0,0,[192,352],0,0,[407,605]]],
+["月冕长剑",0,"剑",0,[16,0,0,0],"迷雾岛",[[122,220],0,[140,254],0,[132,246],0,0,[407,583],10,5]],
+["慈悲之剑",0,"剑",0,[0,0,0,10],"",[[140,264],0,0,[132,246],[176,316],0,0,[396,660],10]],
+["月冕长剑★",0,"剑",0,[0,12400,0,0],"",[[286,396],0,[286,374],0,[286,374],0,0,[492,778],10,10]],
+["绝影·龙光",0,"剑",0,[53,0,0,0],"",[[730,874],0,[492,584],[492,584],[242,334],0,0,[1482,1832],10]],
+["律约之剑",0,"剑",0,[41,0,0,0],"",[[408,584],0,0,[242,396],0,0,0,[792,924],10]],
+["时之剑",0,"剑",0,[18,0,0,0],"灵魂神殿",[[15,30],[24,42],[9,18],0,0,0,[6,12],[405,605],12]],
+["守护者之剑",0,"剑",0,[14,0,0,0],"支线",[0,0,0,0,[132,237],[40,85],0,[187,319]]],
+["暴君大剑",0,"剑",0,[17,0,0,0],"灵魂神殿",[[40,60],0,0,[40,60],0,0,0,[150,200],0,10]],
+["金腐蚀之剑★",0,"剑",1,[24,0,0,0],"腐蚀之剑★蓝图",[0,0,0,0,0,[34,68],[34,68],[495,825],10,10]],
+["神护者佩剑★",0,"剑",0,[40,0,0,0],"",[[286,396],0,0,0,[198,396],[68,136],[68,136],[756,822],25]],
+["符文剑",0,"剑",0,[15,0,0,0],"永恒迷宫",[[66,132],[104,184],[38,78],0,0,0,[40,80],[330,484]]],
+["魔影剑",0,"剑",0,[22,0,0,0],"",[[132,246],0,0,[198,374],[198,374],0,0,[440,792],10]],
+["金辰光巨剑★",0,"剑",1,[24,3700,0,0],"辰光巨剑★蓝图",[0,0,0,0,0,0,0,[587,862],8]],
+["深渊之剑",0,"剑",0,[0,0,40,0],"",[[88,166],0,0,[88,166],[132,246],0,0,[341,561],5]],
+["命运战刃★",0,"剑",1,[24,0,90,0],"阔剑★蓝图",[0,0,0,0,0,0,0,[1062,1467],10]],
+["魔鳞战刃",0,"剑",0,[0,0,0,17],"",[[382,594],0,[242,374],0,0,0,0,[770,902],10,50]],
+["神影剑★",0,"剑",0,[40,1500,0,0],"",[[624,814],0,[408,540],[408,540],[132,264],0,0,[836,1012],10]],
+["寒冰剑",0,"剑",0,[3,0,0,0],"废弃角斗场",[[88,158],0,[66,132],[88,158],0,0,0,[259,409]]],
+["女武神佩剑",0,"剑",0,[0,0,30,0],"",[0,0,[88,158],[88,158],0,0,0,[253,385],10]],
+["深渊之剑★",0,"剑",0,[39,0,0,0],"",[0,0,[540,704],0,[584,694],0,0,[814,880],10]],
+["火神剑",0,"剑",0,[0,1500,0,0],"",[0,0,[286,528],0,[176,308],0,0,[440,770],10]],
+["雄狮之剑",0,"剑",0,[0,0,0,11],"",[[154,286],0,[132,246],0,[176,308],0,0,[396,704],10]],
+["复仇之剑",0,"剑",0,[0,0,64,0],"",[[140,264],0,0,[140,264],[154,286],0,0,[440,792],15]],
+["启示长剑★",0,"剑",1,[24,0,0,15],"长剑★蓝图",[0,0,0,0,0,0,0,[440,770],15]],
+["魔煞短刃",1,"匕首",0,[22,0,0,0],"",[[308,528],0,0,[308,528],[308,528],0,0,[330,605],15]],
+["永夜",1,"匕首",0,[0,0,55,0],"",[[126,228],0,[192,356],[192,356],[126,242],0,0,[242,352],10]],
+["猎魂之匕",1,"匕首",0,[0,7200,0,0],"",[[352,484],0,[462,594],[594,770],0,0,0,[385,732],12]],
+["狼王尖刃",1,"匕首",0,[0,0,56,0],"",[0,0,[352,686],[132,220],[198,360],0,0,[220,330],15,-60]],
+["红驱魔匕首★",1,"匕首",1,[25,0,0,14],"驱魔匕首★蓝图",[0,0,0,0,0,0,0,[402,578],15]],
+["魔煞短刃★",1,"匕首",0,[22,0,135,0],"",[[330,528],0,0,[606,836],[374,528],0,0,[1029,1504],5]],
+["无声之刺★",1,"匕首",1,[27,0,0,0],"匕首★蓝图",[0,0,0,0,0,0,0,[385,539],15,10]],
+["秽灵之匕",1,"匕首",0,[19,0,0,0],"",[0,0,[352,686],[132,220],[198,360],0,0,[385,473],15,-60]],
+["猎神光刺★",1,"匕首",0,[0,0,120,0],"",[[418,572],0,0,[594,836],[242,374],0,0,[506,770],15,0,25]],
+["心灵匕首",1,"匕首",0,[0,1750,0,0],"",[[298,536],0,[298,536],[166,298],[166,298],0,0,[297,484],15]],
+["魔狼之爪",0,"匕首",0,[0,0,36,0],"",[[104,184],0,[104,184],0,0,0,0,[209,319],0,20]],
+["血泣匕首★",0,"匕首",1,[27,0,0,0],"匕首★蓝图",[0,0,0,0,0,0,0,[321,448],12,5]],
+["幻影匕首",0,"匕首",0,[32,0,0,0],"",[[374,528],0,[396,550],[616,814],0,0,0,[396,704],8]],
+["统御之刃",0,"匕首",0,[19,0,0,0],"幻境监牢",[[56,100],0,[56,100],[220,396],[206,316],0,0,[250,345],5]],
+["无情尖刺",0,"匕首",0,[11,0,0,0],"墓葬",[0,0,[66,132],[66,132],0,0,0,209,10]],
+["辐射匕首★",0,"匕首",0,[46,0,0,0],"",[[444,532],0,[638,858],0,[430,606],0,0,[470,646],25]],
+["鸩毒之刃",0,"匕首",0,[0,0,83,0],"",[0,0,[220,374],0,[154,308],0,0,[165,231]]],
+["鸩语",0,"匕首",0,[51,0,0,0],"",[0,0,[628,826],0,[572,704],0,0,[697,985],8]],
+["猎神之刺",0,"匕首",0,[0,0,48,0],"",[[78,144],0,[154,308],[154,308],0,0,0,[198,297],5,0,5]],
+["影之声",0,"匕首",0,[11,0,0,0],"墓葬",[0,0,[33,66],[33,66],0,0,0,[176,264]]],
+["璀璨遗迹匕首",0,"匕首",0,[0,0,0,1],"遗迹兑换",[0,0,[132,236],[132,236],0,0,0,[165,297]]],
+["晶石短刃",0,"匕首",0,[18,0,0,0],"支线或兑换",[0,0,[60,110],[60,110],0,0,0,[132,198]]],
+["狡黠之刃",0,"匕首",0,[33,0,0,0],"",[[242,330],0,0,[572,682],[92,188],0,0,[429,682],15]],
+["辐射匕首",0,"匕首",0,[34,0,0,0],"",[[374,506],0,[654,830],0,[418,594],0,0,[433,609],20]],
+["魔术飞刀",0,"匕首",0,[0,9200,0,0],"",[[308,440],0,[550,682],[616,770],0,0,0,[418,594],20,20]],
+["无畏之刃",0,"匕首",0,[14,0,0,0],"幻境监牢",[[44,66],0,[44,66],[66,132],0,0,0,[136,204],5]],
+["魔鱼之刺",0,"匕首",0,[0,0,0,10],"",[0,0,0,[264,492],[184,352],0,0,[132,198]]],
+["誓言之刃",0,"匕首",0,[42,0,0,0],"幻境监牢",[[462,550],0,[474,562],[638,858],[276,364],[34,57],[34,57],[462,726],8]],
+["时之匕",0,"匕首",0,[18,0,0,0],"灵魂神殿",[[65,130],0,0,[130,260],0,0,0,[165,295],12]],
+["戏命之刃",0,"匕首",0,[52,0,0,0],"",[[298,404],0,0,[694,852],[258,338],0,0,[708,1020],10,30]],
+["月冕锐刃",0,"匕首",0,[16,0,0,0],"迷雾岛",[0,0,[122,220],[140,254],[132,246],0,0,[187,286],10,5]],
+["狡黠之刃★",0,"匕首",0,[48,0,0,0],"",[[220,352],0,0,[550,704],[110,198],0,0,[602,792],10]],
+["月冕锐刃★",0,"匕首",0,[0,12400,0,0],"",[0,0,[264,352],[308,418],[286,374],0,0,[420,640],10,10]],
+["贪狼",0,"匕首",0,[17,0,0,0],"灵魂神殿",[0,0,[90,150],[90,150],0,0,0,[100,160]]],
+["金驱魔匕首★",0,"匕首",1,[24,0,0,14],"驱魔匕首★蓝图",[0,0,0,0,0,0,0,[336,481],12]],
+["征战之刃",0,"匕首",0,[16,0,0,0],"幻境监牢",[[44,82],0,[44,82],[132,264],[132,220],0,0,[158,244],5]],
+["流火之刃",0,"匕首",0,[15,0,0,0],"支线",[0,0,[176,316],0,0,0,0,[143,242],0,-40]],
+["不朽巨人★",1,"斧",0,[45,0,0,0],"",[[584,862],0,[92,198],[298,408],[478,572],0,0,[1302,1698],0,10]],
+["裂狱",1,"斧",0,[23,0,0,0],"",[[484,814],0,[132,220],[132,220],[308,440],0,0,[638,1078],20,20]],
+["红雷矢巨斧★",1,"斧",1,[25,0,0,0],"雷矢巨斧★蓝图",[0,0,0,0,0,0,0,[545,1045],15]],
+["红角斗士之斧★",1,"斧",1,[25,0,87,0],"角斗士之斧★蓝图",[0,0,0,0,0,0,0,[1034,1694],15,50]],
+["狂魔之斧",1,"斧",0,[0,0,70,0],"",[[440,792],0,[264,440],0,[264,440],-102,-102,[660,1100],15,20]],
+["不朽巨人",1,"斧",0,[17,0,0,0],"月岛",[[286,528],0,[96,158],[166,316],[210,422],0,0,[495,946],12,20]],
+["红碎甲双刃斧★",1,"斧",1,[29,0,0,0],"碎甲双刃斧★蓝图",[0,0,0,0,0,0,0,[605,1001],20]],
+["黄昏",1,"斧",0,[0,0,0,7],"",[[180,320],0,[96,180],[180,320],[254,496],0,0,[495,737],12,35]],
+["创世巨人",1,"斧",0,[19,0,0,0],"",[[202,404],0,[202,404],[202,404],[202,404],0,0,[561,1001],15,20]],
+["时之斧",0,"斧",0,[18,0,0,0],"灵魂神殿",[0,[30,60],[12,24],[18,36],0,0,0,[395,660],12]],
+["星骸大斧",0,"斧",0,[0,3900,0,0],"",[[286,462],0,0,0,[286,462],[68,129],[68,129],[440,737]]],
+["首领大斧",0,"斧",0,[17,0,0,0],"灵魂神殿",[[80,140],0,0,[80,140],0,0,0,[200,250],0,30]],
+["金碎甲双刃斧★",0,"斧",1,[29,0,0,0],"碎甲双刃斧★蓝图",[0,0,0,0,0,0,0,[503,833],10]],
+["魔神战斧★",0,"斧",0,[0,10600,45,0],"",[[584,892],0,0,0,[418,572],0,0,[1089,1474],0,20]],
+["魔神战斧",0,"斧",0,[0,0,45,0],"",[[132,236],0,0,[132,236],0,0,0,[385,605],10,20]],
+["璀璨遗迹战斧",0,"斧",0,[0,0,0,1],"遗迹兑换",[0,0,0,[132,236],[192,352],0,0,[396,660],-5]],
+["军团卫士斧",0,"斧",0,[3,0,0,0],"裁判所",[[33,66],0,0,0,[66,101],0,0,[352,484],0,5]],
+["刑骸大斧★",0,"斧",0,[43,0,0,0],"",[[474,848],0,[132,276],0,[232,364],0,0,[836,1210],8,10]],
+["班纳之斧",0,"斧",0,[14,0,0,0],"",[0,0,0,[132,166],[202,242],0,0,[495,561]]],
+["金雷矢巨斧★",0,"斧",1,[25,0,0,0],"雷矢巨斧★蓝图",[0,0,0,0,0,0,0,[455,871],10]],
+["金角斗士之斧★",0,"斧",1,[24,0,87,0],"角斗士之斧★蓝图",[0,0,0,0,0,0,0,[862,1412],12,40]],
+["陨石巨斧",0,"斧",0,[17,0,0,0],"精灵之冢",[[242,440],0,0,0,[242,440],[61,119],[61,119],[407,704],-5]],
+["猎食大斧",0,"斧",0,[36,0,0,0],"",[[550,858],0,0,0,[374,550],0,0,[990,1430]]],
+["月冕战斧",0,"斧",0,[16,0,0,0],"迷雾岛",[[140,254],0,0,[96,176],[132,246],0,0,[374,594],10,5]],
+["月冕战斧★",0,"斧",0,[0,12400,0,0],"",[[264,418],0,[264,352],0,[286,374],0,0,[545,831],10,10]],
+["血魔巨斧",0,"斧",0,[0,8200,0,0],"",[[550,836],0,0,0,[308,484],0,0,[1034,1254],0,15]],
+["统领之斧",0,"斧",0,[11,0,0,0],"",[[104,198],0,0,0,0,0,0,385,-4]],
+["猎食大斧★",0,"斧",0,[36,0,0,20],"",[[690,932],0,0,0,[462,628],0,0,[1588,1997]]],
+["处刑大斧",0,"斧",0,[31,0,0,0],"",[[418,726],0,[242,330],0,[242,330],0,0,[913,1243],10]],
+["支配者法杖",1,"杖",0,[0,0,0,9],"",[0,[202,404],[202,404],[202,404],[202,404],0,0,[407,803],15]],
+["红枯木之杖★",1,"杖",1,[25,0,0,0],"枯木之杖★蓝图",[0,0,0,0,0,0,0,[391,807],15,20]],
+["黑星★",1,"杖",0,[0,0,137,0],"",[0,[682,932],[478,654],0,[448,602],0,0,[1480,1982],10]],
+["世界树之杖",1,"杖",0,[18,0,0,0],"",[0,[242,528],[184,352],0,[220,430],0,0,[352,616],12]],
+["红炎爆节杖★",1,"杖",1,[28,0,0,0],"炎爆节杖★蓝图",[0,0,0,0,0,0,0,[286,858],20,25]],
+["龙巫妖骨杖",1,"杖",0,[0,0,0,12],"",[0,[264,440],[264,440],[198,352],[198,352],0,0,[429,825],15]],
+["大贤者★",1,"杖",1,[26,0,0,0],"权杖★蓝图",[0,0,0,0,0,0,0,[521,840],10,0,0,15]],
+["死圣子权杖",1,"杖",0,[47,0,0,0],"",[0,[544,808],[298,408],0,[492,624],0,0,[761,926],12,25]],
+["烈炎星陨杖",1,"杖",0,[30,0,0,0],"",[0,[528,748],[594,704],[294,426],[294,426],0,0,[532,862],12,40]],
+["世界树之杖★",1,"杖",0,[52,0,0,0],"",[0,[712,980],[638,818],0,[298,434],0,0,[1568,2017],10,25]],
+["黑星",1,"杖",0,[0,0,52,0],"",[0,[192,356],[192,356],[96,180],[192,356],0,0,[330,495],12]],
+["扼命骨杖",0,"杖",0,[36,0,0,0],"",[0,[330,418],[374,550],0,[176,364],0,0,[506,638],20]],
+["咒火之杖★",0,"杖",0,[0,17500,0,0],"",[0,[478,584],[580,778],0,[422,536],0,0,[943,1498]]],
+["神罚之杖★",0,"杖",0,[39,0,0,0],"",[0,[528,704],[528,616],0,[198,308],0,0,[682,858],5,20]],
+["千冰节杖",0,"杖",0,[17,0,0,0],"灵魂神殿",[0,[80,150],[80,150],0,[80,150],0,0,[200,300]]],
+["枯萎之杖",0,"杖",0,[0,0,0,11],"",[0,[154,286],[132,246],0,[176,308],0,0,[352,660],10]],
+["医者之杖",0,"杖",0,[0,240,0,0],"",[0,0,[158,316],0,[88,158],0,0,[187,297],0,0,0,10]],
+["精灵手杖★",0,"杖",0,[0,9600,0,0],"",[0,[528,704],[528,704],0,0,0,0,[556,776],0,0,0,20]],
+["银翼蛇杖★",0,"杖",0,[0,14200,0,0],"",[0,[492,646],[390,544],0,[456,558],0,0,[1161,1500],0,0,0,25]],
+["月冕法杖",0,"杖",0,[16,0,0,0],"迷雾岛",[0,[140,254],[122,220],0,[132,246],0,0,[330,539],12]],
+["金枯木之杖★",0,"杖",1,[25,0,0,0],"枯木之杖★蓝图",[0,0,0,0,0,0,0,[325,673],10,15]],
+["神罚之杖",0,"杖",0,[16,0,0,0],"古精灵语石碑",[0,[148,264],[114,210],0,0,0,0,[209,319]]],
+["霜语",0,"杖",0,[44,0,0,0],"",[0,[488,752],[456,588],0,[166,254],0,0,[620,864],15,20]],
+["暗精灵魔杖",0,"杖",0,[17,0,0,0],"",[0,[220,422],0,0,[114,210],0,0,[198,308]]],
+["龙鳞杖",0,"杖",0,[17,0,0,0],"灵魂神殿",[0,[100,160],0,0,[100,160],0,0,[150,200],0,30]],
+["业火之杖",0,"杖",0,[0,0,65,0],"",[0,[140,264],[140,264],0,[154,286],0,0,[396,660],10]],
+["献祭者魔杖",0,"杖",0,[17,0,0,0],"灵魂神殿",[0,[130,220],0,0,[130,220],0,0,[150,200],0,10]],
+["时之杖",0,"杖",0,[18,0,0,0],"灵魂神殿",[0,[30,56],0,0,0,0,0,[330,530],12]],
+["古精灵权杖★",0,"杖",0,[37,0,0,0],"",[0,[484,748],[418,528],0,[176,286],0,0,[609,818],15]],
+["贤者权杖★",0,"杖",1,[26,0,0,0],"权杖★蓝图",[0,0,0,0,0,0,0,[435,699],8,0,0,12]],
+["新生之杖",0,"杖",0,[26,0,0,0],"",[0,[176,308],[220,374],0,[176,330],0,0,[594,748],10]],
+["古精灵权杖",0,"杖",0,[16,0,0,0],"",[0,[132,236],[88,158],0,[70,132],0,0,[198,325]]],
+["冥王魔杖",0,"杖",0,[0,0,47,0],"",[0,[220,418],[132,236],0,0,0,0,[220,330],0,10]],
+["诞星之杖★",0,"杖",0,[0,0,117,0],"",[0,[330,418],[374,550],0,[88,276],0,0,[726,814],20]],
+["医者之杖★",0,"杖",0,[0,10200,0,0],"",[0,[616,836],[374,484],0,[154,220],0,0,[512,732],0,0,0,20]],
+["炙炎魔杖",0,"杖",0,[17,0,0,0],"灵魂神殿",[0,[80,150],[80,150],0,[80,150],0,0,[200,300]]],
+["腐蚀之触",0,"杖",0,[8,0,0,0],"远山庄园",[0,[66,132],[26,52],[39,79],0,0,0,[198,286]]],
+["精灵手杖",0,"杖",0,[9,0,0,0],"古精灵语石碑",[0,[66,132],[26,52],[39,79],0,0,0,[154,264]]],
+["金炎爆节杖★",0,"杖",1,[28,0,0,0],"炎爆节杖★蓝图",[0,0,0,0,0,0,0,[237,715],10]],
+["恶魔尖刺魔杖",0,"杖",0,[11,0,0,0],"元素塔",[0,[66,118],[66,118],0,0,0,0,[275,407]]],
+["占星法杖",0,"杖",0,[0,2400,0,0],"",[0,[220,352],[154,286],0,[198,330],0,0,[440,660],10]],
+["枯萎精灵杖★",0,"杖",0,[40,0,0,0],"",[0,[286,374],[506,668],0,[154,264],0,0,[517,781],15]],
+["湮灭之力手杖",0,"杖",0,[7,0,0,0],"幽谷",[0,[66,123],0,0,0,0,0,[264,396]]],
+["银翼蛇杖",0,"杖",0,[0,0,77,0],"",[0,[198,352],[198,352],0,[242,308],0,0,[374,572],0,0,0,15]],
+["摄魂法杖",0,"杖",0,[35,0,0,0],"",[0,[484,726],[462,572],0,[206,338],0,0,[587,842],10,30]],
+["米修斯之杖",0,"杖",0,[17,0,0,0],"精灵之冢",[0,[176,308],0,0,[176,308],0,0,[352,572],10]],
+["冥王魔杖★",0,"杖",0,[0,0,113,0],"",[0,[506,738],[470,690],0,0,0,0,[440,704],15,25]],
+["璀璨遗迹法杖",0,"杖",0,[0,0,0,1],"遗迹兑换",[0,[132,236],[132,236],0,0,0,0,[330,528]]],
+["火元素法杖",0,"杖",0,[11,0,0,0],"元素塔",[0,[44,79],[44,79],0,0,0,0,[154,264],0,5]],
+["咒火之杖",0,"杖",0,[22,0,0,0],"",[0,[198,374],[132,246],0,[198,374],0,0,[396,660],10]],
+["月冕法杖★",0,"杖",0,[0,12400,0,0],"",[0,[308,418],[264,352],0,[286,374],0,0,[413,699],12]],
+["尼尔森之枪",1,"枪",0,[0,2000,0,0],"",[[228,430],0,0,[330,528],[228,430],0,0,[440,825],15]],
+["德拉马曼光炮",1,"枪",0,[0,0,0,14],"",[[330,528],0,[330,528],[210,342],[330,528],0,0,[616,858],15]],
+["红捍卫者手枪★",1,"枪",1,[25,0,0,15],"捍卫者手枪★蓝图",[0,0,0,0,0,0,0,[484,770],15]],
+["圣裁者★",1,"枪",0,[39,0,0,0],"",[[242,352],0,[496,748],[352,440],[330,440],0,0,[506,880],15,30]],
+["统领者★",1,"枪",0,[48,0,0,0],"故国王陵",[[338,426],0,[532,796],[356,488],[324,456],0,0,[552,904],20,40]],
+["狂澜★",1,"枪",1,[27,0,0,0],"加农★蓝图",[0,0,0,0,0,0,0,[1210,1606],20]],
+["统领者",1,"枪",0,[0,5600,0,0],"",[[154,342],0,[352,638],[264,396],[286,418],0,0,[451,825],20]],
+["红亡冥左轮★",1,"枪",1,[25,0,0,0],"亡冥左轮★蓝图",[0,0,0,0,0,0,0,[308,704],40]],
+["亘古之回响",1,"枪",0,[0,0,62,0],"",[[228,430],0,0,[330,528],[228,430],0,0,[451,803],15]],
+["圣十字",1,"枪",0,[17,0,0,0],"灵魂神殿",[[114,192],0,[224,434],[126,228],[228,448],0,0,[407,605],20]],
+["独裁者",1,"枪",0,[17,0,0,0],"月岛",[[132,246],0,[286,572],[132,246],[192,352],0,0,[418,792],15]],
+["红逐火之枪★",1,"枪",1,[25,4200,0,0],"逐火之枪★蓝图",[0,0,0,0,0,0,0,[550,1071],15]],
+["金捍卫者手枪★",0,"枪",1,[24,0,0,15],"捍卫者手枪★蓝图",[0,0,0,0,0,0,0,[402,642],8]],
+["金逐火之枪★",0,"枪",1,[24,4200,0,0],"逐火之枪★蓝图",[0,0,0,0,0,0,0,[457,893],12]],
+["诛恶",0,"枪",0,[42,0,0,0],"",[[228,360],0,[484,770],[418,506],0,0,0,[664,809]]],
+["熔金火炮",0,"枪",0,[15,0,23,0],"",[[66,132],0,[66,132],0,[88,158],0,0,[385,517],0,10]],
+["月冕火枪",0,"枪",0,[16,0,0,0],"迷雾岛",[0,0,[140,254],[122,220],[132,246],0,0,[418,594],12]],
+["月冕火枪★",0,"枪",0,[0,12400,0,0],"",[0,0,[308,418],[264,352],[286,374],0,0,[534,820],12]],
+["处刑左轮★",0,"枪",0,[0,13900,0,0],"",[[654,826],0,0,[162,250],[66,144],0,0,[968,1320],5]],
+["气旋加农★",0,"枪",1,[27,0,0,0],"加农★蓝图",[0,0,0,0,0,0,0,[1007,1337],15]],
+["处刑左轮",0,"枪",0,[34,0,0,0],"",[[594,792],0,0,[100,214],0,0,0,[495,781],5,15]],
+["冥士",0,"枪",0,[0,0,49,0],"",[[96,176],0,[88,166],[96,176],[158,264],0,0,[297,385],10]],
+["内罗斯火炮",0,"枪",0,[12,0,0,0],"",[[104,198],0,0,0,0,0,0,297,5]],
+["金亡冥左轮★",0,"枪",1,[24,0,0,0],"亡冥左轮★蓝图",[0,0,0,0,0,0,0,[257,587],30]],
+["璀璨遗迹火枪",0,"枪",0,[0,0,0,1],"遗迹兑换",[[132,236],0,[132,236],0,0,0,0,[385,583],5]],
+["死亡向导",0,"枪",0,[0,17700,0,0],"",[[258,368],0,[536,686],0,[422,536],0,0,[1282,1502],15]],
+["时之枪",0,"枪",0,[18,0,0,0],"灵魂神殿",[[65,130],0,0,[130,260],0,0,0,[385,585],12]],
+["冰葬",0,"枪",0,[14,0,0,0],"训练营",[[132,176],[132,176],[132,176],0,0,0,0,[352,396]]],
+["冥士★",0,"枪",0,[0,0,0,19],"",[[616,752],0,0,[302,404],0,0,0,[616,783],15,15]],
+["红审判之锤★",1,"锤",1,[25,0,0,14],"审判之锤★蓝图",[0,0,0,0,0,0,0,[693,1023],0,0,0,18]],
+["黑曜坚锤★",1,"锤",0,[0,20000,0,0],"",[0,[554,774],[554,742],0,[550,716],0,0,[1262,1526],0,0,0,20]],
+["惩戒誓约战锤",1,"锤",0,[36,0,0,0],"",[0,[374,726],[360,448],0,0,0,0,[242,532],12,0,0,30]],
+["救赎之锤",1,"锤",0,[0,560,0,0],"",[0,[228,462],[198,374],[110,184],[220,418],0,0,[473,715],0,0,0,15]],
+["黑曜坚锤",1,"锤",0,[29,0,0,0],"",[0,[418,682],[220,484],0,[276,408],0,0,[354,490],0,0,0,20]],
+["破妄之槌★",1,"锤",1,[27,0,0,0],"方锤★蓝图",[0,0,0,0,0,0,0,[506,902],0,0,0,15]],
+["圣庭",1,"锤",0,[17,0,0,0],"灵魂神殿",[0,[192,356],[180,320],[96,180],[228,448],0,0,[462,682],0,0,0,15]],
+["苍寰圣锤",1,"锤",0,[23,0,0,0],"",[0,[264,528],[242,506],[176,220],[264,440],0,0,[462,682],0,0,0,15]],
+["海兽圣锤",1,"锤",0,[28,0,0,0],"",[0,[330,594],[264,528],[154,198],[264,396],0,0,[330,462],0,0,0,25]],
+["永恒风暴★",1,"锤",1,[25,5100,0,0],"风暴锤★蓝图",[0,0,0,0,0,[85,153],[85,153],[517,814],15]],
+["灰岩碎骨锤",0,"锤",0,[19,0,0,0],"灰岩圣窟",[[132,246],[132,246],0,[132,246],[132,246],0,0,[451,781],12]],
+["坚盾之锤★",0,"锤",0,[47,0,0,0],"",[0,[280,390],[316,444],0,[440,566],[74,119],[74,119],[594,710],0,0,0,15]],
+["深海圣锤",0,"锤",0,[16,0,0,0],"",[0,[66,122],0,[52,88],[88,158],0,0,[242,352],0,0,0,12]],
+["坚盾之锤",0,"锤",0,[17,0,0,0],"月岛",[0,[132,246],[132,246],0,[158,316],0,0,[286,418],0,0,0,10]],
+["荒兽骨锤★",0,"锤",0,[0,12600,0,0],"",[0,[426,558],[356,466],0,[254,364],0,0,[382,686],0,0,0,15]],
+["锻炎裂石锤",0,"锤",0,[30,0,0,0],"",[[184,298],[184,298],0,0,[272,382],0,0,[512,644],20]],
+["锻炎裂石锤★",0,"锤",0,[0,0,124,0],"",[0,[496,672],0,0,[418,550],0,0,[400,655],15,0,0,10]],
+["璀璨遗迹方锤",0,"锤",0,[0,0,0,1],"遗迹兑换",[0,[132,236],0,0,[192,352],0,0,[286,418],0,0,0,12]],
+["符文古锤",0,"锤",0,[11,0,0,0],"古精灵语石碑",[0,[66,132],0,0,[132,202],0,[17,34],[143,253],0,0,0,10]],
+["吉尔伯特方锤",0,"锤",0,[14,0,0,0],"支线",[0,[88,158],0,[88,158],0,0,0,[220,308],0,0,0,10]],
+["月冕圣锤",0,"锤",0,[16,0,0,0],"迷雾岛",[0,[140,254],[122,220],0,[132,246],0,0,[275,396],0,0,0,12]],
+["月冕圣锤★",0,"锤",0,[0,12400,0,0],"",[0,[308,396],[308,396],0,[286,374],0,0,[462,748],10,0,0,15]],
+["混沌之锤",0,"锤",0,[0,0,41,0],"",[0,[88,158],[34,70],[52,88],0,0,0,[275,363],0,0,0,12]],
+["黎明判锤",0,"锤",0,[0,8600,0,0],"",[0,[374,638],[418,528],0,[308,440],[61,88],[68,102],[341,561],0,0,0,15]],
+["金审判之锤★",0,"锤",1,[24,0,0,14],"审判之锤★蓝图",[0,0,0,0,0,0,0,[578,853],0,0,0,12]],
+["时之锤",0,"锤",0,[18,0,0,0],"灵魂神殿",[0,[65,130],0,[130,260],0,0,0,[285,420],0,0,0,12]],
+["天启之锤",0,"锤",0,[51,0,0,0],"",[0,[602,778],[286,374],0,[368,456],0,0,[486,1007],15]],
+["裁决圣锤",0,"锤",0,[0,11000,0,0],"",[[334,466],[334,466],[264,374],0,[264,374],[61,105],[61,105],[380,497],0,15]],
+["荒兽骨锤",0,"锤",0,[20,0,0,0],"",[0,[122,228],[140,264],0,[176,308],[40,68],[40,68],[275,451],0,0,0,12]],
+["暗银卫士战锤",0,"锤",0,[8,0,0,0],"远山庄园",[0,[33,66],0,0,[66,101],0,0,[220,308],0,0,0,10]],
+["涤秽圣锤",0,"锤",0,[0,0,126,0],"",[0,[580,690],0,0,[470,580],0,0,[396,580],15]],
+["金狮风暴锤★",0,"锤",1,[24,5100,0,0],"风暴锤★蓝图",[0,0,0,0,0,[34,102],[34,102],[431,677],10]],
+["破誓方槌★",0,"锤",1,[27,0,0,0],"方锤★蓝图",[0,0,0,0,0,0,0,[422,752],0,0,0,12]],
+["巨镰战甲",1,"防具",0,[34,0,0,0],"",[0,0,[462,638],0,[418,550],[244,493],[244,493]]],
+["龙裔先祖铠甲",1,"防具",0,[0,0,66,0],"",[0,0,0,0,[396,726],[289,476],[289,476]]],
+["神孽战甲",1,"防具",0,[51,0,0,0],"",[[264,374],[264,374],[532,730],0,[506,632],[486,615],[486,615]]],
+["红板甲★",1,"防具",1,[30,0,0,0],"板甲★蓝图",[0,0,0,0,0,[360,547],[221,323],0,-12,0,-10]],
+["群星之铠★",1,"防具",0,[49,0,0,0],"",[[342,496],[342,496],[220,352],0,[330,440],[472,591],[472,591],0,10,0,0,15]],
+["红蛮族甲★",1,"防具",1,[25,6200,0,0],"蛮族甲★蓝图",[0,0,0,0,0,[289,357],[170,210],0,0,45,-5]],
+["神谕长袍",1,"防具",0,[0,0,0,8],"",[0,[158,236],[158,236],0,[224,448],[238,442],[340,578],0,0,0,0,10]],
+["影兽禁袍★",1,"防具",0,[20,0,130,0],"",[0,[484,708],[280,368],0,[440,660],[404,506],[476,629],0,5,0,0,10]],
+["亘古之铠",1,"防具",0,[17,0,0,0],"月岛",[0,0,0,0,[396,704],[289,493],[238,442]]],
+["百臂巨人★",1,"防具",0,[26,0,0,0],"",[0,0,[440,572],0,[484,748],[391,493],[408,510],0,5,0,0,10]],
+["神谕圣袍★",1,"防具",0,[0,0,0,19],"",[0,[316,492],[316,492],0,[452,584],[442,544],[459,612],0,0,0,0,20]],
+["万魔甲★",1,"防具",0,[25,11600,0,0],"",[[308,484],0,[206,294],[206,294],[386,518],[442,578],[374,510]]],
+["寐之铠",1,"防具",0,[0,0,0,13],"",[0,[290,418],[166,246],0,[352,484],[255,493],[272,510]]],
+["符文师圣铠★",1,"防具",1,[25,0,0,0],"符文师护甲★蓝图",[0,0,0,0,0,[255,323],[255,323]]],
+["圣战者鳞甲★",1,"防具",1,[25,0,0,0],"鳞甲★蓝图",[0,0,0,0,0,[221,323],[360,547]]],
+["圣战者锁甲★",1,"防具",1,[25,3500,0,0],"锁甲★蓝图",[0,0,0,0,0,[292,360],[187,221]]],
+["群星之铠",1,"防具",0,[0,7800,0,0],"",[[272,418],[272,418],[144,330],0,[250,374],[380,499],[391,510],0,10,0,0,15]],
+["飓风之铠",1,"防具",0,[21,0,0,0],"",[0,0,0,0,[352,660],[272,510],[272,510]]],
+["影兽禁袍",1,"防具",0,[20,0,0,0],"影兽",[0,0,0,0,[352,660],[238,442],[357,595]]],
+["寐之铠★",1,"防具",0,[42,0,0,0],"",[0,[396,572],[294,382],[118,206],[298,430],[374,510],[442,578]]],
+["百臂巨人",1,"防具",0,[0,0,0,1],"遗迹兑换",[0,0,0,0,[352,632],[272,408],[272,408]]],
+["灾厄之铠★",1,"防具",0,[39,0,0,0],"",[0,0,[514,616],0,[528,792],[408,510],[391,493],0,5,0,0,10]],
+["灾厄之铠",1,"防具",0,[0,0,58,0],"",[0,0,0,0,[286,528],[238,442],[272,476]]],
+["红燧火之衣★",1,"防具",1,[25,0,0,13],"燧火之衣★蓝图",[0,0,0,0,0,[204,272],[340,411],0,0,0,15]],
+["湖妖之铠★",1,"防具",0,[42,0,0,0],"幻境监牢",[[396,572],0,[118,206],[272,382],[298,430],[459,612],[442,544]]],
+["湖妖之铠",1,"防具",0,[0,0,0,10],"",[[166,246],0,[166,246],0,[236,456],[272,510],[255,476]]],
+["万魔甲",1,"防具",0,[25,0,0,0],"",[[308,440],0,0,[184,264],[374,506],[272,510],[255,493]]],
+["虫皇战甲★",0,"防具",0,[42,0,0,0],"",[[430,606],[430,606],0,0,[364,452],[255,408],[255,408]]],
+["璀璨遗迹法袍",0,"防具",0,[0,0,0,1],"遗迹兑换",[0,0,0,0,[264,474],[102,170],[136,255]]],
+["冥河之衣",0,"防具",0,[0,0,104,0],"",[0,0,[184,316],0,[202,334],[227,346],[217,336],0,12]],
+["英雄战铠★",0,"防具",0,[43,0,0,0],"",[0,0,[298,408],0,[390,514],[374,459],[374,459]]],
+["统御铠甲★",0,"防具",0,[0,12000,0,0],"",[0,0,[500,632],0,[418,550],[329,431],[329,431],0,5,0,20]],
+["月冕轻甲",0,"防具",0,[16,0,0,0],"迷雾岛",[0,0,[96,176],0,[210,386],[122,224],[102,190]]],
+["骸骨战铠",0,"防具",0,[49,0,0,0],"",[[576,708],0,0,[576,708],0,[323,408],[323,408],0,5]],
+["奇术师之衣★",0,"防具",0,[0,0,122,0],"",[0,0,[462,704],0,[308,418],[275,380],[275,380]]],
+["夜纹护胸",0,"防具",0,[16,0,0,0],"迷雾岛",[0,0,[88,176],0,[184,352],[102,190],[88,170]]],
+["虫皇甲",0,"防具",0,[23,0,0,0],"",[[176,308],[176,308],0,0,[242,440],[170,306],[170,306]]],
+["月澜法袍",0,"防具",0,[46,0,0,0],"黄昏旅店",[0,[484,660],0,0,[316,448],[302,394],[302,394],0,5]],
+["放逐者斗篷",0,"防具",0,[14,0,0,0],"幻境监牢",[0,0,[22,96],0,[298,430],[119,187],[136,238]]],
+["虚灵斗篷",0,"防具",0,[0,0,92,0],"",[0,0,0,[298,562],[154,242],[163,299],[170,306]]],
+["猎手轻甲",0,"防具",0,[26,0,0,0],"",[0,0,0,[330,572],[140,250],[163,306],[156,292]]],
+["月冕轻甲★",0,"防具",0,[0,12200,0,0],"",[0,0,[202,290],0,[408,496],[343,411],[309,377],0,0,15]],
+["熔岩铠甲",0,"防具",0,[16,0,0,0],"",[0,0,0,[74,154],[202,342],[74,142],[40,81]]],
+["全能鳞甲★",0,"防具",1,[24,0,0,0],"鳞甲★蓝图",[0,0,0,0,0,[183,268],[299,455]]],
+["魔骨战铠",0,"防具",0,[22,0,0,0],"",[0,0,0,0,[264,462],[170,306],[170,306]]],
+["血龙鳞甲★",0,"防具",0,[0,0,0,18],"",[0,0,[418,550],0,[470,690],[221,391],[255,357],0,10]],
+["诛灵法袍",0,"防具",0,[33,0,0,0],"",[0,[312,444],[308,430],0,0,[244,323],[316,374]]],
+["亵渎长袍",0,"防具",0,[0,0,131,0],"",[0,0,[448,602],0,[228,360],[295,391],[295,391]]],
+["米修斯之袍",0,"防具",0,[17,0,0,0],"精灵之冢",[0,[176,308],0,0,[176,308],[108,187],[142,265]]],
+["处刑夹克★",0,"防具",0,[0,13800,0,0],"",[[440,576],0,0,[144,228],[176,280],[346,421],[346,370]]],
+["结晶铠甲",0,"防具",0,[0,0,129,0],"",[[412,536],[412,536],0,0,[334,422],[306,391],[306,391]]],
+["蝶影风衣",0,"防具",0,[0,0,73,0],"",[0,0,[176,330],0,[198,418],[170,340],[170,340]]],
+["庇护所铠甲★",0,"防具",0,[37,0,0,0],"",[[382,492],[382,492],0,0,[294,404],[272,357],[272,357]]],
+["暗影之袍",0,"防具",0,[15,0,0,0],"支线",[0,[70,132],[52,88],0,[114,184],[54,102],[54,102]]],
+["辉银甲",0,"防具",0,[0,19000,0,0],"",[[532,654],0,[210,298],[210,298],[272,360],[397,493],[397,493],0,5]],
+["珍兽皮甲",0,"防具",0,[11,0,0,0],"墓葬",[0,0,[66,132],[66,132],0,[27,34],10]],
+["永生之衣",0,"防具",0,[31,0,0,0],"",[0,0,[154,272],0,[286,484],[180,323],[180,323]]],
+["武斗者铠甲",0,"防具",0,[3,0,0,0],"废弃角斗场",[[88,158],0,0,[88,158],0,[51,95]]],
+["岚之铠",0,"防具",0,[15,0,0,0],"云之国系列任务",[0,0,[110,210],0,[110,210],[68,122],[68,122],0,0,0,12]],
+["放逐者铠甲",0,"防具",0,[14,0,0,0],"幻境监牢",[0,0,[22,96],0,[298,430],[136,238],[119,187]]],
+["禁忌之袍",0,"防具",0,[8,0,0,9],"",[0,[264,528],0,0,0,[122,238],[156,299]]],
+["处刑夹克",0,"防具",0,[34,0,0,0],"",[[308,550],0,0,[100,214],[144,276],[295,367],[255,340],0,0,15]],
+["狡黠风衣",0,"防具",0,[48,0,0,0],"",[0,0,0,[514,646],[206,316],[326,411],[326,411]]],
+["圣者长袍★",0,"防具",0,[0,12200,0,0],"",[0,[104,202],[104,192],0,[268,356],[309,377],[343,411],0,0,0,0,10]],
+["钢铁傀儡铠甲",0,"防具",0,[20,0,0,0],"",[[220,404],0,0,0,0,[170,312],[153,272]]],
+["古精灵长袍",0,"防具",0,[0,0,43,0],"",[0,[66,122],0,[34,88],[132,246],[54,95],[85,170]]],
+["金燧火之衣★",0,"防具",1,[24,0,0,13],"燧火之衣★蓝图",[0,0,0,0,0,[170,227],[282,343],0,0,0,10]],
+["秽光战袍",0,"防具",0,[0,0,88,0],"",[0,0,[228,396],0,[188,426],[187,357],[187,357]]],
+["陨石大铠★",0,"防具",0,[42,0,0,0],"幻境监牢",[[272,360],[272,360],0,0,[360,492],[248,350],[248,350]]],
+["通魔战铠",0,"防具",0,[0,0,80,0],"",[[264,440],0,0,[132,242],[198,330],[187,323],[153,289]]],
+["腐毒鳞甲★",0,"防具",0,[0,0,0,18],"",[0,0,[426,558],0,[462,682],[255,357],[221,391],0,10]],
+["残月魔甲",0,"防具",0,[0,0,136,0],"",[[96,184],[96,184],[510,602],0,[518,628],[374,482],[374,482]]],
+["绝影·焕雷",0,"防具",0,[53,0,0,0],"",[[478,616],0,[290,386],[290,386],[180,272],[394,486],[394,486]]],
+["葬龙之铠",0,"防具",0,[0,0,101,0],"",[[382,528],[382,528],[110,242],0,0,[278,343],[312,374]]],
+["拂晓之甲",0,"防具",0,[50,0,0,0],"",[[506,682],0,0,0,[584,716],[323,408],[312,397],0,3]],
+["寒冬鳞甲",0,"防具",0,[14,0,0,0],"训练营",[0,[88,158],[52,104],0,[88,158],17,34]],
+["游魂之主法袍",0,"防具",0,[0,0,75,0],"",[0,[308,594],0,0,0,[170,306],[187,323]]],
+["圣灵长袍",0,"防具",0,[19,0,0,0],"",[0,[132,246],0,0,[198,352],[129,244],[153,289],0,0,0,0,12]],
+["魔钢板甲",0,"防具",0,[15,0,0,0],"永恒迷宫",[0,0,0,0,[70,132],[60,122],[60,122]]],
+["金板甲★",0,"防具",1,[30,0,0,0],"板甲★蓝图",[0,0,0,0,0,[299,455],[183,268],0,-8,0,-5]],
+["夜枭之衣★",0,"防具",0,[48,0,0,0],"故国王陵",[[52,118],0,0,[418,660],[224,334],[316,418],[316,418]]],
+["暗物质服",0,"防具",0,[0,660,0,0],"",[0,0,0,0,[220,386],[170,292],[170,292]]],
+["怒涛鳞甲",0,"防具",0,[16,0,0,0],"",[0,0,0,0,[246,492],[102,238],[95,224]]],
+["腐毒鳞甲",0,"防具",0,[0,0,34,0],"",[0,0,0,0,[210,378],[34,61],[34,61]]],
+["泰坦战铠★",0,"防具",0,[15,0,111,0],"",[[316,580],0,[250,338],0,0,[255,374],[255,374]]],
+["绿野之息",0,"防具",0,[52,0,0,0],"",[0,[518,646],[396,488],0,[386,492],[377,489],[377,489],0,5]],
+["暗灵熔岩甲★",0,"防具",0,[41,0,0,0],"",[0,[324,412],0,[148,236],[346,478],[306,391],[306,391],0,0,0,0,15]],
+["恒金锁甲★",0,"防具",1,[24,3500,0,0],"锁甲★蓝图",[0,0,0,0,0,[244,299],[156,183]]],
+["永生之衣★",0,"防具",0,[0,0,0,20],"",[0,0,[456,602],0,[418,562],[251,363],[224,353],0,15]],
+["云中铠★",0,"防具",0,[46,0,0,0],"黄昏旅店",[0,0,[496,716],0,[290,448],[289,408],[289,408],0,0,0,20]],
+["霜雪之衣",0,"防具",0,[14,0,0,0],"幻境监牢",[[56,148],[56,148],0,0,[176,276],[119,204],[119,204]]],
+["邪瞳大铠",0,"防具",0,[20,0,0,0],"",[0,0,[132,246],0,[132,246],[153,299],[170,289],0,10]],
+["金蛮族甲★",0,"防具",1,[24,6200,0,0],"蛮族甲★蓝图",[0,0,0,0,0,[241,299],[142,176],0,0,30,-3]],
+["巨兽战甲",0,"防具",0,[0,0,0,9],"",[[264,528],0,0,0,0,[153,289],[136,255]]],
+["千魂禁袍★",0,"防具",0,[0,13000,0,0],"",[0,[374,484],[166,254],0,[396,484],[299,384],[333,418],0,0,0,0,15]],
+["硬皮甲",0,"防具",0,[11,0,0,0],"墓葬",[0,0,[66,132],[66,132],0,0,27,0,0,0,8]],
+["净灵长袍",0,"防具",0,[0,0,134,0],"",[0,[532,642],[532,620],0,[158,246],[248,343],[336,445],0,5]],
+["龙王鳞甲",0,"防具",0,[42,0,0,0],"",[[412,566],0,[250,382],0,0,[265,374],[265,374]]],
+["月之铠",0,"防具",0,[17,0,0,0],"月岛",[0,0,[254,510],0,0,[136,255],[136,255]]],
+["血龙鳞甲",0,"防具",0,[0,0,38,0],"",[0,0,0,0,[264,474],[68,136],[68,136]]],
+["泰坦战铠",0,"防具",0,[15,0,0,0],"",[[52,122],0,[52,88],0,[158,264],[74,122]]],
+["黑金战甲",0,"防具",0,[0,0,0,16],"",[[330,594],0,0,[154,242],0,[170,306],[146,265]]],
+["薄暮之袍",0,"防具",0,[50,0,0,0],"",[0,[594,770],0,0,[496,628],[312,397],[323,408],0,3]],
+["潮汐战甲",0,"防具",0,[45,0,0,0],"",[[484,616],0,0,0,[382,492],[309,401],[309,401],0,5]],
+["璀璨遗迹板甲",0,"防具",0,[0,0,0,1],"遗迹兑换",[0,0,0,0,[264,474],[136,255],[102,170],0,0,0,-3]],
+["献祭者长袍★",0,"防具",0,[0,0,112,0],"",[0,[418,594],0,0,[286,396],0,[391,578],0,0,20]],
+["云中铠",0,"防具",0,[16,0,0,0],"云之国系列任务",[0,0,[140,254],0,[140,254],[170,306],[170,306],0,0,0,15]],
+["精灵战甲",0,"防具",0,[47,0,0,0],"",[[650,760],[650,760],0,0,0,[346,459],[346,459],0,5]],
+["首领大铠",0,"防具",0,[17,0,0,0],"灵魂神殿",[[80,140],0,0,[80,140],0,[50,100],[50,100]]],
+["夺魂者之铠",0,"防具",0,[0,0,69,0],"",[0,0,0,0,[264,440],[163,299],[163,299]]],
+["灵蛇铠",0,"防具",0,[30,0,0,0],"",[0,0,[316,572],0,[162,250],[153,272],[153,272]]],
+["戏命风衣",0,"防具",0,[52,0,0,0],"",[[220,320],0,0,[646,786],[206,294],[367,465],[367,465]]],
+["夜枭之衣",0,"防具",0,[33,0,0,0],"故国王陵",[[44,82],0,0,[374,594],[158,246],[241,326],[241,326]]],
+["霜雪时铠★",0,"防具",0,[0,11800,0,0],"",[[214,280],[214,280],0,[496,628],[224,312],[306,408],[306,408]]],
+["通魔斗者战铠★",0,"防具",0,[40,0,80,0],"",[[390,522],0,[264,352],[264,352],[92,224],[272,408],[272,408]]],
+["献祭者长袍",0,"防具",0,[0,0,32,0],"",[0,[88,158],0,0,[132,236],[6,17],[51,68],0,0,10]],
+["源之铠",0,"防具",0,[18,0,53,0],"",[0,0,0,0,[264,474],[136,272],[136,272]]],
+["涤秽圣衣",0,"防具",0,[32,0,0,0],"",[0,[382,470],[286,396],0,0,[272,340],[302,357],0,0,25]],
+["银狼大衣",0,"防具",0,[16,0,0,0],"",[0,0,[22,44],[92,166],[140,254],[51,102],[40,85],0,0,0,15]],
+["深渊之衣",0,"防具",0,[48,0,0,0],"",[[60,104],0,0,[506,682],[506,682],[295,397],[295,397]]],
+["英雄之铠",0,"防具",0,[0,0,51,0],"",[0,0,[132,246],0,[210,386],[142,272],[102,190]]],
+["狂涛之甲",0,"防具",0,[31,0,0,0],"",[0,0,[220,338],0,[220,338],[173,367],[173,367]]],
+["龙孽战甲",0,"防具",0,[49,0,0,0],"",[[390,522],0,[250,360],[220,286],[290,378],[316,401],[282,350],0,3]],
+["祖龙法袍",0,"防具",0,[0,0,46,0],"",[0,[92,162],[88,158],0,[136,250],[68,129],[81,163]]],
+["逆命者长袍",0,"防具",0,[46,0,0,0],"",[0,[352,572],[176,316],0,[198,330],[319,421],[319,421]]],
+["时之铠",0,"防具",0,[0,500,0,0],"",[0,0,0,[264,528],0,[142,278],[153,289]]],
+["狂沙之甲",0,"防具",0,[51,0,0,0],"",[[104,192],[104,192],[462,594],0,[536,646],[380,476],[380,476]]],
+["雾鸦斗篷",0,"防具",0,[0,13400,0,0],"",[[176,264],[176,264],[440,704],0,0,[282,384],[282,384]]],
+["陨石大铠",0,"防具",0,[17,0,0,0],"精灵之冢",[0,0,0,0,[242,440],[170,323],[170,323],0,-10]],
+["御魔者长袍",0,"防具",0,[8,0,0,0],"远山庄园",[0,[66,132],[26,52],[39,79],0,10,[51,68]]],
+["祖龙法袍★",0,"防具",0,[0,0,116,0],"",[0,[440,594],[220,352],0,0,[238,408],[238,408],0,0,0,0,10]],
+["魔狼战甲",0,"防具",0,[0,0,98,0],"",[[294,470],0,[242,330],[110,220],[224,356],[204,340],[170,306]]],
+["焚金甲",0,"防具",0,[0,0,140,0],"",[[396,536],0,[180,268],[290,378],[290,378],[333,435],[295,380],0,5]],
+["暴君铠甲★",0,"防具",0,[36,0,0,0],"",[[396,660],0,0,0,[242,330],[357,598],0,0,0,25]],
+["秽影之袍",0,"防具",0,[0,0,0,16],"",[0,[330,510],[154,264],0,[220,396],[180,316],[187,323]]],
+["黑金灵甲★",0,"防具",0,[0,13200,0,0],"",[[440,602],0,0,[440,602],[166,264],[255,350],[255,350]]],
+["虚空长袍",0,"防具",0,[0,17000,0,0],"",[0,0,[562,708],0,[242,404],[370,455],[370,455]]],
+["千魂禁袍",0,"防具",0,[20,0,0,0],"",[0,[132,246],0,0,[132,246],[153,272],[170,312],0,0,0,0,10]],
+["暴君铠甲",0,"防具",0,[14,0,0,0],"",[[242,374],0,0,0,0,34,0,0,0,10]],
+["古精灵长袍★",0,"防具",0,[38,0,0,0],"",[0,[272,492],[118,206],0,[66,132],[255,374],[255,374]]],
+["秽影之袍★",0,"防具",0,[49,0,0,0],"",[0,[580,712],[474,584],0,[118,184],[282,350],[316,401],0,3]],
+["银月鳞甲★",0,"防具",0,[0,0,121,0],"",[0,0,[412,588],[232,342],[400,532],[265,377],[265,377],0,0,0,20]],
+["塔拉冰甲",0,"防具",0,[6,0,0,0],"支线",[0,0,0,0,[132,220],51,0,0,0,0,-2]],
+["森之法袍",0,"防具",0,[23,0,0,0],"",[0,[242,418],[132,246],0,[198,374],[163,299],[163,299]]],
+["治安官护甲★",0,"防具",0,[0,9400,0,0],"",[0,0,[286,374],0,[286,374],[187,306],[187,306]]],
+["幻影战袍",0,"防具",0,[32,0,0,0],"",[[140,250],0,0,[352,594],0,[170,312],[163,299],0,0,20]],
+["符文师精金甲★",0,"防具",1,[24,0,0,0],"符文师护甲★蓝图",[0,0,0,0,0,[214,268],[214,268]]],
+["神圣教会板甲",0,"防具",0,[3,0,0,0],"裁判所",[[33,66],0,0,0,[66,101],[61,119],[17,34],0,0,0,0,5]],
+["夺魂者之铠★",0,"防具",0,[0,14100,0,0],"",[[70,158],[70,158],[466,628],0,[382,514],[333,435],[333,435],0,0,0,0,15]],
+["庇护所铠甲",0,"防具",0,[0,0,25,0],"",[[88,158],0,0,0,[132,236],51]],
+["奇术师之衣",0,"防具",0,[0,0,78,0],"",[[154,286],0,[330,484],0,[132,264],[136,306],[119,289]]],
+["森之法袍★",0,"防具",0,[0,13500,0,0],"",[0,[462,682],0,0,[88,198],[340,428],[340,428]]],
+["圣者长袍",0,"防具",0,[17,0,0,0],"古精灵语石碑",[0,[96,166],[88,158],0,[158,308],[105,193],[119,221]]],
+["启迪长袍",0,"防具",0,[0,13700,0,0],"",[0,[562,668],[386,536],0,[132,232],[302,353],[336,404],0,0,0,0,15]],
+["禁忌铠甲★",0,"防具",0,[44,0,0,0],"",[[440,616],[440,616],0,0,[242,374],[265,367],[265,367],0,5]],
+["夜之印",1,"饰品",0,[0,0,89,0],"",[0,0,[528,660],[440,704],[396,572],[47,108],[37,54],0,10]],
+["影兽之心★",1,"饰品",0,[50,0,67,0],"",[0,[602,756],[554,708],0,[558,712],[88,129],[112,136],0,10,0,25,30]],
+["魔雾缎带",1,"饰品",0,[0,0,0,17],"",[[440,704],[440,704],[440,704],[440,704],[440,704],0,0,0,10,60]],
+["仿制古精灵王冠",1,"饰品",0,[26,0,0,0],"",[[132,264],0,[286,528],0,[198,396],[85,119],[85,119],0,15]],
+["幽影之触★",1,"饰品",0,[45,0,0,0],"",[[360,452],0,[360,452],[500,760],[360,452],[54,91],[54,91],0,10,10,30]],
+["死灵之书",1,"饰品",0,[0,0,0,9],"",[0,[352,660],[166,286],0,[220,352],0,0,0,0,25]],
+["圣者秘典",1,"饰品",0,[52,0,0,0],"",[0,[738,998],[668,852],0,[408,536],[57,159],[57,159],0,0,35]],
+["红蓝宝石戒指★",1,"饰品",1,[25,2600,0,0],"蓝宝石戒指★蓝图",[0,0,0,0,0,0,0,0,15]],
+["腐败刻印★",1,"饰品",0,[46,0,0,16],"",[[518,760],[518,760],[518,760],[518,760],[518,760],0,0,0,10,50]],
+["红圣骑士之盾★",1,"饰品",1,[25,0,0,0],"圣骑士之盾★蓝图",[0,0,0,0,0,[85,170],[44,85],0,0,0,0,25]],
+["腐烂国度刻印",1,"饰品",0,[0,0,0,16],"",[[418,660],[418,660],[418,660],[418,660],[418,660],0,0,0,10,50]],
+["古精灵王冠★",1,"饰品",0,[35,0,0,0],"",[[320,440],[320,440],[572,770],0,[188,276],[105,173],[105,173],0,20]],
+["兽神之心",1,"饰品",0,[20,0,0,0],"",[[352,632],0,0,[352,632],[352,632],0,0,0,15]],
+["幻境之主魔冠",1,"饰品",0,[0,0,0,11],"",[0,0,[286,528],[158,308],[220,418],[61,102],[61,102],0,15]],
+["无畏骑士圣冠",1,"饰品",0,[0,0,0,10],"",[[272,510],0,[158,334],0,[210,396],[61,102],[61,102],0,20]],
+["虚空之冠",1,"饰品",0,[31,0,0,20],"",[[382,462],[382,462],[646,880],0,[528,704],[74,163],[74,163],0,15]],
+["冥界之心",1,"饰品",0,[19,0,0,0],"",[[341,561],[341,561],[341,561],[341,561],[341,561],0,0,0,10]],
+["深海之心",1,"饰品",0,[16,0,0,10],"野生克拉肯",[0,[352,660],[308,616],0,[308,616],[54,95],[68,108],0,10,10]],
+["腐败之心",1,"饰品",0,[35,0,0,0],"",[[132,264],0,[440,572],[528,748],[572,660],[57,129],[51,78],0,10,10]],
+["浩劫徽印",1,"饰品",0,[15,0,0,0],"支线或兑换",[[158,334],0,[264,518],[158,334],0,[40,85],[40,85],0,10]],
+["虚空之心",1,"饰品",0,[33,0,0,0],"",[0,[624,704],[606,704],0,[606,704],[95,163],[108,176],0,0,0,0,30]],
+["万物韵律",1,"饰品",0,[47,0,0,0],"",[0,[558,866],[602,822],0,[562,738],[81,142],[81,142]]],
+["幻境之主圣冠",1,"饰品",0,[0,0,0,11],"",[0,0,[286,528],[158,308],[220,418],[61,102],[61,102],0,15]],
+["机械之心",1,"饰品",0,[31,0,0,0],"",[[132,308],[132,308],[286,726],0,[198,440],[119,153],[119,153],0,15]],
+["贪婪魔盒",1,"饰品",0,[32,0,0,0],"",[[272,492],[272,492],[272,492],[272,492],[272,492],[102,136],[102,136],0,30,15,15,15]],
+["扼神假面",1,"饰品",0,[48,0,0,0],"",[[544,852],0,0,[646,778],[580,800],[91,142],[85,136],0,10,35]],
+["混沌之冠",1,"饰品",0,[49,0,0,0],"",[[598,928],0,0,0,[1204,1534],[78,129],[71,122],0,10,30]],
+["死灵之书★",1,"饰品",0,[37,0,0,0],"",[0,[572,792],[572,704],0,[550,638],[64,115],[71,122],0,0,30]],
+["贤者之书",1,"饰品",0,[17,0,0,0],"精灵之冢",[0,[264,474],[264,474],0,[264,474],0,0,0,10,10]],
+["英雄圣冠★",1,"饰品",0,[0,0,0,19],"",[[484,748],0,[198,286],[462,594],[220,484],[68,119],[68,119],0,20,20]],
+["红蛮族勇士护腕★",1,"饰品",1,[25,0,0,13],"蛮族勇士护腕★蓝图",[0,0,0,0,0,0,0,0,0,30]],
+["五彩魔心★",1,"饰品",0,[43,0,0,0],"",[0,[506,836],[594,836],0,[510,642],[68,125],[68,125],0,0,35]],
+["浩劫徽印★",1,"饰品",0,[38,0,0,0],"",[[396,550],[396,550],[374,748],0,0,[115,170],[115,170],0,15]],
+["红龙虾护手★",1,"饰品",1,[26,0,0,0],"龙虾护手★蓝图",[0,0,0,0,0,0,[68,85],0,0,20]],
+["暗蚀鳞袋",1,"饰品",0,[46,0,0,0],"黄昏旅店",[[44,110],[44,110],[452,672],[536,624],[682,814],[85,176],[74,159],0,0,0,35]],
+["神力假面",1,"饰品",0,[53,0,0,0],"",[[690,976],0,[324,422],[324,422],[690,844],[88,142],[81,136],0,10]],
+["宝石龙晶坠",1,"饰品",0,[27,0,0,0],"",[0,[484,704],[528,660],0,[484,616],[98,132],[112,146],0,10,25]],
+["至高星国勋章★",1,"饰品",0,[37,10000,0,0],"",[704,704,704,704,704,163,163,0,15,15,15,15]],
+["焚天魔印",1,"饰品",0,[25,0,0,0],"",[[386,632],[386,632],[386,632],[386,632],[386,632],0,0,0,10,40]],
+["蓝龙法冠",1,"饰品",0,[23,0,0,0],"",[0,[132,264],[286,528],0,[198,396],[85,119],[85,119],0,15]],
+["焚天魔印★",1,"饰品",0,[44,0,0,0],"",[[462,748],[462,748],[462,748],[462,748],[462,748],0,0,0,10,45]],
+["地狱之眼",1,"饰品",0,[23,0,0,0],"灵魂神殿 · 恶魔之门完全体",[[264,484],[264,484],[264,484],[264,484],[264,484],[153,187],[153,187],0,25,10,10,10]],
+["战鬼之心",1,"饰品",0,[0,0,0,15],"",[[484,704],0,[528,660],0,[528,660],0,0,0,15,10]],
+["贪婪之眼★",1,"饰品",0,[0,12500,0,0],"",[[290,510],[290,510],[290,510],[290,510],[290,510],[91,193],[91,193],0,30,20,20,20]],
+["战鬼之心★",1,"饰品",0,[0,0,127,15],"",[[572,836],0,[628,760],0,[606,760],[85,136],[78,129],0,10,40]],
+["幽影之翼挂坠",1,"饰品",0,[24,0,0,0],"",[[352,632],0,[352,632],[352,632],0,0,0,0,10,0,25]],
+["朽梦行囊",1,"饰品",0,[0,0,108,0],"",[0,0,[396,660],[488,576],[616,792],[102,170],[51,153],0,0,0,30]],
+["幻境冠冕★",1,"饰品",0,[40,0,0,0],"",[[242,352],[242,352],[440,704],[242,352],[110,220],[129,170],[129,170],0,15]],
+["至高星国勋章",1,"饰品",0,[0,1250,0,0],"",[440,440,440,440,440,102,102,0,10,10,10,10]],
+["兽神之心★",1,"饰品",0,[20,0,0,18],"",[[572,792],0,0,[572,704],[484,704],[71,122],[64,115],0,15,40]],
+["影兽之心",1,"饰品",0,[20,0,67,0],"影兽第九阶段",[0,[352,632],[352,632],0,[352,632],[61,102],[61,102],0,15,0,0,15]],
+["红净化护符★",1,"饰品",1,[29,0,0,0],"净化护符★蓝图",[0,0,0,0,0,0,0,0,0,0,20,20]],
+["红符文之戒★",1,"饰品",1,[25,4100,0,0],"符文之戒★蓝图",[0,0,0,0,0,0,0,0,25]],
+["自然之心★",1,"饰品",0,[41,0,95,0],"",[[418,682],[418,682],[418,682],[418,682],[924,1232],[85,136],[85,136],0,15,15,15,15]],
+["腐烂国度之戒",0,"饰品",0,[0,0,0,16],"",[0,0,[320,506],[320,506],0,0,0,0,10]],
+["不朽之盾★",0,"饰品",0,[0,0,128,0],"",[0,0,0,0,[430,694],[163,282],[163,282]]],
+["守护指环",0,"饰品",0,[11,0,0,0],"元素塔",[0,0,0,0,[132,220],0,0,0,0,0,10]],
+["魔灵指环★",0,"饰品",0,[37,0,0,0],"",[0,[550,660],[360,514],0,0,0,0,0,10]],
+["暗影之盾",0,"饰品",0,[14,0,0,0],"影兽",[0,0,0,0,[70,114],[68,108],[27,51]]],
+["未名之戒",0,"饰品",0,[20,0,0,0],"",[0,[220,418],[220,418],0,0,0,0,0,10,10,5,5]],
+["魔力臂章",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,[100,150]]],
+["魔剑士之戒★",0,"饰品",0,[38,0,0,0],"",[[198,330],[198,330],0,0,[198,264],[34,68],[34,68],0,15,0,0,15]],
+["血牙挂坠",0,"饰品",0,[0,18000,0,0],"",[0,[456,610],[286,404],0,[484,594],[95,146],[88,132],0,10]],
+["圣诫",0,"饰品",0,[18,0,0,0],"故国王陵",[0,[254,386],[254,386],0,[118,176],[10,37],[10,37],0,0,0,0,10]],
+["天命之轮★",0,"饰品",0,[0,0,0,19],"",[0,0,[404,712],[422,514],[374,638],[30,61],[30,61],0,15,0,0,15]],
+["璀璨遗迹吊坠",0,"饰品",0,[0,0,0,1],"遗迹兑换",[0,[132,236],[132,236],0,0,0,[17,34]]],
+["戮魂镜",0,"饰品",0,[0,0,59,0],"",[0,[220,422],[132,246],0,[132,246],0,[34,51],0,10]],
+["元素指环",0,"饰品",0,[11,0,0,0],"元素塔",[0,[132,246],0,0,0,[10,23],[17,37]]],
+["秽灵之戒",0,"饰品",0,[19,0,0,0],"",[0,0,[220,440],[132,246],[132,246]]],
+["能源之戒",0,"饰品",0,[3,0,0,0],"裁判所",[[66,132],0,0,0,[132,202],[6,13],[6,13]]],
+["粘滞指环",0,"饰品",0,[28,0,0,0],"",[[176,330],0,[176,330],0,[132,286],0,0,0,10]],
+["备用腰包",0,"饰品",0,[0,0,0,20],"",[0,0,0,0,[496,748],[302,408],[302,408],0,20,0,0,10]],
+["邪恶挂坠★",0,"饰品",0,[0,10400,0,0],"",[0,[484,704],[220,352],0,[110,176],[34,61],[34,61],0,0,0,0,15]],
+["斯科尔之戒",0,"饰品",0,[13,0,0,0],"古精灵语石碑",[0,0,[104,184],0,[158,280],0,0,0,5]],
+["灵心吊坠",0,"饰品",0,[48,0,0,0],"",[0,[584,804],0,0,0,[20,37],[20,37],0,5]],
+["戮魂挂坠★",0,"饰品",0,[40,0,0,0],"",[0,[198,330],[514,646],0,0,0,0,0,10]],
+["冥骨风暴号角",0,"饰品",0,[16,0,0,0],"迷雾岛",[[176,308],0,0,[70,114],[66,122],0,0,0,0,20]],
+["命运之轮",0,"饰品",0,[0,0,53,0],"",[0,0,[132,220],[132,220],[154,308],0,0,0,0,0,0,15]],
+["黎明护印",0,"饰品",0,[0,8800,0,0],"",[0,[352,528],[352,528],0,[176,264],0,0,0,0,0,0,15]],
+["璀璨遗迹指环",0,"饰品",0,[0,0,0,1],"遗迹兑换",[[132,236],0,[132,236],0,0,0,0,0,15]],
+["天使之轮",0,"饰品",0,[0,4800,0,0],"",[0,0,[308,594],0,[286,550],0,0,0,15]],
+["抗争者之心",0,"饰品",0,[17,0,0,0],"月岛",[0,0,0,0,[396,792]]],
+["迅捷之靴",0,"饰品",0,[11,0,0,0],"墓葬",[0,0,[66,132],[66,132],0,0,0,0,0,0,6]],
+["异族护手",0,"饰品",0,[16,0,0,0],"",[[210,378],0,0,0,0,[23,47],0,0,0,15]],
+["梦魇之盾",0,"饰品",0,[0,0,79,0],"",[0,0,0,0,[264,352],[146,265],[146,265],0,0,0,-30]],
+["五彩魔戒",0,"饰品",0,[21,0,0,0],"",[0,[242,448],[242,448],0,0,0,0,0,10]],
+["光羽之靴",0,"饰品",0,[16,0,0,0],"迷雾岛",[0,0,[140,254],[96,176],[66,122],0,0,0,0,0,15]],
+["君王臂铠",0,"饰品",0,[19,0,0,0],"",[[352,660],0,0,0,0,[61,108],0,0,10,30]],
+["蛮族束腰",0,"饰品",0,[17,0,0,0],"灵魂神殿",[[70,140],0,0,[70,140],[40,80]]],
+["银血徽章",0,"饰品",0,[35,0,0,0],"",[[220,330],[220,330],[396,528],0,[198,374],0,0,0,10,0,0,10]],
+["碧霄挂坠",0,"饰品",0,[0,6600,0,0],"",[0,0,[264,352],0,[286,374],[85,153],[71,139]]],
+["英雄之盾★",0,"饰品",0,[0,12800,61,0],"",[0,0,[506,660],0,[646,756],[159,289],[159,289],0,12,0,0,18]],
+["黑暗舞者面具",0,"饰品",0,[0,2200,0,0],"",[[110,202],0,0,[264,506],[132,246],[20,34],[20,34],0,10]],
+["猎食獠牙",0,"饰品",0,[36,0,0,0],"",[[330,594],0,0,0,[286,374],0,0,0,20]],
+["神恩圣冕★",0,"饰品",0,[50,0,0,0],"",[0,[382,492],[408,540],0,[184,298],[74,119],[71,105],0,0,0,0,25]],
+["血魔戒指",0,"饰品",0,[0,8000,0,0],"",[[404,712],0,0,0,[100,232],[71,119],0,0,10,35]],
+["黑蛇戒指",0,"饰品",0,[47,0,0,0],"",[[444,576],0,0,[290,404],[510,642],[30,61],[30,61],0,10,10]],
+["魔龙之心",0,"饰品",0,[18,0,0,0],"古代残片任务",[0,0,[264,528],0,[264,528]]],
+["残忍指环",0,"饰品",0,[11,0,0,0],"墓葬",[0,0,[66,132],[66,132],0,0,0,0,0,10]],
+["魔鳞护腕",0,"饰品",0,[0,0,0,17],"",[0,0,[440,572],0,[188,338],[88,156],[88,156],0,10]],
+["异族将领指环★",0,"饰品",0,[0,0,0,19],"",[[316,492],0,[154,242],[360,484],[198,286],[44,78],[44,78],0,5]],
+["邪神之瞳",0,"饰品",0,[0,0,60,0],"",[0,[220,440],[220,440],0,0,0,0,0,10]],
+["全能芯片",0,"饰品",0,[0,0,35,0],"",[[88,162],[88,162],[88,162],[88,162],[88,162],0,0,0,5]],
+["混沌星晷★",0,"饰品",0,[0,11200,0,0],"",[[462,616],[462,616],0,[254,320],[232,320],[44,74],[44,74],0,15]],
+["夺魂之戒",0,"饰品",0,[0,0,44,0],"",[0,[104,184],0,0,[158,280],[23,47],[20,40],0,10]],
+["王国圣戒★",0,"饰品",0,[0,9800,0,0],"",[0,[294,470],[338,558],0,[232,320],[34,61],[34,61],0,0,0,0,15]],
+["涤秽吊坠",0,"饰品",0,[32,0,0,0],"",[0,[396,572],[122,232],0,0,0,0,0,12]],
+["海洋之心",0,"饰品",0,[28,0,0,0],"",[0,0,0,0,[440,924],0,0,0,10]],
+["猎食獠牙★",0,"饰品",0,[36,0,0,20],"",[[488,642],0,[272,386],0,[386,514],0,0,0,20]],
+["月之戒",0,"饰品",0,[17,0,0,0],"月岛",[0,0,[220,440],[220,440],0,0,0,0,10]],
+["风精灵指环★",0,"饰品",0,[0,0,114,0],"",[[176,242],0,0,[418,638],[154,220],[37,57],[37,57],0,10,0,35]],
+["魔剑士之戒",0,"饰品",0,[14,0,0,0],"",[0,0,0,0,0,0,50]],
+["源生戒指",0,"饰品",0,[0,5800,0,0],"",[0,0,[210,440],0,[210,440],[51,85],[51,85],0,10,0,0,15]],
+["启悟者雕像",0,"饰品",0,[52,0,0,0],"",[0,[484,628],[276,386],0,[452,566],[78,139],[78,139],0,10]],
+["魔石盾牌",0,"饰品",0,[26,0,0,0],"",[0,0,[88,154],0,[268,346],[136,255],[136,255]]],
+["堕落臂章",0,"饰品",0,[16,0,0,0],"迷雾岛",[0,[176,308],[70,114],0,[66,122],0,0,0,15]],
+["异界芯片",0,"饰品",0,[0,0,54,0],"",[[96,166],0,[104,176],0,[158,316],[34,61],[34,61]]],
+["封印手链",0,"饰品",0,[0,9000,0,0],"",[[352,638],[352,638],0,0,0,0,0,0,15]],
+["魔龙之戒★",0,"饰品",0,[41,0,0,0],"",[[232,378],[232,378],[492,694],0,[492,694],0,0,0,15]],
+["远足之靴",0,"饰品",0,[7,0,0,0],"幽谷",[0,[132,246],0,0,0,[6,13],[6,13],0,0,0,3]],
+["异界指环",0,"饰品",0,[0,0,42,0],"",[0,0,0,[104,184],[158,280],[23,47],[17,34],0,0,0,15]],
+["圣辉护腕",0,"饰品",0,[0,8400,0,0],"",[[308,440],[308,440],0,0,[176,264],[91,159],[78,146]]],
+["洞见之戒",0,"饰品",0,[0,0,132,0],"",[0,[440,616],[382,470],0,[470,822],0,0,0,22]],
+["璀璨遗迹护符",0,"饰品",0,[0,0,0,1],"遗迹兑换",[0,[132,236],0,0,[192,352],0,0,0,0,0,0,10]],
+["辉煌抗争之章★",0,"饰品",0,[0,10800,0,0],"",[[396,616],0,[198,286],[198,286],0,0,0,0,20]],
+["金蛮族勇士护腕★",0,"饰品",1,[24,0,0,13],"蛮族勇士护腕★蓝图",[0,0,0,0,0,0,0,0,0,25]],
+["蛮族指环",0,"饰品",0,[17,0,0,0],"灵魂神殿",[[70,140],0,0,[70,140],[40,80],0,0,0,0,22]],
+["晚星吊坠",0,"饰品",0,[0,7000,0,0],"",[0,[352,616],[360,550],0,[154,352],[34,51],[57,74],0,10]],
+["扼命骨戒",0,"饰品",0,[36,0,0,0],"",[0,[176,286],[418,506],0,[166,228],0,0,0,12]],
+["暮莺之戒★",0,"饰品",0,[42,0,0,0],"",[0,0,[440,672],[440,672],0,0,0,0,10]],
+["影兽假面",0,"饰品",0,[18,0,0,0],"影兽",[0,[220,440],[220,440],0,0,0,0,0,10,0,10]],
+["星骸骨戒",0,"饰品",0,[0,0,84,0],"",[0,[264,462],[264,462],0,0,[37,54],[37,54],0,0,0,0,12]],
+["夺魂假面★",0,"饰品",0,[39,0,0,0],"",[0,[506,616],[492,602],0,[66,154],[37,57],[37,57],0,15,0,15,15]],
+["英雄之盾",0,"饰品",0,[0,0,61,0],"",[[132,220],0,0,0,[158,316],[102,204],[68,136]]],
+["混沌启示",0,"饰品",0,[49,0,0,0],"",[0,[572,704],[572,704],0,0,0,0,0,0,0,0,15]],
+["庇护所指环★",0,"饰品",0,[45,0,0,0],"",[[400,536],0,[324,418],0,[558,954],0,0,0,22]],
+["诅咒之盾",0,"饰品",0,[23,0,0,0],"",[0,0,0,0,[264,352],[153,272],[153,272],0,0,0,-30]],
+["蓝宝石护符",0,"饰品",0,[0,15000,0,0],"",[0,0,[500,726],0,[430,550],[57,125],[57,125]]],
+["古精灵戒指",0,"饰品",0,[47,0,0,0],"",[[478,610],[478,610],0,0,0,0,0,0,5,0,0,25]],
+["星骸玉坠★",0,"饰品",0,[43,0,0,0],"",[0,[352,470],[352,470],0,[580,704],[27,61],[27,61],0,12,0,0,15]],
+["黄沙魔盾★",0,"饰品",0,[39,0,0,0],"",[0,0,[408,572],0,[506,616],[187,272],[187,272],0,5,0,0,5]],
+["魔晶挂坠",0,"饰品",0,[15,0,0,0],"永恒迷宫",[0,[52,88],0,0,[52,88],0,[80,156]]],
+["光铸天国束带",0,"饰品",0,[16,0,0,0],"迷雾岛",[0,[176,308],0,[70,114],[66,122],0,0,0,0,0,0,10]],
+["邪恶挂坠",0,"饰品",0,[0,0,31,0],"",[0,0,0,0,[246,412]]],
+["莺之铃铛",0,"饰品",0,[0,3200,0,0],"",[0,0,[286,484],[286,484],0,0,0,0,10]],
+["神恩圣冕",0,"饰品",0,[0,0,106,0],"",[0,[308,484],[352,528],0,[110,286],[74,112],[57,102],0,0,0,0,20]],
+["碧霄挂坠★",0,"饰品",0,[0,17600,0,0],"",[0,0,[602,778],0,[602,778],[98,146],[98,146]]],
+["邪神秽瞳★",0,"饰品",0,[0,0,118,0],"",[0,[374,506],[374,506],0,[78,140],0,0,0,10,0,0,10]],
+["金蓝宝石戒指★",0,"饰品",1,[24,2600,0,0],"蓝宝石戒指★蓝图",[0,0,0,0,0,0,0,0,12]],
+["星辰护手",0,"饰品",0,[53,0,0,0],"",[[500,628],0,[338,448],0,[418,528],[85,136],[85,136],0,10]],
+["恶魔铃铛",0,"饰品",0,[22,0,0,0],"",[0,[242,440],0,0,[242,440],[34,51],[34,51],0,10,0,0,12]],
+["异界巨魔指环",0,"饰品",0,[0,0,102,0],"",[[346,518],[346,518],[154,242],0,0,0,0,0,15]],
+["辐射戒指★",0,"饰品",0,[46,0,0,0],"",[0,0,[418,650],0,[408,584],[54,88],[54,88],0,10]],
+["将领护手",0,"饰品",0,[0,0,33,0],"",[0,0,[88,158],0,[132,236],[17,34],0,0,5]],
+["黑锋之戒",0,"饰品",0,[0,0,74,0],"",[[308,506],0,0,0,[330,528],0,0,0,10,20]],
+["暗影晶坠",0,"饰品",0,[17,0,0,0],"影兽",[0,[176,286],0,0,[176,286],0,0,0,0,0,0,15]],
+["噬力虫链",0,"饰品",0,[0,0,81,0],"",[[176,330],0,[176,330],0,[132,286],0,0,0,10]],
+["裁决之盾★",0,"饰品",0,[0,13300,99,0],"",[0,0,[56,144],0,[444,686],[173,292],[173,292]]],
+["黑暗面具★",0,"饰品",0,[0,0,125,0],"",[[158,224],0,0,[510,686],[184,272],[30,64],[30,64],0,10,0,25]],
+["黄沙之盾",0,"饰品",0,[15,0,0,0],"",[0,0,[60,104],[52,88],[132,246],[68,129],[17,37]]],
+["血魔密铃",0,"饰品",0,[0,0,0,17],"",[0,[418,660],[396,528],0,[198,374],0,0,0,10]],
+["月之戒★",0,"饰品",0,[0,0,139,0],"",[0,0,[536,704],[536,704],[66,140],[27,54],[27,54],0,10,20]],
+["龙之晶坠★",0,"饰品",0,[44,0,0,0],"",[0,0,[506,858],0,0,[30,68],[30,68],0,0,-80,0,20]],
+["枯夜挂坠",0,"饰品",0,[19,0,0,0],"灰岩圣窟",[0,[242,448],0,0,[242,448],[34,51],[34,51],0,10]],
+["抗争勋章",0,"饰品",0,[20,0,0,0],"",[[198,264],0,0,[198,264],0,0,0,0,10,10]],
+["英雄头巾",0,"饰品",0,[23,0,0,0],"",[[198,396],0,[132,246],[132,246],[242,440],[34,51],[34,51],0,10]],
+["修罗之盾",0,"饰品",0,[0,0,103,0],"",[0,0,[104,236],[96,228],[228,360],[136,278],[61,163]]],
+["古神兵印章★",0,"饰品",0,[0,16000,93,0],"",[[444,572],0,[88,198],0,[364,484],[34,95],[34,95],0,15]],
+["献祭者之冠",0,"饰品",0,[18,0,0,0],"古代残片任务",[0,[264,528],[88,158],0,[132,246],[27,51],[27,51]]],
+["魔灵吊坠",0,"饰品",0,[7,0,0,0],"幽谷",[0,[132,246],0,0,0,0,[6,13]]],
+["璀璨遗迹头盔",0,"饰品",0,[0,0,0,1],"遗迹兑换",[[132,236],0,0,0,[192,352],[17,34]]],
+["乌鸦披风",0,"饰品",0,[9,0,0,0],"乌鸦",[0,0,[132,236],[132,236],0,[20,40],0,0,10]],
+["异界君王臂铠★",0,"饰品",0,[41,0,0,0],"",[[360,704],0,[88,132],0,[148,236],[34,64],[34,64],0,10,40]],
+["圣徒之戒",0,"饰品",0,[8,0,0,0],"远山庄园",[0,[66,132],0,0,[132,202],[6,13],[6,13]]],
+["绿龙晶坠",0,"饰品",0,[0,0,67,0],"",[0,0,[352,660],0,0,0,0,0,5,-50]],
+["精灵刺客戒指",0,"饰品",0,[20,0,0,0],"",[0,0,[264,492],0,[264,492],0,0,0,10]],
+["不朽之盾",0,"饰品",0,[0,0,68,0],"",[0,0,0,0,[198,352],[153,272],[153,272],0,0,0,-10]],
+["神恩护符",0,"饰品",0,[0,0,107,0],"",[0,[352,528],[308,484],0,[110,286],[57,102],[74,112],0,0,0,0,20]],
+["古神兵印章",0,"饰品",0,[0,0,93,0],"",[[242,440],0,[110,176],0,[242,440],[51,68],[51,68],0,10]],
+["统御护手",0,"饰品",0,[0,0,110,0],"",[[220,330],[220,330],[396,528],0,[198,374],0,0,0,10]],
+["虚无假面",0,"饰品",0,[22,0,0,0],"",[[132,246],0,0,[242,440],[132,246],[27,40],[27,40],0,0,0,20]],
+["诅咒戒指",0,"饰品",0,[11,0,0,0],"元素塔",[0,0,[60,104],0,0,0,0,0,0,0,-30]],
+["狡黠扳指",0,"饰品",0,[33,0,0,0],"",[[144,280],0,0,[320,492],0,[71,98],[68,95],0,10,30]],
+["金净化护符★",0,"饰品",1,[29,0,0,0],"净化护符★蓝图",[0,0,0,0,0,0,0,0,0,0,10,10]],
+["金符文之戒★",0,"饰品",1,[24,4100,0,0],"符文之戒★蓝图",[0,0,0,0,0,0,0,0,20]],
+["晚星挂坠★",0,"饰品",0,[0,0,123,0],"",[0,[474,650],[426,558],0,[264,352],[34,57],[34,57],0,10,10]],
+["兽王扳指",0,"饰品",0,[9,0,0,9],"",[[242,484],0,0,0,[286,572]]],
+["饮霜",0,"饰品",0,[0,13600,0,0],"",[0,[478,632],[316,426],0,[290,356],0,0,0,15]],
+["璀璨抗争勋章",0,"饰品",0,[20,0,0,0],"",[[198,352],0,0,[198,352],0,0,0,0,15,15]],
+["永生之戒",0,"饰品",0,[0,0,63,0],"",[0,0,[144,330],0,[144,330],[34,68],[34,68],0,10,0,0,10]],
+["残酷手套",0,"饰品",0,[19,0,0,0],"灰岩圣窟",[0,0,0,[242,448],[242,448],[17,34],[17,34],0,10]],
+["贵族披风",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,[90,150],[90,150]]],
+["神恩护符★",0,"饰品",0,[50,0,0,0],"",[0,[430,540],[360,492],0,[184,298],[71,105],[74,119],0,0,0,0,25]],
+["船长指环",0,"饰品",0,[16,0,0,0],"",[0,0,0,[210,378],0,[20,40],0,0,5]],
+["宁静之戒",0,"饰品",0,[7,0,0,0],"幽谷",[0,[66,123],0,0,0,0,0,0,0,0,0,10]],
+["星之国护手",0,"饰品",0,[0,1000,0,0],"",[[110,198],0,0,[110,198],[154,286],[68,102],[68,102],0,5]],
+["混沌之环",0,"饰品",0,[0,0,82,0],"",[[286,572],[286,572],0,0,0,0,0,0,15]],
+["怒焱指环",0,"饰品",0,[43,0,0,0],"",[[462,602],0,[198,286],[82,162],[184,250],0,0,0,5]],
+["祈神玉坠",0,"饰品",0,[0,0,0,9],"",[0,[220,440],0,0,[330,660],0,0,0,0,0,0,10]],
+["魔灵指环",0,"饰品",0,[0,0,39,0],"",[0,[210,378],0,0,0,[20,40],[20,40],0,10,0,10]],
+["爆裂护腕",0,"饰品",0,[17,0,0,0],"灵魂神殿",[[100,150]]],
+["辐射戒指",0,"饰品",0,[34,0,0,0],"",[0,0,[418,616],0,[462,572],[44,78],[44,78],0,15]],
+["金龙虾护手★",0,"饰品",1,[26,0,0,0],"龙虾护手★蓝图",[0,0,0,0,0,0,[57,71],0,0,15]],
+["圣诫★",0,"饰品",0,[48,0,0,0],"故国王陵",[0,[540,716],[236,324],0,[418,572],[20,51],[20,51],0,0,0,0,15]],
+["暗影界指环★",0,"饰品",0,[40,0,0,0],"",[0,0,[132,220],[132,220],[646,822],[119,187],[119,187],0,10,0,20]],
+["璀璨遗迹护腕",0,"饰品",0,[0,0,0,1],"遗迹兑换",[0,0,0,[132,236],[192,352],0,0,0,0,15]],
+["献祭者面具",0,"饰品",0,[7,0,0,0],"幽谷",[0,[66,123],0,0,0,0,[6,13],0,0,10]],
+["梦魇挂坠",0,"饰品",0,[0,0,57,0],"",[0,[176,316],[176,316],0,0,0,[20,40],0,10]],
+["金圣骑士之盾★",0,"饰品",1,[24,0,0,0],"圣骑士之盾★蓝图",[0,0,0,0,0,[71,142],[37,71],0,0,0,0,12]],
+["梦魇之盾★",0,"饰品",0,[46,0,0,0],"黄昏旅店",[0,[88,154],0,0,[440,704],[156,278],[156,278]]],
+["全能芯片★",0,"饰品",0,[0,0,115,0],"",[[352,484],[352,484],[352,484],[352,484],[352,484],[27,51],[27,51],0,15,20,0,15]],
+["六芒星晷",0,"饰品",0,[19,0,0,0],"",[[132,246],0,0,[132,246],[158,298],[40,68],[40,68],0,10]],
+["银骑士之盾",0,"饰品",0,[3,0,0,0],"裁判所",[[44,79],0,0,0,[66,118],[61,119],[17,34]]],
+["恶魔面具",0,"饰品",0,[0,0,37,0],"",[0,0,[132,236],0,[192,352],[20,40],[20,40],0,0,10]],
+["蛮荒之主项链",0,"饰品",0,[0,0,94,0],"",[[210,408],0,[166,280],[166,280],[254,452],[44,61],[44,61],0,5]],
+["魔力之靴",0,"饰品",0,[8,0,0,0],"远山庄园",[0,[66,132],[26,52],[39,79],0,0,0,0,4]],
+["幻影护腕",0,"饰品",0,[0,0,109,0],"",[[132,286],0,0,[286,492],[286,492],[27,51],[27,51],0,5,0,25]],
+["天命时轮",0,"饰品",0,[53,0,0,0],"",[0,0,[632,826],0,[632,826],[40,81],[40,81],0,15,0,0,15]],
+["凛冽指环",0,"饰品",0,[14,0,0,0],"训练营",[0,[88,158],[52,104],0,[88,158],0,[6,13]]],
+["诅咒之盾★",0,"饰品",0,[46,0,0,0],"",[[78,140],0,0,0,[448,712],[153,272],[153,272],0,0,0,-30]],
+["武斗之王指环",0,"饰品",0,[18,0,0,0],"古代残片任务",[[220,440],0,0,[220,440],0,0,0,0,10]],
+["诡计披风",0,"饰品",0,[11,0,0,0],"墓葬",[0,0,[66,132],[66,132]]],
+["巨蛇之盾",0,"饰品",0,[21,0,0,0],"",[0,0,0,0,[220,374],[136,255],[136,255],0,0,-10]],
+["诛灵之戒",0,"饰品",0,[33,0,0,0],"",[0,[452,672],[532,624],0,[198,286],0,0,0,15]],
+["罚罪者护腕",0,"饰品",0,[51,0,0,0],"",[[550,704],0,[404,514],0,[316,426],[91,142],[91,142],0,5,10]],
+["摄魂手链",0,"饰品",0,[35,0,0,0],"",[0,[374,550],[330,506],0,0,[88,156],[88,156],0,10]],
+["米修斯之戒",0,"饰品",0,[17,0,0,0],"精灵之冢",[0,[176,308],0,0,[176,308],0,0,0,5]],
+["裁决之盾",0,"饰品",0,[0,0,99,0],"",[0,0,[176,242],0,[338,418],[153,295],[153,295]]],
+["璀璨遗迹披风",0,"饰品",0,[0,0,0,1],"遗迹兑换",[0,0,[132,236],[132,236],0,0,0,0,0,0,15]],
+["贤者权杖",0,"杖",0,[8,0,0,0],"远山庄园",[0,0,0,0,0,0,0,[154,264],0,0,0,0],[[3,26,52]]],
+["尤尔魔戒",0,"饰品",0,[13,0,0,0],"",[0,0,0,0,0,10,17,0,10,10,5,0],[[3,26,52],[3,26,52]]],
+["双生挂坠",0,"饰品",0,[14,0,0,0],"",[0,0,0,0,0,[27,40],[27,40],0,10,0,0,0],[[3,26,52],[3,26,52]]],
+["蓝宝石戒指",0,"饰品",0,[15,0,0,0],"永恒迷宫",[0,0,0,0,0,0,0,0,15,0,0,0],[[2,48,88],[2,48,88]]],
+["肇始之心",0,"饰品",0,[0,0,50,0],"",[0,0,0,0,[220,396],[34,68],[34,68],0,10,10,10,10],[[4,88,158]]],
+["武斗者刺剑",0,"剑",0,[9,0,0,0],"地下角斗场",[0,0,0,0,0,0,0,[253,385],15,0,0,0],[[2,92,171]]],
+["恶魔挂坠",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,0,0,0,0,0],[[3,25,55]]],
+["巨石头盔",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,[20,50],0,0,-10,10,0,0],[[3,50,80]]],
+["巨石大斧",0,"斧",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,[20,50],0,[170,230],-10,10,0,0],[[3,50,80]]],
+["巨石钉锤",0,"锤",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,[20,50],0,[135,165],-10,10,0,0],[[3,50,80]]],
+["龙晶坠",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,[20,40],0,0,0,0,0],[[2,70,120]]],
+["剧毒猎枪",0,"枪",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,[130,150],0,0,0,0],[[3,50,80]]],
+["贵族吊坠",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,0,0,0,0,0],[[4,30,80]]],
+["贵族匕首",0,"匕首",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,[120,180],0,0,0,0],[[4,50,80]]],
+["熔岩之心",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,0,5,0,5,0],[[5,35,70]]],
+["海王之靴",0,"饰品",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,[15,25],[15,25],0,0,0,10,0],[[3,40,80]]],
+["海王之锤",0,"锤",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,[160,240],0,0,0,12],[[3,55,110]]],
+["饮雷剑",0,"剑",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,0,0,0,[200,300],0,0,0,0],[[3,55,110]]],
+["荒漠大铠",0,"防具",0,[17,0,0,0],"灵魂神殿",[0,0,0,0,[100,150],[80,160],[60,120],0,0,0,-10,0],[[2,50,100]]],
+["亘古之冠",1,"饰品",0,[18,0,0,0],"",[0,0,0,0,0,[61,122],[61,122],0,15,0,0,0],[[3,105,211],[3,105,211]]],
+["血晶石挂坠",0,"饰品",0,[18,0,0,0],"",[0,0,0,0,0,0,0,0,0,0,0,0],[[3,39,79]]],
+["龙纹包",1,"饰品",0,[0,0,72,0],"",[0,0,0,0,0,[68,119],[68,119],0,10,0,0,10],[[3,121,242],[3,121,242]]],
+["自然守则",1,"饰品",0,[0,0,95,0],"",[0,0,0,0,[308,660],[68,102],[68,102],0,15,15,15,15],[[4,204,429]]],
+["尤尔魔戒★",0,"饰品",0,[36,0,0,0],"",[0,0,0,0,0,[51,85],[51,85],0,12,15,10,0],[[3,220,286],[3,220,286]]],
+["双生挂坠★",0,"饰品",0,[0,0,0,18],"",[0,0,0,0,0,0,0,0,20,0,0,20],[[3,242,264],[3,242,264]]],
+["血晶石挂坠★",0,"饰品",0,[38,0,0,0],"",[0,0,0,0,0,0,0,0,10,0,0,0],[[3,154,220],[3,154,220]]],
+["恶孽吊坠",0,"饰品",0,[0,0,119,0],"",[0,0,0,0,0,[34,64],[34,64],0,10,0,0,10],[[3,187,242],[3,187,242]]],
+["肇始之心★",0,"饰品",0,[46,0,0,0],"黄昏旅店",[0,0,0,0,[352,528],[57,91],[57,91],0,12,12,12,12],[[3,187,242],[3,187,242]]]
+];
+const STAGES=[[200,"B+","蛮族勇士指环蓝图"],[240,"A-","医者之杖"],[280,"A","捍卫者手枪蓝图"],[320,"A+","蓝宝石戒指蓝图"],[380,"S-","腐蚀之剑蓝图"],[440,"S","光之匕蓝图"],[500,"S+","时之铠"],[560,"SS-","救赎之锤"],[660,"SS","暗物质服"],[800,"SS+","星之国火种"],[1000,"SSS-","星之国护手"],[1250,"SSS","至高星国勋章"],[1500,"SSS+","火神剑"],[1750,"Z-","心灵匕首"],[2000,"Z","尼尔森之枪"],[2200,"Z+","黑暗舞者面具"],[2400,"ZZ-","占星法杖"],[2600,"ZZ","蓝宝石戒指★蓝图"],[2900,"ZZ+","闪火石"],[3200,"ZZZ-","莺之铃铛"],[3500,"ZZZ","锁甲★蓝图"],[3700,"ZZZ+","辰光巨剑★蓝图"],[3900,"☆-","星骸大斧"],[4100,"☆","符文之戒★蓝图"],[4200,"☆+","逐火之枪★蓝图"],[4500,"★-","空之环"],[4800,"★","天使之轮"],[5100,"★+","风暴锤★蓝图"],[5400,"★★-","日炎石"],[5600,"★★","统领者"],[5800,"★★+","源生戒指"],[6000,"★★★-","日炎石"],[6200,"★★★","蛮族甲★蓝图"],[6400,"★★★+","魔焰之环"],[6600,"X-","碧霄挂坠"],[6800,"X","日炎石"],[7000,"X+","晚星吊坠"],[7200,"∑-","猎魂之匕"],[7400,"∑","氤氲之环"],[7600,"∑+","日炎石"],[7800,"Π-","怒心炎环"],[8000,"Π","日炎石"],[8200,"Π+","血魔巨斧"],[8400,"↑-","圣辉护腕"],[8600,"↑","黎明判锤"],[8800,"↑+","黎明护印"],[9000,"G-","封印手链"],[9200,"G","魔术飞刀"],[9400,"G+","治安官护甲★"],[9600,"T-","精灵手杖★"],[9800,"T","王国圣戒★"],[10000,"Ω","至高星国勋章★"],[10200,"ω-","医者之杖★"],[10400,"ω","邪恶挂坠★"],[10600,"ω+","魔神战斧★"],[10800,"σ-","辉煌抗争之章★"],[11000,"σ","裁决圣锤"],[11200,"σ+","混沌星晷★"],[11400,"Λ-","星泪石"],[11600,"Λ","万魔甲★"],[11800,"Λ+","霜雪时铠★"],[12000,"Ψ-","统御铠甲★"],[12200,"Ψ","月冕轻甲★"],[12400,"Ψ+","月冕法杖★"],[12500,"Θ-","贪婪之眼★"],[12600,"Θ","荒兽骨锤★"],[12800,"Θ+","英雄之盾★"],[13000,"ξ-","千魂禁袍★"],[13100,"ξ","陨火之环"],[13200,"ξ+","黑金灵甲★"],[13300,"ζ-","裁决之盾★"],[13400,"ζ","雾鸦斗篷"],[13500,"ζ+","森之法袍★"],[13600,"Φ-","饮霜"],[13700,"Φ","启迪长袍"],[13800,"Φ+","处刑夹克★"],[13900,"Γ-","处刑左轮★"],[14000,"Γ","域晶箱"],[14100,"Γ+","夺魂者之铠★"],[14200,"Δ-","银翼蛇杖★"],[14300,"Δ","灵质"],[15000,"Δ+","蓝宝石护符"],[16000,"∫-","古神兵印章★"],[17000,"∫","虚空长袍"],[17500,"∫+","咒火之杖★"],[17600,"!-","碧霄挂坠★"],[17700,"!","死亡向导"],[18000,"!+","血牙挂坠"],[19000,"fn-","辉银甲"],[20000,"fn","黑曜坚锤★"]],MAPS=["","庇护之地","荒野","失落王城","流放之路","湿地","极寒之地","幻境森林","季风平原","王城","祭品村落","巨龙之路","冰峰谷","迷雾城","遗忘之地","世界边缘","南部海域","暗月渊谷","永望之殿","大空洞","须臾之境","飓风之海","诅咒群岛","巨虫原野","多西亚王城","湖心圣树","湿地墓园","水晶山","漩涡之底","沉沦之沼","锻炎森林","群星王座","红翡镇","破碎之地","原矩城","疫病之墟","兽人峡谷","无尽树海","觐见王道","旭日王庭","血源圣域","公理视界","龙墓","凛冬之脊","极光禁域","海之都耶拉","狂流海渊","伊瑟园","喧嚣旋廊","虚无之渊","楔之空境","灰烬荒原","深根之庭","虚蚀之隙"],RUINS=["未开启","遗迹 1","遗迹 2","遗迹 3","遗迹 4","遗迹 5","遗迹 6","遗迹 7","失落神庙","祭祀之路","圣墓","幻境囚牢","龙吟殿","洞窟秘境","远古遗址","永恒角斗场","蠕虫之村","封印监牢","迷失之隙","黑水沼泽","黄金之城"];
+"use strict";
+// m = 图, b = 战测（万）, c = 裂隙, y = 遗迹。属性顺序对应 STATS。区间值为 [下限, 上限]。
+const STATS="力量 魔力 技巧 速度 体质 护甲 抗性 武器威力 命中率 暴击率 闪避率 回复效果".split(" ");
+const ROLES=["战士","野蛮人","剑魔","法师","刺客","枪手","圣职"];
+const WEAPON=["剑","斧","剑","杖","匕首","枪","锤"];
+const WEIGHTS=[
+ [160,20,140,130,150,300,200,100,200,120,200,0],
+ [160,20,140,130,150,300,200,100,200,120,200,0],
+ [137,137,140,130,150,300,200,100,200,120,200,0],
+ [50,170,140,120,120,300,200,100,200,100,200,30],
+ [140,30,160,140,130,300,200,100,200,120,200,0],
+ [140,30,160,140,130,300,200,100,200,120,200,0],
+ [100,180,100,130,130,300,200,100,200,30,200,150]
+];
+const GOLD=[
+ ["战士",0,4],["恶魔剑士",2,4],["枪手",0,2],["刺客",0,3],["潜行者",2,3],
+ ["蛮族",3,4],["巫师",1,2],["牧师",1,3],["毁灭者",1],["神力",0],["巧手",2],["飞翔",3],["圣骑士",4]
+];
+const RUBY=[["黑曜石",0,4],["铁血铸师",2,4],["法神",1,2],["刽子手",0,2],["森林之子",1,4],
+ ["血月",2,3],["龙裔",0,3],["天空龙",1,3],["恶魔旅者",3,4],["泰坦",0],["深渊",1]];
+const SATURATION=90;
+const DEFAULT={m:25,b:3700,c:80,y:13,craft:true,ban:[]};
+const REPLACE={"神影剑★":["魔影剑","火神剑"],"通魔斗者战铠★":["通魔战铠","武斗者铠甲","邪瞳大铠"],
+ "虫皇战甲★":["虫皇甲"],"腐败刻印★":["腐烂国度刻印"],"虚空之冠":["机械之心"],
+ "统御之刃":["无畏之刃","征战之刃"],"征战之刃":["无畏之刃"],"誓言之刃":["无畏之刃","征战之刃","统御之刃"]};
+function meets(d,z){return d[4].every((num,i)=>num<=[z.m,z.b,z.c,z.y][i])}
+function pool(z){
+ const list=DB.filter(d=>meets(d,z)&&(!d[3]||z.craft)&&!z.ban.includes(d[0]));
+ const consumed=new Set();
+ for(const [n,,,made] of list){
+   if(!made&&n.endsWith("★")) consumed.add(n.slice(0,-1));
+   for(const old of REPLACE[n]||[]) consumed.add(old);
+ }
+ return list.filter(d=>!consumed.has(d[0]));
+}
+function interp(v,z){
+ if(!Array.isArray(v))return v||0;
+ return v[0]+(v[1]-v[0])*(z.p??SATURATION)/100;
+}
+function scaled(a,w){return Math.round(a.reduce((s,v,i)=>s+v*w[i],0)*100)}
+function runes(z){
+ return [GOLD,RUBY].map((set,red)=>WEIGHTS.map(w=>{
+   let best=null;
+   for(const [name,...at] of set){
+    let add=Array(5).fill(0),bonus=[];
+    for(const i of at){
+      const v=red?(at.length===1?[341,385]:[209,253]):(at.length===1||i===4&&["战士","恶魔剑士"].includes(name)?[132,237]:[99,178]);
+      add[i]=2*interp(v,z);bonus.push([i,v]);
+    }
+    const score=scaled(add,w);
+    if(!best||score>best.score)best={name:name+"符文★",add,bonus,score};
+   }
+   return best;
+ }));
+}
+// The 70% discount applies once, to the entire item, including all fixed stats.
+function randomChoice(d,r){
+ const order=[0,1,2,3,4].sort((a,b)=>WEIGHTS[r][b]-WEIGHTS[r][a]||a-b);
+ return d[7].map(([num,lo,hi])=>({indices:order.slice(0,num),lo,hi}));
+}
+function randomStats(d,r,p=SATURATION){
+ const a=STATS.map((_,i)=>interp(d[6][i],{p}));
+ for(const part of randomChoice(d,r))for(const index of part.indices)a[index]+=interp([part.lo,part.hi],{p});
+ return a.map(n=>+n.toFixed(3));
+}
+function discounted(d,r){return Math.round(scaled(randomStats(d,r),WEIGHTS[r])*7/10)}
+function attributes(d,rune,z){
+ const a=STATS.map((_,i)=>interp(d[6][i],z));
+ if(rune)for(const [i,v] of rune.bonus)a[i]+=2*interp(v,z);
+ return a.map(n=>+n.toFixed(3));
+}
+// Each group is a slot kind + color. Dropped items have unit capacity; repeatable recipes have no cap.
+function makeGroup(items,limit){
+ const keep=new Set(),top=Array(7).fill(-Infinity);
+ for(let r=0;r<7;r++){
+  let count=0;
+  const sorted=items.filter(x=>x.v[r]>0).sort((a,b)=>b.v[r]-a.v[r]);
+  if(sorted.length)top[r]=sorted[0].v[r];
+  for(const e of sorted){keep.add(e);if(++count>=limit||e.d[3])break}
+ }
+ const options=Array.from(keep),cache=new Map([["",{v:0,path:null}]]);
+ function match(s){
+   if(cache.has(s))return cache.get(s);
+   // Mixed radix: one digit counts the items allocated to each occupation in this group.
+   const runs=[];let size=1;
+   for(let i=0;i<s.length;){
+    let j=i+1;while(j<s.length&&s[j]===s[i])j++;
+    runs.push([+s[i],j-i,size]);size*=j-i+1;i=j;
+   }
+   const dp=new Float64Array(size).fill(-Infinity),paths=new Array(size);dp[0]=0;
+   for(const e of options){
+    for(let j=0;j<size;j++){
+     const k=e.d[3]?j:size-1-j;
+     if(dp[k]===-Infinity)continue;
+     for(const [r,n,step] of runs){
+      if(!e.v[r]||Math.floor(k/step)%(n+1)===n)continue;
+      const score=dp[k]+e.v[r];
+      if(score>dp[k+step]){
+        dp[k+step]=score;paths[k+step]={r,e,prev:paths[k]};
+      }
+     }
+    }
+   }
+   const hit={v:dp[size-1],path:paths[size-1]};cache.set(s,hit);return hit;
+ }
+ return {match,top};
+}
+function solve(z){
+ const candidates=pool(z),rs=runes(z),bins=Array.from({length:6},()=>[]);
+ for(const d of candidates){
+   const [,red,slot,made]=d,group=(slot==="饰品"?4:slot==="防具"?2:0)+red;
+   const base=d[6].map(v=>interp(v,z));
+   const v=WEIGHTS.map((w,r)=>group<2&&slot!==WEAPON[r]?0:d[7]?discounted(d,r):scaled(base,w)+(made?rs[red][r].score:0));
+   bins[group].push({d,v});
+ }
+ const groups=bins.map((a,i)=>makeGroup(a,i>=4?8:4)),maxRed=z.m>=17?2:1;
+ const outfits=ROLES.map((_,r)=>{
+  let arr=[];
+  for(let w=0;w<=1;w++)for(let a=0;a<=1;a++)for(let t=0;t<=2;t++){
+    if(w+a+t>maxRed)continue;
+    const g=[w,2+a,t>=1?5:4,t===2?5:4],upper=g.reduce((s,k)=>s+groups[k].top[r],0);
+    if(isFinite(upper))arr.push({r,g,upper});
+  }
+  return arr.sort((a,b)=>b.upper-a.upper);
+ });
+ const plans=[];
+ function jobs(arr,start,upper){
+  if(arr.length===4){plans.push({arr,upper});return}
+  for(let r=start;r<7;r++)if(outfits[r].length)jobs([...arr,r],r,upper+outfits[r][0].upper);
+ }
+ jobs([],0,0);plans.sort((a,b)=>b.upper-a.upper);
+ const ranking=[],keys=["","","","","",""],chosen=[];
+ // One optimum for each unordered class multiset. Prune only with an admissible upper bound.
+ for(const {arr,upper} of plans){
+  const threshold=ranking.length>=5?ranking[4].score:-Infinity;
+  if(upper<threshold)break;
+  let best=null;
+  function visit(index,ceil,previous){
+   if(index===4){
+    let v=0;
+    for(let k=0;k<6;k++){
+     if(!keys[k])continue;
+     v+=groups[k].match(keys[k]).v;
+     if(v===-Infinity)return;
+    }
+    if(v>=(threshold)&&(!best||v>best.score))best={score:v,arr,outfit:chosen.slice(),keys:keys.slice()};
+    return;
+   }
+   const r=arr[index],opts=outfits[r];
+   for(let j=(index&&r===arr[index-1]?previous:0);j<opts.length;j++){
+    const o=opts[j],next=ceil-(opts[0].upper-o.upper);
+    if(next<threshold||best&&next<=best.score)break;
+    for(const k of o.g)keys[k]+=r;
+    chosen[index]=o;visit(index+1,next,j);
+    for(const k of o.g)keys[k]=keys[k].slice(0,-1);
+   }
+  }
+  visit(0,upper,0);
+  if(best){
+    ranking.push(best);
+    ranking.sort((a,b)=>b.score-a.score||a.arr.join('').localeCompare(b.arr.join('')));
+    if(ranking.length>5)ranking.pop();
+  }
+ }
+ const results=ranking.map(p=>{
+  const picked=p.keys.map((s,k)=>{
+   const a=[];for(let f=groups[k].match(s).path;f;f=f.prev)a.unshift(f);
+   return a;
+  });
+  const team=p.outfit.map(({r,g})=>{
+   const gear=g.map(k=>{
+    const bin=picked[k],e=bin.splice(bin.findIndex(x=>x.r===r),1)[0].e;
+    return {d:e.d,score:e.v[r],rune:e.d[3]?rs[e.d[1]][r]:null};
+   });
+   return {r,gear,score:gear.reduce((s,x)=>s+x.score,0)};
+  });
+  team.sort((a,b)=>a.r-b.r||b.score-a.score);
+  return {score:p.score,team};
+ });
+ return {results,count:candidates.length};
+}
+const glyphs={
+ map:"M3 5 9 3l6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15",
+ battle:"M3 3l5 1 11 11-4 4L4 8Z M13 21l8-8m-4 4 5 5M14 8l4-4 4-1-1 5-4 4M3 14l7 7m-4-4-4 5m6-7 2-2",
+ rift:"M15 2 4 14h7l-3 8 12-13h-7z",
+ ruin:"M2 8 12 2l10 6H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20",
+ reset:"M4 10a8 8 0 1 1 1 7M4 4v6h6",
+ sliders:"M3 6h5m4 0h9M3 17h10m4 0h4M8 4h4v4H8zM13 15h4v4h-4z",
+ copy:"M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM3 16V4a2 2 0 0 1 2-2h10",
+ help:"M12 21c-3-3-6-3-10-3V4c4 0 7 0 10 3q4-3 10-3v14q-6 0-10 3ZM12 7v14",
+ arrow:"m9 5 7 7-7 7",
+ block:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6 6l12 12",
+ close:"M5 5l14 14M5 19 19 5",minus:"M5 12h14",plus:"M5 12h14M12 5v14",
+ rank:"M2 20h20M4 17V9h3v8M10 17V4h4v13M17 17v-6h3v6",
+ tip:"M4 12h.01M20 12h.01M12 2v1m-7 2 1 1m13-1-1 1m-8 12h4m-4 3h4m-5-6a5 5 0 1 1 6 0l-1 1h-4z",
+ star:"m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z",
+ info:"M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM12 11v6m0-10v.4",
+ team:"M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8ZM2 21v-2c0-7 14-7 14 0v2M16 4a4 4 0 0 1 0 7m2 4q5 1 4 6",
+ gem:"m2 9 5-6h10l5 6-10 13zm0 0h20M12 22 8 9l4-6 4 6z",
+ link:"M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12q0 2 2 2h12q2 0 2-2v-4",
+ hammer:"m3 18 10-10 3 3L6 21H3zm6-12 3-3 6 1 4 5-5 5-2-4-2-2z",
+ check:"m4 12 5 5L20 6",search:"M18 10A7 7 0 1 1 4 10a7 7 0 0 1 14 0ZM16 16l6 6",
+ crown:"M3 6 8 11l4-8 4 8 5-5-2 12H5ZM6 21h12"
+};
+function icon(name,size=18){
+ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyphs[name]+'"/></svg>';
+}
+function crest(r){
+ const art=[
+ 'M24 5 40 11 38 28Q35 36 24 43 12 36 10 28L8 11Z M24 9V38M14 15L24 19 34 15 M16 24L24 27 32 24',
+ 'M12 8Q17 13 24 13T36 8L34 16Q42 20 40 32L29 26 26 20H22L19 26 8 32Q6 20 14 16ZM24 9V41M21 36H27',
+ 'M23 4 28 12 26 29H22L20 12ZM12 25 18 30H30L36 25 32 33H16ZM24 33V42M21 40H27 M14 11Q4 20 13 32M34 11Q44 20 35 32',
+ 'M24 5 32 16 24 27 16 16ZM24 7V26M10 11Q5 27 22 31V42H26V31Q43 27 38 11M14 17l-4-5M34 17l4-5',
+ 'M8 6 17 12 32 30 29 33 12 19ZM40 6 31 12 16 30 19 33 36 19ZM12 26l10 10m4 0 10-10M8 40l9-9m14 0 9 9',
+ 'M6 19l29-6 7 3-2 6-19 4-5 12-9 1 5-13-6-2ZM24 26q8 6 10-1M12 15l-1-4h12l1 2M36 14l1 8',
+ 'M24 4 30 11 27 17 38 14 43 20 38 25 27 23 29 35 24 43 19 35 21 23 10 25 5 20 10 14 21 17 18 11ZM24 17l3 3-3 3-3-3Z'
+ ];
+ return '<span class="crest c'+r+'"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 1 44 12V36L24 47 4 36V12Z" fill="currentColor" opacity=".12"/><path d="M24 1 44 12V36L24 47 4 36V12Z" stroke="currentColor" opacity=".55"/><path d="'+art[r]+'" stroke="currentColor" transform="translate(4.8 4.8) scale(.8)" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/></svg></span>';
+}
+function scene(){
+ let seed=41;
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 300" fill="none" width="1560" height="300" aria-hidden="true"><defs>'+
+ '<radialGradient id="sky" cx="70%" cy="45%" r="64%"><stop stop-color="#829798"/><stop offset=".19" stop-color="#3f5e74"/><stop offset=".52" stop-color="#1a354f"/><stop offset="1" stop-color="#0a1524"/></radialGradient>'+
+ '<linearGradient id="veil"><stop stop-color="#0b1422"/><stop offset=".24" stop-color="#0c182a" stop-opacity=".87"/><stop offset=".61" stop-color="#0c182a" stop-opacity="0"/><stop offset=".85" stop-color="#0c182a" stop-opacity=".1"/><stop offset="1" stop-color="#0b1422" stop-opacity=".95"/></linearGradient>'+
+ '<linearGradient id="fog" x2="0" y2="1"><stop stop-color="#abcac9" stop-opacity=".08"/><stop offset=".48" stop-color="#9abfce" stop-opacity=".36"/><stop offset="1" stop-color="#263b52" stop-opacity="0"/></linearGradient>'+
+ '<linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fff4d3"/><stop offset="1" stop-color="#d2c79b"/></linearGradient>'+
+ '<linearGradient id="night" x2="0" y2="1"><stop offset=".21" stop-color="#08111e" stop-opacity="0"/><stop offset=".87" stop-color="#0a1320"/></linearGradient>'+
+ '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>'+
+ '<path id="fir" d="M0 0l-2 11 1-1-4 10 2-1-5 11 4-1-6 9 9-1v4h2v-4l9 1-6-9 4 1-5-11 2 1-4-10 1 1Z"/></defs><path fill="url(#sky)" d="M0 0h1560v300H0z"/>';
+ for(let i=0;i<210;i++){
+  let x=Math.floor(1600*rnd()),y=Math.floor(153*rnd());
+  s+='<circle fill="#fff7d0" cx="'+x+'" cy="'+y+'" r="'+(.24+rnd()*.79).toFixed(2)+'" opacity="'+(.2+.75*rnd()).toFixed(2)+'"/>';
+ }
+ s+='<g transform="translate(1106,98)"><circle r="84" fill="#f2df9f" opacity=".06"/><circle r="70" fill="#fff1b3" opacity=".11"/><circle r="57" fill="url(#moon)"/><circle r="74" stroke="#f4deb0" opacity=".35" stroke-width=".7" stroke-dasharray="125 22 40 9"/><path d="M-94 0H94M0-89V89" stroke="#f6d495" opacity=".45" stroke-width=".6"/></g>';
+ for(let i=0;i<13;i++){
+  const x=600+rnd()*770,y=30+rnd()*110;
+  s+='<path d="M'+x+' '+y+'q90 -18 155 -2l119 2-205 7-115 -3Z" opacity=".13" fill="#b9ccd3"/>';
+ }
+ function ridge(nodes,color,rough=5,trees=0){
+  let dots=[],fir='';
+  for(let i=0;i<nodes.length-1;i++){
+   let [a,b]=nodes[i],[c,d]=nodes[i+1];
+   for(let x=a;x<c;x+=3+Math.floor(rnd()*6)){
+     let y=Math.round((x-a)/(c-a)*(d-b)+b+(rnd()-.5)*rough*2);
+     dots.push(x+','+y);
+     if(trees&&rnd()<.82){
+      let scale=trees*(.15+rnd()*.8)*(.6+Math.abs(x-1050)/600);
+      fir+='<use href="#fir" transform="translate('+x+' '+(y-32*scale).toFixed(1)+') scale('+scale.toFixed(2)+')"/>';
+     }
+   }
+  }
+  s+='<g fill="'+color+'"><polygon points="0,305 '+dots.join(' ')+' 1560,305"/>'+fir+'</g>';
+ }
+ ridge([[0,125],[390,68],[540,144],[650,92],[714,116],[794,83],[840,123],[915,92],[960,115],[1020,106],[1092,140],[1214,95],[1248,110],[1289,69],[1325,89],[1340,70],[1420,118],[1560,61]],'#354f65',6);
+ s+='<path d="M515 123Q690 94 890 133T1560 87V218H515Z" fill="url(#fog)"/>';
+ ridge([[0,135],[520,140],[615,108],[710,168],[840,137],[876,148],[1020,182],[1110,141],[1176,156],[1220,127],[1246,131],[1309,107],[1343,119],[1391,79],[1465,114],[1560,93]],'#223e54',5,.31);
+ s+='<path d="M380 150Q650 84 920 158T1560 108V243H380Z" fill="url(#fog)"/>';
+ function tower(x,y,w,spire,c,flag){
+  const roof=spire?('M'+(-w*.68)+' 1L-3 '+(-spire*.6)+'L0 '+(-spire)+'L3 '+(-spire*.6)+'L'+w*.68+' 1Z'):'M'+(-w/2-2)+' 6v-8h4v3h4v-3h5v3h4v-3h4v3h4v-3h4v8Z';
+  s+='<g transform="translate('+x+' '+y+')" fill="'+c+'"><rect x="'+-w/2+'" width="'+w+'" height="'+(188-y)+'"/><path d="'+roof+'"/><path d="M'+(-w/2-2)+' 1h'+(w+4)+'v4h-'+(w+4)+'z"/><path d="M'+(-w/2)+' 4h'+w*.3+'v'+(175-y)+'h-'+w*.3+'Z" fill="#8fabba" opacity=".16"/>';
+  for(let v=9;v<163-y;v+=12)for(let j=0;j<(w>19?3:2);j++){
+    if(rnd()<.6)s+='<path d="M'+(-w/2+4+j*5)+' '+v+'v'+(2+Math.ceil(rnd()*5))+'" stroke="#ffce78" stroke-width="1.6" opacity="'+(.4+.6*rnd())+'"/>';
+  }
+  if(flag)s+='<path d="M0 '+(-spire+2)+'v-15q-9 -4 -20 2q9 0 20 5" fill="#bc854b" stroke="#c6955d" stroke-width=".9"/>';
+  s+='</g>';
+ }
+ tower(1037,107,16,35,'#283e50'); tower(1092,93,21,49,'#24394d',true);tower(1138,113,15,32,'#23394d');
+ tower(1060,112,22,38,'#1a3044');tower(1116,125,23,36,'#152b40');tower(1077,80,17,52,'#172b3d',true);
+ tower(1077,110,29,0,'#14283a');tower(1042,136,20,28,'#132536');tower(1100,133,22,0,'#102238');tower(1147,139,12,28,'#122437');
+ s+='<path d="M970 185L996 150L1020 151L1020 137 H1030L1035 150L1053 135L1076 130L1110 142L1156 148L1162 140L1178 143L1210 191Z" fill="#112436"/><path d="M1063 170V149Q1072 129 1081 149V170" fill="#d9a055" opacity=".86"/>';
+ for(let i=0;i<9;i++){
+  const x=913-i*20+rnd()*60,y=39+rnd()*43;
+  s+='<path d="M'+x+' '+y+'l4 1.5 4 -3 -4 5Z" fill="#162d3d"/>';
+ }
+ ridge([[0,128],[360,110],[600,163],[676,128],[787,189],[907,170],[972,184],[1025,160],[1090,157],[1196,180],[1240,138],[1292,167],[1430,68],[1560,143]],'#102336',4,.62);
+ ridge([[0,175],[510,163],[660,206],[805,157],[890,215],[1067,187],[1150,211],[1310,155],[1384,120],[1560,120]],'#0b1828',4,.95);
+ s+='<path d="M0 0H1560V300H0Z" filter="url(#grain)" opacity=".07"/><path d="M0 0H1560V300H0Z" fill="url(#veil)"/><path d="M0 0H1560V300H0Z" fill="url(#night)"/></svg>';
+ return s;
+}
+const $=id=>document.getElementById(id),buttons=["武器","防具","饰品一","饰品二"];
+const limits={m:[1,53],b:[0,20000],c:[0,140],y:[0,20]};
+const entry={m:["主线地图","map"],b:["战测（万）","battle"],c:["裂隙","rift"],y:["遗迹","ruin"]};
+const wiki=(n,label=n)=>'<a href="https://wiki.biligame.com/dxcb2/'+encodeURIComponent(n)+'" rel="noopener noreferrer" target="_blank">'+label+' '+icon("link",13)+'</a>';
+const fmt=x=>(x/10000).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pretty=x=>String(+x.toFixed(3));
+const key="adventure-team.v3";
+let z={...DEFAULT,ban:[]},ranking=[],pick=0,waiting=0,notifyId=0;
+try{
+ const mem=JSON.parse(localStorage.getItem(key));
+ if(mem&&Object.keys(limits).every(k=>Number.isInteger(mem[k])&&mem[k]>=(limits[k]?.[0]||0)&&mem[k]<=(limits[k]?.[1]||100))){
+  for(const k of Object.keys(limits))z[k]=mem[k];
+  z.craft=mem.craft!==false;
+  if(Array.isArray(mem.ban))z.ban=DB.filter(x=>mem.ban.includes(x[0])).map(x=>x[0]);
+ }
+}catch{}
+function keep(){try{localStorage.setItem(key,JSON.stringify(z))}catch{}}
+function toast(x){clearTimeout(notifyId);$('toast').textContent=x;$('toast').hidden=false;notifyId=setTimeout(()=>$('toast').hidden=true,2300)}
+function names(row){
+ const all=row.team.map(t=>t.r);
+ return [...new Set(all)].map(x=>{const n=all.filter(r=>r===x).length;return ROLES[x]+(n>1?' ×'+n:'')}).join(' ＋ ');
+}
+function roleName(team,i){
+ const r=team[i].r,repeated=team.filter(u=>u.r===r).length>1;
+ return ROLES[r]+(repeated?' '+('甲乙丙丁'[team.slice(0,i).filter(t=>t.r===r).length]):'');
+}
+function need(d){
+ const [m,b,c,y]=d[4];
+ return [m&&'图 '+m,b&&'战测 '+b+' 万',c&&'裂隙 '+c,y&&'遗迹 '+y].filter(Boolean).join(' · ');
+}
+function makeFields(){
+ $('scene').innerHTML=scene();
+ document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+ $('fields').innerHTML=Object.entries(entry).map(([k,[title,sym]])=>{
+   return '<div class="field" id="wrap-'+k+'"><div class="fieldtop"><label for="'+k+'">'+icon(sym,16)+title+'</label><span id="hint-'+k+'"></span></div>'+
+    '<div class="step"><button data-dec="'+k+'" aria-label="降低'+title+'">'+icon('minus')+'</button><input id="'+k+'" type="text" autocomplete="off" maxlength="10" inputmode="'+(k==='b'?'text':'numeric')+'" aria-describedby="hint-'+k+'" spellcheck="false"><button data-inc="'+k+'" aria-label="提高'+title+'">'+icon('plus')+'</button></div></div>';
+ }).join('');
+ for(const k of Object.keys(entry)){
+  const e=$(k);
+  e.addEventListener('focus',()=>e.select());
+  e.addEventListener('input',schedule);
+  e.addEventListener('keydown',event=>{
+   if(event.key==='Enter'){e.blur();calc()}
+   else if(['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();step(k,event.key==='ArrowUp'?1:-1)}
+  });
+  e.addEventListener('blur',()=>{let n=number(k);if(n!==null)e.value=n});
+ }
+ $('fields').onclick=e=>{
+  let b=e.target.closest('button');
+  if(b)step(b.dataset.inc||b.dataset.dec,b.dataset.inc?1:-1)
+ };
+}
+function number(k){
+ let s=$(k).value.trim().normalize('NFKC').replace(/[,，\s]/g,'');
+ if(!s)return null;
+ let n;
+ if(k==='b'){
+  let t=STAGES.find(t=>t[1]===s)||STAGES.find(t=>t[1].toLowerCase()===s.toLowerCase())||STAGES.find(t=>t[2]===s);
+  if(t)n=t[0];
+  else if(/^\d+(?:\.\d+)?亿$/.test(s))n=Math.round(parseFloat(s)*1e4);
+  else if(/^\d+万?$/.test(s))n=parseInt(s,10);
+ }else{
+  s=s.replace(/^(图|裂隙|遗迹|第)/,'').replace(/层$/,'');if(/^\d+$/.test(s))n=Number(s);
+ }
+ const [low,high]=limits[k];return n>=low&&n<=high&&Number.isInteger(n)?n:null
+}
+function step(k,dir){
+ const [a,b]=limits[k],n=number(k)??z[k];
+ let to=n+dir;
+ if(k==='b'){
+  const stops=[0,...STAGES.map(a=>a[0])];
+  to=dir>0?stops.find(v=>v>n)??b:stops.reverse().find(v=>v<n)??0;
+ }
+ $(k).value=Math.max(a,Math.min(b,to));calc();
+}
+function prefs(){
+ $('nb').textContent=z.ban.length?'('+z.ban.length+')':'';
+}
+function setFields(){
+ for(const k of Object.keys(entry))$(k).value=z[k];
+ $('craft').checked=z.craft;prefs();
+}
+function schedule(){
+ clearTimeout(waiting);$('copy').disabled=true;
+ $('workspace').setAttribute('aria-busy','true');
+ waiting=setTimeout(calc,140);
+}
+function calc(){
+ clearTimeout(waiting);
+ const next={...z},errors=[];
+ for(const k of Object.keys(entry)){
+   const v=number(k),bad=v===null;
+   $('wrap-'+k).classList.toggle('invalid',bad);
+   $(k).setAttribute('aria-invalid',String(bad));
+   if(bad)errors.push(k==='b'?'战测请输入 0 至 20000 万或档位，如 ZZZ+':entry[k][0]+'请输入 '+limits[k].join(' 至 '));
+   else next[k]=v;
+ }
+ $('workspace').removeAttribute('aria-busy');
+ $('error').hidden=!errors.length;$('error').textContent=errors.join('，');
+ $('workspace').hidden=!!errors.length;
+ if(errors.length){$('count').textContent='请检查进度';return}
+ z=next;z.craft=$('craft').checked;
+ const b=STAGES.filter(u=>u[0]<=z.b).pop();
+ $('hint-m').textContent=MAPS[z.m];
+ $('hint-b').textContent=b?b[1]+' · '+b[2]:(z.b?'B+ 以下':'未通关');
+ $('hint-b').title=$('hint-b').textContent;
+ $('hint-c').textContent=z.c?DB.find(x=>!x[3]&&x[4][2]===z.c&&x[4][1]===0&&x[4][0]===0)?.[0]||'已过 '+z.c+' 层':'未通关';
+ $('hint-y').textContent=z.y?RUINS[z.y]:'未通关';
+ for(const k of Object.keys(entry)){
+   document.querySelector('[data-dec="'+k+'"]').disabled=z[k]===limits[k][0];
+   document.querySelector('[data-inc="'+k+'"]').disabled=z[k]===limits[k][1];
+ }
+ prefs();keep();
+ const start=solve(z);ranking=start.results;
+ $('count').textContent='可选 '+start.count+' 件装备';
+ $('ranks').innerHTML=ranking.map((v,i)=>'<button class="ranking" data-row="'+i+'" aria-pressed="false" aria-controls="details" aria-label="第 '+(i+1)+' 名 '+names(v)+' '+fmt(v.score)+'"><span class="ranknum">0'+(i+1)+'</span><span class="rankinfo"><span class="teamname">'+names(v)+'</span><span class="rankpoints">'+fmt(v.score)+' '+(i?'<small class="diff">−'+fmt(ranking[0].score-v.score)+'</small>':'<small class="win">最高分</small>')+'</span></span>'+icon('arrow',15)+'</button>').join('')+
+ (ranking.length<5?'<p class="empty">当前可组成 '+ranking.length+' 套完整阵容。可检查排除列表或更新进度。</p>':'');
+ const heart=DB.find(d=>d[0]==='肇始之心');
+ $('tip').innerHTML='<strong>'+icon("tip",17)+'随机装备怎么计分？</strong>'+(z.c>=50?'以普通战士的肇始之心为例，按 90% 饱和度得 '+fmt(scaled(randomStats(heart,0),WEIGHTS[0]))+' 分，再乘 70% 得 <b>'+fmt(discounted(heart,0))+'</b> 分。':'所有浮动属性按区间的 90% 取值。若装备有随机词条，整件得分再乘 70%。')+'<br><button id="rngOpen">查看随机装备计分 '+icon('arrow',13)+'</button>';
+ $('rngOpen').onclick=showRandom;
+ select(0);
+}
+function select(i){
+ pick=i;
+ document.querySelectorAll('.ranking').forEach((e,k)=>{e.classList.toggle('active',i===k);e.setAttribute('aria-pressed',String(k===i))});
+ const row=ranking[i];$('copy').disabled=!row;$('recipe').hidden=true;
+ if(!row){
+   $('place').textContent="暂无合适的四人组合";$('total').textContent='—';
+   $('loadout').innerHTML='<p class="empty">当前候选装备无法填满四人的 16 个装备位。前期仅收录部分金装和红装，未纳入低品质装备。</p>';
+   $('guide').textContent='请按实际进度填写，也可以取消装备排除。';return
+ }
+ $('place').innerHTML='<b>第 '+(i+1)+' 名</b><span>装备加分合计</span>';
+ const [sum,dec]=fmt(row.score).split('.');
+ $('total').innerHTML=sum+'<small>.'+dec+'</small><em>120 锻 · '+SATURATION+'%</em>';
+ const recipes=new Map();
+ $('loadout').innerHTML='<div class="row labels"><span>职业 / 加分</span>'+buttons.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
+  row.team.map((person,j)=>'<div class="row member"><div class="person">'+crest(person.r)+'<div><strong>'+roleName(row.team,j)+'</strong><small>'+fmt(person.score)+'</small></div></div>'+
+   person.gear.map((g,t)=>{
+    if(g.rune){const str=g.d[0]+'|'+g.rune.name;recipes.set(str,(recipes.get(str)||0)+1)}
+    return '<button class="gear '+(g.d[1]?'red':'gold')+'" data-gear="'+j+'-'+t+'" title="查看 '+g.d[0]+' 的属性与来源"><span>'+g.d[0]+'</span><small><i class="slotName">'+buttons[t]+'</i>'+fmt(g.score)+(g.d[7]?'<i class="discount">已折算</i>':'')+'</small></button>'
+   }).join('')+'</div>').join('');
+ if(recipes.size){
+  $('recipe').hidden=false;
+  $('recipe').innerHTML=[...recipes].map(([key,n])=>{const [item,rune]=key.split('|');return '<div class="recipeRow">'+icon('hammer',16)+'<span>'+item+' × '+n+'　每件用 2 枚'+rune+'，共 '+(n*2)+' 枚。</span></div>'}).join('');
+ }
+ $('guide').textContent=(z.m<17?'按月阶每人最多 1 件红装估算，前期装备收录有限。':'战士含黑骑士等非剑魔职业。')+'点击装备查看属性、来源或排除该件。';
+}
+function openDialog(title,html){
+ $('modalTitle').textContent=title;$('modalBody').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function showRandom(){
+ const entries=pool(z).filter(d=>d[7]);
+ openDialog('随机装备计分','<p>每组随机词条按职业权重从高到低选不同属性，组与组之间可以重复。所有浮动数值先取区间的 90%，固定数值不变。整件得分再乘以 70% 参与配队。</p><div class="line"><label for="jobSelect">佩戴职业</label><select id="jobSelect">'+ROLES.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></div><div id="rngCompare"></div><p class="micro">只显示当前进度内未排除、该职业可用的装备。点名称可查看计算过程。</p>');
+ const list=()=>{
+  const r=+$('jobSelect').value;
+  const choices=entries.filter(d=>["饰品","防具",WEAPON[r]].includes(d[2])).sort((a,b)=>discounted(b,r)-discounted(a,r));
+  $('rngCompare').innerHTML=choices.length?'<table><thead><tr><th>装备</th><th>折前得分</th><th>折后得分</th></tr></thead><tbody>'+choices.map((d,i)=>'<tr><td><button class="'+(d[1]?'red':'gold')+'" data-rng="'+i+'">'+d[0]+'</button><small>'+need(d)+'</small></td><td>'+fmt(scaled(randomStats(d,r),WEIGHTS[r]))+'</td><td>'+fmt(discounted(d,r))+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">当前没有匹配的装备。</p>';
+  $('rngCompare').onclick=e=>{const b=e.target.closest('[data-rng]');if(!b)return;const d=choices[+b.dataset.rng];gearDialog(r,{d,score:discounted(d,r)},true)};
+ };
+ $('jobSelect').value='0';$('jobSelect').onchange=list;list()
+}
+function showGear(j,t){
+ const person=ranking[pick].team[j];gearDialog(person.r,person.gear[t],false)
+}
+function gearDialog(r,item,fromList){
+ const {d,rune}=item,random=!!d[7];
+ const a=random?randomStats(d,r):attributes(d,rune,z),lo=random?randomStats(d,r,0):attributes(d,rune,{...z,p:0}),hi=random?randomStats(d,r,100):attributes(d,rune,{...z,p:100});
+ const note=random?'<p class="discount-note">随机属性按 '+randomChoice(d,r).map(g=>g.indices.map(i=>STATS[i]).join('、')+'各 '+pretty(interp([g.lo,g.hi],z))).join(' ＋ ')+' 计算。下表按 90% 饱和度合并属性。<br>整件得分  '+fmt(scaled(a,WEIGHTS[r]))+' × 70% = <b>'+fmt(item.score)+'</b></p>':'';
+ openDialog(d[0],'<p><span class="'+(d[1]?'red':'gold')+'">'+(d[1]?'红装':'金装')+' · '+d[2]+'</span>　'+ROLES[r]+'加分 <b>'+fmt(item.score)+'</b></p><p>获取进度　'+need(d)+(d[5]?'<br>来源　'+d[5]:'')+'</p>'+
+ (rune?'<p>制作　'+wiki(rune.name)+' × 2<br>每枚提供'+rune.bonus.map(([k,v])=>STATS[k]+' '+pretty(interp(v,z))).join('、')+'，下表含两枚的加成。</p>':'')+
+ note+'<table><thead><tr><th>属性</th><th>120 锻区间</th><th>'+(SATURATION+'% 取值')+'</th><th>权重</th><th>'+(random?'折前分':'加分')+'</th></tr></thead><tbody>'+
+ a.map((v,k)=>{const u=k>=8?'%':'';return v||hi[k]?'<tr><td>'+STATS[k]+'</td><td>'+(lo[k]===hi[k]?hi[k]:lo[k]+'–'+hi[k])+u+'</td><td>'+pretty(v)+u+'</td><td>'+WEIGHTS[r][k]/100+'</td><td>'+fmt(Math.round(v*WEIGHTS[r][k]*100))+'</td></tr>':''}).join('')+
+ '</tbody></table>'+(fromList?'<p><button class="plain" id="rngBack">‹ 返回随机装备计分</button></p>':'')+'<div class="buttons">'+wiki(d[0],"查看 Wiki 图鉴")+'<button id="exclude" class="ghost">'+icon("block",15)+'排除并重算</button></div>');
+ if(fromList)$('rngBack').onclick=()=>{showRandom();$('jobSelect').value=String(r);$('jobSelect').onchange()};
+ $('exclude').onclick=()=>{z.ban=[...new Set([...z.ban,d[0]])];$('modal').close();calc();toast('已排除'+d[0]+'，可在排除装备中恢复')};
+}
+function manage(){
+ const blocked=new Set(z.ban);
+ openDialog('排除装备','<p>勾选未持有或暂时不想使用的装备。自制品按名称整类排除。</p><label class="search">'+icon("search",17)+'<input type="search" id="query" placeholder="搜索已解锁的装备" aria-label="搜索装备"></label><div id="catalog"></div><div class="buttons"><button class="plain" id="clear">清空排除列表</button><button id="save" class="primary"></button></div>');
+ const refresh=()=>{
+  const q=$('query').value.trim().toLowerCase();
+  $('catalog').innerHTML=DB.map((d,j)=>({d,j,hit:blocked.has(d[0])})).filter(({d,hit})=>(meets(d,z)||hit)&&d[0].toLowerCase().includes(q)).sort((a,b)=>+b.hit-+a.hit||a.d[0].localeCompare(b.d[0],'zh-CN')).map(({d,j,hit})=>'<label class="checkline"><input type="checkbox" value="'+j+'" '+(hit?'checked':'')+'><span class="'+(d[1]?'red':'gold')+'">'+d[0]+(d[7]?' · 70%':'')+'</span><small>'+need(d)+'</small></label>').join('')||'<p class="empty">没有匹配的装备。</p>';
+  count()
+ };
+ const count=()=>$('save').textContent='应用排除（'+blocked.size+'）';
+ $('query').oninput=refresh;
+ $('catalog').onchange=e=>{const n=DB[e.target.value][0];if(e.target.checked)blocked.add(n);else blocked.delete(n);count()};
+ $('clear').onclick=()=>{blocked.clear();$('query').value='';refresh()};
+ $('save').onclick=()=>{z.ban=Array.from(blocked);$('modal').close();calc()};refresh()
+}
+function help(){
+ openDialog('评分说明','<h3>怎么看前五名</h3><p>每支队伍有 4 人。普通战士、剑魔、野蛮人、法师、刺客、枪手和圣职共 7 种选择，最多比较 210 种职业组合。每个组合只列分数最高的一套，同职业换位不重复上榜。排名旁的负数表示与第 1 名相差的装备分。</p>'+
+ '<h3>怎么填进度</h3><p>输入已经完成的地图、战测、裂隙、遗迹。尚未解锁的项目填 0。战测以万为单位，也可以输入 ZZZ+、3700 万或 1.2 亿，加减按钮会跳到相邻奖励档位。B+ 以下不计战测奖励。</p>'+
+ '<h3>怎么取属性值</h3><p>按 120 锻计算。每条浮动属性取下限 ＋（上限 − 下限）× 90%，包括自制符文和随机词条，固定数值保持不变。属性乘以职业权重后加总，显示时保留两位小数。</p>'+
+ '<p>只算装备贡献，不含人物基础分、圣迹、魔石、域之环、战利品、辉印和战斗特效。点击装备可查看详细权重。</p>'+
+ '<h3>装备可用范围</h3><p>图 17 通关起按 4 名日阶英雄、每人最多 2 件红装计算。更早按每人 1 件红装估算。未录入所有低阶装备，早期可能凑不齐 5 支队伍。职业下的具体转职任选，普通战士不含剑魔。</p>'+
+ '<p>以 Wiki 公开数据为基础，收录 '+DB.length+' 条金装、红装记录。默认具备进度内支线、副本及各路线奖励，部分升级装备按已合成处理。攻略进度不能保证实际持有，缺件请点选排除。非自制装备按每种 1 件估算，自制只收录可指定属性的进阶蓝图，同品质符文按两枚叠加。</p>'+
+ '<p>肇始之心、亘古之冠、龙纹包、自然守则等含随机词条的装备，按职业选取权重较高的属性，再按上述规则算出整件分数，最后乘以 70%。同组随机属性不重复，允许与固定属性或另一组重叠。70% 是估算系数，不代表出货概率。页面设定只在本机保存。</p>'+
+ '<h3>数据来源</h3><p>'+['冒险系统解析','装备','战力测试','蓝图★','符文★','Wiki测试服-装备数据'].map(x=>wiki(x)).join('　')+'</p><p class="micro">非官方工具 · 数据快照 2026 年 12 月 · 不会自动更新</p>')
+}
+async function copyPlan(){
+ const p=ranking[pick];if(!p)return;
+ const msg=['地下城堡2 · 冒险配队 第'+(pick+1)+'名','图'+z.m+' / 战测'+z.b+'万 / 裂隙'+z.c+' / 遗迹'+z.y,'120锻 · 饱和度'+SATURATION+'% · 随机装备另乘70% · 装备加分 '+fmt(p.score),
+ ...p.team.map((x,i)=>roleName(p.team,i)+'（'+fmt(x.score)+'） '+x.gear.map(g=>g.d[0]+(g.d[7]?'〔70%〕':'')+(g.rune?'〔'+g.rune.name+'×2〕':'')).join(' / '))].join('\n');
+ try{await navigator.clipboard.writeText(msg);toast('已复制第 '+(pick+1)+' 名的配装')}
+ catch{openDialog('复制配装','<p>可全选下方文字复制。</p><textarea id="clipboard" rows="10" readonly></textarea>');$('clipboard').value=msg;$('clipboard').select()}
+}
+makeFields();setFields();
+$('ranks').onclick=e=>{
+ const b=e.target.closest('[data-row]');if(!b)return;
+ select(+b.dataset.row);
+ if(matchMedia('(max-width:880px)').matches)$('details').scrollIntoView({behavior:'auto',block:'start'});
+};
+$('loadout').onclick=e=>{const b=e.target.closest('[data-gear]');if(b)showGear(...b.dataset.gear.split('-').map(Number))};
+$('craft').onchange=calc;$('manage').onclick=manage;$('help').onclick=help;
+$('copy').onclick=copyPlan;$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('modal').close()}};
+$('reset').onclick=()=>{z={...DEFAULT,ban:[]};setFields();calc();toast('已恢复默认进度和配装设置')};
+calc();
+</script></body></html>

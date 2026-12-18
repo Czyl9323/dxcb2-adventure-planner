@@ -90,7 +90,109 @@ dialog::backdrop{background:#020916b0;backdrop-filter:blur(4px)}body:has(dialog[
 @media print{.tools,.prefs,.settings .plain,.step button,.actions button,.tip,dialog,#toast{display:none!important}body{print-color-adjust:exact}.scene{display:none}header{height:auto}.heading{margin:0 auto;text-align:center}.brand{justify-content:center}.workspace{display:block}.details{margin-top:14px;break-inside:avoid}.ranking{min-height:36px;padding:3px 15px}.rankinfo{display:flex;justify-content:space-between}main{width:100%}}
 .discount{display:inline-block;font-size:10px;font-style:normal;color:var(--accent);margin-left:4px}.tip button{color:var(--gold);font-size:12px;margin-top:7px;padding:2px 0}.tip button:hover{text-decoration:underline}
 #jobSelect{padding:6px 12px;border:1px solid var(--edge);background:#0f1a2a;border-radius:6px}#rngCompare td{vertical-align:middle}#rngCompare button{text-align:left;display:block}#rngCompare button:hover{text-decoration:underline}#rngCompare small{color:var(--hint);display:block}.discount-note{background:#0d1b2c;padding:11px 12px;border-radius:8px;color:#cfdbeb}
-@media(max-width:420px){}
+.tools{display:flex;gap:9px;flex:none}
+.heroBar{display:flex;align-items:center;gap:10px;margin:0 0 12px;background:#0d1929;border-radius:8px;padding:8px 12px;min-height:46px}
+.heroBar>i{color:var(--accent)}.heroBar strong{font-size:14px;font-weight:600}
+#heroStatus{font-size:13px;color:#b7cadd}.heroBar button{color:var(--gold);margin-left:auto;flex:none}
+#split{font-size:13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));color:#acbfd7;background:#101c2c;padding:11px 8px;border-bottom:1px solid var(--edge)}
+#split span{text-align:center;line-height:1.6;white-space:nowrap}
+#split span+span{border-left:1px solid #304157}
+#split b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+#split span:first-child b{color:var(--accent)}
+.heroBar #progressInfo{display:inline-flex;padding:0 0 0 15px;margin:0 0 0 6px;border-left:1px solid #35465b;color:#cee1f2;font-size:13px;min-height:21px}
+#progressInfo b{font-weight:600;color:var(--gold)}
+#progressInfo:hover{color:var(--gold)}
+.solarStats{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.solarStats strong{color:var(--gold);font-size:23px}
+.solarMeter{background:#091728;height:6px;overflow:hidden;border-radius:6px;margin:9px 0 15px}
+.solarMeter div{height:100%;background:var(--gold)}
+.solarDetails .micro{color:#b1c1d7;line-height:1.7}
+#modalBody .solarDetails .sourceSteps{text-align:left;padding-inline:9px;color:var(--hint);font-size:12px}
+.sourceSteps span{display:inline-block;white-space:nowrap;margin:1px 8px 1px 0}
+.sourceSteps .earned{color:var(--accent)}
+.solarDetails tr :is(td,th):first-child{white-space:nowrap}
+.solarDetails th{white-space:nowrap}
+button.person{justify-content:flex-start;text-align:left;border-radius:7px;min-width:0;min-height:53px}
+button.person:hover{background:#213247}.person div{min-width:0}.person strong{font-size:14px}.person .baseNote{color:var(--accent);margin-top:1px;font-size:11px}
+#modal:has(.heroEditor),#modal:has(.heroDetails){width:min(556px,95vw)}
+.heroEditor select,.heroEditor input{background:#0c192a;color:var(--ink);border:1px solid #40536b;border-radius:7px;padding:7px 9px;width:100%;min-width:0;min-height:38px}
+.heroForm{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px;margin-bottom:14px}
+.heroForm label{font-size:13px;color:#b7cadd}.heroForm select{margin-top:5px}
+.heroEditor .micro,.heroDetails .micro{line-height:1.7;color:#b6c5d6}
+#refList{max-height:35vh;overflow:auto;overscroll-behavior:contain}
+#refList table{margin:0}#refList th{position:sticky;top:0;background:#19293d}
+#refList button{font-weight:600;color:var(--gold);min-height:26px}
+#refList button:hover{text-decoration:underline}
+#rosterList{max-height:37vh;overflow:auto}.heroInput{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 30px;gap:8px;margin-bottom:7px}
+.heroInput button{color:#acbcd1}.heroInput button:hover{color:var(--red)}
+.heroActions{margin-top:12px;padding-top:12px;border-top:1px solid var(--edge)}
+#heroError{color:var(--red);font-size:13px;margin-top:10px}
+.heroDetails .heroValue{font-size:20px;font-weight:600;color:var(--accent)}
+.heroDetails .miniGrid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px;margin:4px 0 16px}
+.heroDetails .heroTotal{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.miniGrid span{background:#0f1b2b;border-radius:7px;padding:9px 2px;font-size:12px}.miniGrid b{display:block;font-size:15px;margin-top:4px}
+@media(max-width:1010px){.person strong{font-size:13px}.ranking .teamname{overflow-wrap:anywhere}.person .baseNote{font-size:10px}}
+@media(max-width:620px){
+ .heroBar{gap:6px;padding:6px 8px;margin:0 0 10px;min-height:38px}.heroBar>i{display:none}.heroBar strong,.heroBar button{font-size:12px}
+ #heroStatus{font-size:11px}.heroBar button{min-height:32px}#split{font-size:11px;padding:8px 2px}#split b{font-size:13px}
+ .heroBar{flex-wrap:wrap}.heroBar #progressInfo{width:100%;order:1;margin:0;border:none;border-top:1px solid #293a4e;padding:6px 0 1px;font-size:12px;justify-content:flex-start;min-height:30px}
+ #progressInfo svg{margin-left:auto}
+ .person .baseNote{font-size:11px}.person strong{font-size:15px}button.person{min-height:40px}
+ .heroForm{gap:7px}.heroEditor input,.heroEditor select{font-size:16px;padding:6px}.heroInput{gap:6px}
+ #modalBody .heroDetails table{font-size:12px}#modalBody .heroDetails :is(th,td){padding:6px 2px}
+ .heroDetails .miniGrid b{font-size:13px}.heroBar strong{white-space:nowrap}
+}
+@media(max-width:390px){.person>div{flex-wrap:wrap;column-gap:8px}.heroBar #heroSetup svg{display:none}#split b{font-size:12px}.heroDetails .miniGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:355px){#split{grid-template-columns:repeat(2,1fr);row-gap:5px}#split span:nth-child(3){border:none}}
+@media print{.heroBar button{display:none}}
+#support{color:#f5d49b;background:#302618cc;border-color:#c8a0629c}
+#support:hover,#support:focus-visible{background:#473722;border-color:var(--gold)}
+#modal:has(.support-card){width:min(368px,94vw)}
+.support-card{text-align:center}
+#modalBody .support-card p{margin:0 0 15px;color:#eed7b0;font-size:15px}
+.support-card img{display:block;width:min(100%,280px);height:auto;margin:0 auto;border-radius:10px;background:white}
+.support-card small{display:block;font-size:13px;color:#b5c6d9;margin:15px auto 12px}
+#modalBody .support-card a{color:#f4d399;gap:7px;padding:8px 16px;border-radius:8px;border:1px solid #b4955f99}
+#modalBody .support-card a:hover{background:#ffffff0a;text-decoration:none}
+@media(max-width:620px){.tools{gap:6px}.tools .glass{min-height:35px;font-size:12px}}
+@media(max-width:480px){.tools{flex-direction:column}.heading{min-width:0}}
+.rankTabs{display:flex;gap:3px;padding:3px;background:#0c1726;border:1px solid #293a50;border-radius:9px;margin:2px 5px 10px}
+.rankTabs button{flex:1;padding:6px 1px;color:#abbacf;font-size:12px;border-radius:6px}
+.rankTabs button[aria-pressed=true]{background:#283a50;color:#ffdda3;font-weight:600}
+.rankinfo{min-width:0}.teamname{display:flex;flex-wrap:wrap;gap:3px 9px;line-height:1.48}
+.modelPair{white-space:nowrap;font-size:13px}.modelPair i{font-size:12px;color:#98cbc7;font-weight:400;font-style:normal}
+.person small.modelNote{font-size:12px;color:#f0cd91;white-space:normal;margin:1px 0 2px}
+.member .person{padding:6px 0 6px 4px}.member .person strong{white-space:normal}
+.modelPin{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#102c32;color:#a6ddce;border-radius:7px;font-size:12px;margin:8px 4px;padding:6px 10px}
+.modelPin button{color:var(--gold);min-height:28px;flex:none}
+.heroEditor #refJob{margin:5px 0 9px}
+#refList td:first-child{max-width:142px}
+#refList button[data-ref]{display:block;text-align:left;line-height:1.35}
+#refList button[data-ref] small{display:block;font-weight:400;color:#a6b9cc}
+#refList button[data-pick]{padding:2px 7px;border-radius:5px;border:1px solid #42536b;font-size:12px;color:#c2d6ea;white-space:nowrap}
+#refList button[data-pick][aria-pressed=true]{background:#183f41;border-color:#498e87;color:#adf0da}
+#refList tr.chosen{background:#162e3b}
+#modalBody .modelHint{font-size:12px;color:var(--accent);margin:9px 0;line-height:1.7}
+.heroInput{grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr) 28px}
+@media(max-width:880px){
+ .rankpoints{flex-shrink:0}.rankinfo{gap:10px}.member .person>div{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:center}
+ .member .person .modelNote{grid-row:2;grid-column:1;font-size:12px;text-align:left}
+ .member .person small:not(.modelNote){text-align:right;grid-column:2;margin:0}
+ .member .person strong{text-align:left}
+}
+@media(min-width:621px) and (max-width:880px){
+ .member .person>div{display:block}.member .person small:not(.modelNote){text-align:left}
+}
+@media(max-width:620px){
+ .rankinfo{align-items:center;gap:6px}.rankpoints{display:block}.teamname{gap:3px 8px}
+ .modelPair,.modelPair i{font-size:12px}.modelPair{letter-spacing:0}
+ .heroInput{grid-template-columns:1fr 1fr 28px;gap:6px 7px;padding:8px 0;border-bottom:1px solid var(--edge);margin-bottom:2px}
+ .heroInput [data-points]{grid-row:2;grid-column:1/3}.heroInput [data-remove]{grid-column:3;grid-row:1/3}
+ #modalBody #refList :is(th,td){font-size:12px;padding:6px 3px}
+ #refList button[data-pick]{padding:2px 5px}
+}
+@media(max-width:355px){.ranking{padding-inline:3px;grid-template-columns:19px minmax(0,1fr) 15px}.rankinfo{display:block}.rankinfo .rankpoints{display:flex;justify-content:space-between;margin-top:5px}.heroEditor #refList button{font-size:12px}}
+@media print{.rankTabs,.modelPin button{display:none}}
 
 .policy,.policy span{display:flex;align-items:center;gap:7px}.policy{min-height:32px;flex-wrap:wrap;gap:7px 18px}.policy b{color:var(--gold);font-weight:600}.policy svg{width:16px;height:16px;color:#a9bacf}.policy span+span{border-left:1px solid #415067;padding-left:18px;line-height:1.1}.policy span+span b{color:var(--accent)}
 @media(max-width:620px){.policy{font-size:12px;gap:4px 10px}.policy span+span{padding-left:10px}.policy svg{display:none}.policy span{gap:5px}.policy{min-height:24px}.discount{font-size:9px}}</style></head><body>
@@ -98,13 +200,17 @@ dialog::backdrop{background:#020916b0;backdrop-filter:blur(4px)}body:has(dialog[
 <main>
 <header>
  <div class="heading"><div class="brand"><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M16 0l4 12 12 4-12 4-4 12-4-12L0 16l12-4ZM16 11l-4 5 4 5 4-5Z"/></svg>地下城堡 2<span></span>黑暗觉醒</div>
- <h1>冒险配队助手</h1><p class="sub">输入已通关进度，自动比较装备得分最高的五支队伍。</p></div>
- <div class="tools"><button class="glass" id="help"><i data-icon="help"></i>评分说明</button></div>
+ <h1>冒险配队助手</h1><p class="sub">输入通关进度，综合英雄、圣迹、日冕与装备推荐配队。</p></div>
+ <div class="tools">
+  <button class="glass" id="help"><i data-icon="help"></i>评分说明</button>
+  <button class="glass" id="support" type="button" aria-haspopup="dialog" aria-controls="modal" hidden><i data-icon="heart"></i>打赏</button>
+ </div>
 </header>
 <section class="sheet settings" aria-label="通关进度">
  <div class="line"><div class="title"><i data-icon="sliders"></i><h2>通关进度</h2><span id="count"></span></div><button id="reset" class="plain"><i data-icon="reset"></i>重置</button></div>
  <div class="fields" id="fields"></div>
  <div id="error" role="alert" hidden></div>
+ <div class="heroBar"><i data-icon="hero"></i><strong>英雄裸分</strong><span id="heroStatus"></span><button type="button" id="progressInfo" aria-haspopup="dialog" title="查看日炎石来源和职业加分"></button><button type="button" class="plain" id="heroSetup" aria-haspopup="dialog">职业与模型<i data-icon="arrow"></i></button></div>
  <div class="prefs">
   <div class="policy"><span><i data-icon="gem"></i>属性饱和度 <b>90%</b></span><span>随机词条装备 <b>整件再乘 70%</b></span></div>
   <div class="more"><label class="switch"><input type="checkbox" id="craft" checked><span></span>允许自制★</label><button id="manage" class="plain"><i data-icon="block"></i>排除装备<b id="nb"></b></button></div>
@@ -113,7 +219,12 @@ dialog::backdrop{background:#020916b0;backdrop-filter:blur(4px)}body:has(dialog[
 <div class="workspace" id="workspace">
  <aside>
  <section class="sheet board">
-  <div class="line"><div class="title"><i data-icon="rank"></i><h2>配队排名</h2></div><span class="micro">按装备总分</span></div>
+  <div class="line"><div class="title"><i data-icon="rank"></i><h2>配队排名</h2></div><span class="micro" id="rankBasis">按预估总分</span></div>
+  <div class="rankTabs" id="rankTabs" role="group" aria-label="排名方式">
+   <button type="button" id="groupRanks" aria-pressed="true" title="每种职业评分组组合只列最高分的一队">不同阵容</button>
+   <button type="button" id="modelRanks" aria-pressed="false" title="同阵容换模型也独立排名">按模型细分</button>
+  </div>
+  <div id="activePin" class="modelPin" hidden><span id="pinText"></span><button type="button" id="removePin">取消指定</button></div>
   <div id="ranks" aria-label="排名前五的配队"></div>
  </section>
  <section class="tip" id="tip"></section>
@@ -123,12 +234,13 @@ dialog::backdrop{background:#020916b0;backdrop-filter:blur(4px)}body:has(dialog[
  <div><div class="eyebrow" id="place"></div><div class="big" id="total" aria-live="polite"></div></div>
  <div class="actions"><button class="primary" id="copy"><i data-icon="copy"></i>复制配装</button>
  <div class="legend"><span>红装</span><span>金装</span></div></div></div>
+ <div id="split"></div>
  <div id="loadout"></div>
  <div id="recipe"></div>
  <div class="explain"><i data-icon="info"></i><span id="guide"></span></div>
  </section>
 </div>
-<footer><span>120 锻 · 仅计算装备加分 · 随机词条装备已折算</span><a href="https://wiki.biligame.com/dxcb2/冒险系统解析" target="_blank" rel="noopener">资料来源　地下城堡 2 BWIKI <i data-icon="link"></i></a></footer>
+<footer><span>120 锻 · 未计入魔石、战利品、域之环和晶络等额外加成</span><a href="https://wiki.biligame.com/dxcb2/冒险系统解析" target="_blank" rel="noopener">资料来源　地下城堡 2 BWIKI <i data-icon="link"></i></a></footer>
 <noscript>请在浏览器中开启 JavaScript，以便在本地计算队伍得分。</noscript>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dialogtop"><h2 id="modalTitle"></h2><button class="plain" id="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
@@ -364,7 +476,7 @@ const DB=[
 ["神谕长袍",1,"防具",0,[0,0,0,8],"",[0,[158,236],[158,236],0,[224,448],[238,442],[340,578],0,0,0,0,10]],
 ["影兽禁袍★",1,"防具",0,[20,0,130,0],"",[0,[484,708],[280,368],0,[440,660],[404,506],[476,629],0,5,0,0,10]],
 ["亘古之铠",1,"防具",0,[17,0,0,0],"月岛",[0,0,0,0,[396,704],[289,493],[238,442]]],
-["百臂巨人★",1,"防具",0,[26,0,0,0],"",[0,0,[440,572],0,[484,748],[391,493],[408,510],0,5,0,0,10]],
+["百臂巨人★",1,"防具",0,[26,0,0,13],"野外弗鲁梅格",[0,0,[440,572],0,[484,748],[391,493],[408,510],0,5,0,0,10]],
 ["神谕圣袍★",1,"防具",0,[0,0,0,19],"",[0,[316,492],[316,492],0,[452,584],[442,544],[459,612],0,0,0,0,20]],
 ["万魔甲★",1,"防具",0,[25,11600,0,0],"",[[308,484],0,[206,294],[206,294],[386,518],[442,578],[374,510]]],
 ["寐之铠",1,"防具",0,[0,0,0,13],"",[0,[290,418],[166,246],0,[352,484],[255,493],[272,510]]],
@@ -790,7 +902,17 @@ const GOLD=[
 const RUBY=[["黑曜石",0,4],["铁血铸师",2,4],["法神",1,2],["刽子手",0,2],["森林之子",1,4],
  ["血月",2,3],["龙裔",0,3],["天空龙",1,3],["恶魔旅者",3,4],["泰坦",0],["深渊",1]];
 const SATURATION=90;
-const DEFAULT={m:25,b:3700,c:80,y:13,craft:true,ban:[]};
+const DEFAULT={m:25,b:3700,c:80,y:13,craft:true,ban:[],heroMode:'auto',level:150,roster:[],pinned:null,rankMode:'groups'};
+// Numeric inputs from BWIKI SS升级攻略, 职业与英雄介绍. Order: 力魔技速体甲抗.
+// [group, [model, typical start, growth weights][], [job, 5-star job, promotions to 5-star, moon, sun][]]
+const HERO_DATA=[
+[0,[["战士",[14,4,10,7,17,7,1],[6,1,2,3,6]],["剑士",[14,10,11,10,16,3,2],[6,1,2,3,6]],["女剑士",[13,10,13,11,14,4,1],[6,1,4,4,6]],["幽灵剑士",[10,6,15,17,7,2,2],[6,1,4,5,5]],["云之国剑士",[10,9,17,15,8,1,2],[6,1,4,3,3]],["星之国剑士",[13,3,13,13,13,3,2],[5,1,5,5,5]]],[["剑宗","剑圣",[59,0,34,33,44,10,1],[100,0,90,60,80,5,3],[220,0,225,150,200,40,30]],["剑豪","剑圣",[59,0,34,33,44,10,1],[120,0,80,60,70,5,3],[260,0,205,150,180,40,30]],["剑魔","驭魔剑使",[35,24,34,34,44,9,2],[65,50,75,60,80,3,5],[160,130,160,150,195,35,35]],["圣龙将军","圣龙铁卫",[52,0,19,26,60,18,6],[70,0,45,50,130,20,5],[180,0,180,125,300,50,30]],["黑骑士","圣龙铁卫",[52,0,19,26,60,18,6],[68,0,65,51,133,15,5],[150,0,145,130,350,55,35]]]],
+[1,[["野蛮人",[15,8,11,10,16,4,3],[10,1,4,4,5]],["亚马逊",[16,10,12,11,15,3,2],[10,1,4,4,5]],["异族",[15,8,12,12,15,4,4],[10,1,3,5,6]],["矮人战士",[15,8,11,10,16,4,3],[20,3,6,12,17]]],[["狂战神","战神",[65,0,23,35,46,9,2],[145,0,40,68,75,6,2],[350,0,100,170,205,25,15]],["蛮荒之王","战神",[65,0,23,35,46,9,2],[130,0,45,75,80,7,1],[320,0,110,185,200,35,15]],["毁灭者","行刑官",[54,0,28,46,40,8,2],[105,0,55,80,95,5,3],[255,0,140,200,220,30,20]],["火刑官","行刑官",[54,0,28,46,40,8,2],[99,0,65,82,85,5,3],[220,0,180,205,210,30,20]]]],
+[3,[["法师",[5,9,8,7,6,1,1],[1,15,9,4,3]],["女巫",[8,13,12,11,8,1,3],[1,15,9,4,3]],["精灵法师",[10,13,11,11,8,2,3],[1,10,5,2,4]],["部落法师",[6,9,8,8,7,1,2],[1,12,5,3,3]],["巫医",[9,13,11,10,7,1,3],[1,9,6,3,5]],["古森林贤者",[7,12,13,10,7,2,2],[1,11,16,4,4]]],[["传奇法师","首席法师",[0,67,36,20,19,2,13],[0,120,80,50,80,2,6],[0,320,200,125,200,25,50]],["岩浆法师","首席法师",[0,67,36,20,19,2,13],[0,138,75,46,70,1,6],[0,355,190,115,180,20,55]],["霜寒法师","首席法师",[0,67,36,20,19,2,13],[0,115,78,50,95,3,4],[0,270,205,125,240,20,55]],["血法师","织梦法师",[0,44,55,28,28,2,14],[0,115,56,55,125,2,4],[0,285,140,140,280,25,50]],["幻境先知","织梦法师",[0,44,55,28,28,2,14],[0,115,56,55,125,2,4],[0,275,240,140,175,15,75]],["虚空法师","织梦法师",[0,44,55,28,28,2,14],[0,120,95,45,65,1,7],[0,305,250,115,170,20,55]],["大巫医","诅咒先知",[0,48,41,29,35,5,13],[0,130,83,43,75,2,5],[0,325,210,110,190,25,50]],["灵魂贤者","诅咒先知",[0,48,41,29,35,5,13],[0,116,93,50,70,1,6],[0,290,235,125,175,15,80]]]],
+[4,[["怪盗",[12,7,15,15,9,2,2],[4,1,14,14,3]],["潜行者",[12,7,15,15,9,2,2],[4,1,14,14,3]],["云之国刺客",[11,7,17,14,8,2,1],[4,1,23,10,3]],["卓尔刺客",[13,10,12,12,10,1,1],[7,1,7,7,2]],["半身人",[11,11,13,13,9,2,2],[5,1,7,6,2]],["女刺客",[11,8,16,16,8,1,2],[6,2,10,12,3]]],[["幻术刺客","诡术猎手",[18,0,82,53,17,2,7],[65,0,105,95,57,3,5],[165,0,280,240,145,25,30]],["诡术大师","诡术猎手",[18,0,82,53,17,2,7],[79,0,97,87,60,4,4],[200,0,260,220,150,30,25]],["夜莺","夜魔",[35,0,47,55,33,5,4],[54,0,107,105,55,5,3],[130,0,305,265,130,25,30]],["夜魇","夜魔",[35,0,47,55,33,5,4],[69,0,87,104,65,6,2],[140,0,255,280,155,30,25]]]],
+[5,[["火枪手",[11,10,13,12,8,1,1],[3,1,6,2,1]],["游侠",[11,10,13,12,8,1,2],[3,1,6,2,1]],["佣兵",[12,10,12,12,9,1,1],[4,1,6,1,2]],["皇家枪手",[12,9,13,12,10,2,2],[3,1,9,5,3]],["乌鸦枪手",[13,8,12,11,9,2,1],[6,1,4,3,2]]],[["圣枪侠","枪侠",[40,0,48,51,33,4,3],[84,0,105,60,85,5,2],[210,0,280,150,210,30,35]],["烈枪侠","枪侠",[40,0,48,51,33,4,3],[86,0,110,57,80,4,3],[215,0,295,145,195,35,30]],["传奇猎人","狂野游侠",[30,16,49,44,31,4,5],[90,40,103,60,80,3,4],[215,0,280,155,200,35,30]],["巨龙猎人","狂野游侠",[30,16,49,44,31,4,5],[90,45,98,65,80,8,5],[225,0,270,165,190,30,35]]]],
+[6,[["圣职",[4,10,8,7,6,1,1],[2,10,3,1,4]],["神官",[11,13,11,11,7,2,4],[2,10,3,1,4]],["神侍",[5,14,7,8,5,2,3],[2,15,1,2,2]],["白袍贤者",[11,15,9,12,8,2,4],[2,10,2,2,3]],["圣骑士",[12,12,10,12,9,2,3],[3,8,2,1,6]],["神谕祭司",[5,11,9,7,7,1,1],[1,5,1,1,2]]],[["教宗","大主教",[8,65,32,31,13,2,12],[13,115,75,53,75,1,7],[35,290,190,135,190,25,65]],["圣光贤者","大主教",[8,65,32,31,13,2,12],[15,110,78,58,70,2,6],[40,275,200,145,175,20,70]],["圣殿骑士","光辉领主",[32,34,30,25,32,6,17],[55,90,72,64,99,6,1],[110,225,180,145,220,40,40]],["神官骑士","光辉领主",[32,34,30,25,32,6,17],[40,102,74,62,85,5,3],[90,255,190,140,205,35,45]]]]
+];
 const REPLACE={"神影剑★":["魔影剑","火神剑"],"通魔斗者战铠★":["通魔战铠","武斗者铠甲","邪瞳大铠"],
  "虫皇战甲★":["虫皇甲"],"腐败刻印★":["腐烂国度刻印"],"虚空之冠":["机械之心"],
  "统御之刃":["无畏之刃","征战之刃"],"征战之刃":["无畏之刃"],"誓言之刃":["无畏之刃","征战之刃","统御之刃"]};
@@ -876,7 +998,156 @@ function makeGroup(items,limit){
  }
  return {match,top};
 }
+// Each level selects 1–4 distinct stats, with weights renormalized after each draw.
+// Sum the probability of every draw path. A selected stat gains 2.5 on average.
+function meanGrowth(weights){
+ const mean=[0,0,0,0,0,0,0],reach=[1,5/6,3/6,1/6];
+ function draw(mask,depth,mass){
+  if(depth===4)return;
+  const total=weights.reduce((sum,w,i)=>sum+((mask>>i)&1?0:w),0);
+  weights.forEach((w,i)=>{
+   if(mask&(1<<i))return;
+   const chance=mass*w/total;
+   mean[i]+=2.5*reach[depth]*chance;
+   draw(mask|(1<<i),depth+1,chance);
+  });
+ }
+ draw(0,0,1);
+ return mean;
+}
+const HEROES=HERO_DATA.map(([r,models,paths])=>[r,models.map(([model,start,w])=>({model,start,mean:meanGrowth(w)})),paths]);
+const MODEL_ALIAS={
+ '战士':'铁头','剑士':'男剑','女剑士':'白发','幽灵剑士':'幽灵','云之国剑士':'草帽','星之国剑士':'星女',
+ '野蛮人':'胖子','亚马逊':'女蛮','异族':'蓝皮','矮人战士':'矮子',
+ '法师':'小罗','女巫':'女巫','精灵法师':'精灵','部落法师':'部落法','巫医':'骷髅','古森林贤者':'鹿角',
+ '怪盗':'独眼','潜行者':'面罩','云之国刺客':'云女','卓尔刺客':'蓝皮','半身人':'矮子','女刺客':'堡花',
+ '火枪手':'海盗','游侠':'游侠','佣兵':'烟斗','皇家枪手':'皇家','乌鸦枪手':'鸟嘴',
+ '圣职':'萝莉','神官':'黑丝','神侍':'正太','白袍贤者':'老头','圣骑士':'白眼','神谕祭司':'神谕'
+};
+const modelLabel=model=>MODEL_ALIAS[model]||model||'未填模型';
+const modelFull=model=>model&&modelLabel(model)!==model?model+'（'+modelLabel(model)+'）':modelLabel(model);
+const heroKey=h=>h.name+'|'+(h.model||'');
+const stageOf=m=>m>=17?2:m>=13?1:0;
+const tierName=z=>['五星 60 级','月阶 100 级','日阶 '+(z.level||150)+' 级'][stageOf(z.m)];
+const modeName=z=>z.heroMode==='gear'?'仅装备':z.heroMode==='mine'?'实测裸分':'SS 估算';
+const jobLabel=n=>({岩浆法师:'火法',狂战神:'狂战',黑骑士:'黑骑',圣光贤者:'圣光',神官骑士:'神官',圣龙将军:'圣龙',霜寒法师:'冰法',巨龙猎人:'龙猎',传奇猎人:'传猎',圣枪侠:'圣枪',虚空法师:'虚空',传奇法师:'传法',圣殿骑士:'圣殿',诡术大师:'诡术',幻术刺客:'幻刺',蛮荒之王:'蛮荒',幻境先知:'幻境',灵魂贤者:'魂贤',血法师:'血法',火刑官:'火刑',烈枪侠:'烈枪',毁灭者:'毁灭'})[n]||n;
+function heroReferences(z){
+ const tier=stageOf(z.m),lv=z.level||150;
+ const steps=[185,284,284+Math.min(lv,10)-1][tier];
+ const factor=tier===2?1+Math.max(0,lv-10)/200:1;
+ const jobs=new Map();
+ for(const [family,models,paths] of HEROES){
+  for(const [job,star,...increments] of paths){
+   const name=tier?job:star,r=name==='剑魔'?2:family;
+   const ups=increments.slice(0,tier+1);
+   const promo=ups.reduce((a,b)=>a.map((v,i)=>v+b[i]));
+   for(const {model,start,mean} of models){
+    const growth=mean.map(n=>n*steps);
+    const stats=start.map((x,i)=>(x+growth[i]+promo[i])*factor);
+    const points=Math.floor(scaled(stats,WEIGHTS[r])/10000)*10000;
+    const hero={r,name,model,steps,start,growth,ups,promo,factor,stats,points};
+    // The five-star route can be the common ancestor of several moon jobs.
+    jobs.set(heroKey(hero),hero);
+   }
+  }
+ }
+ return [...jobs.values()].sort((a,b)=>a.r-b.r||b.points-a.points);
+}
+function eligibleRoster(z,jobs=heroReferences(z)){
+ const available=ROLES.map(()=>[]);
+ if(z.heroMode==='mine'){
+  for(const [name,value,model] of z.roster){
+   const job=jobs.find(j=>j.name===name&&(!model||j.model===model));
+   if(job&&Number.isInteger(value)&&value>0&&value<=99999)
+    available[job.r].push({r:job.r,name,model:model||'',points:value*10000,actual:true});
+  }
+  for(const a of available)a.sort((x,y)=>y.points-x.points);
+ }else{
+  for(let r=0;r<ROLES.length;r++){
+   if(z.heroMode==='gear')available[r]=Array(4).fill({r,name:ROLES[r],points:0});
+   else available[r]=jobs.filter(j=>j.r===r);
+  }
+ }
+ return available;
+}
+// For a fixed class multiset the equipment optimum and both monument scores
+// stay constant. Keep the best five distinct hero multisets per slot count.
+function heroVariants(available,count,repeat,forced){
+ const choices=new Map(),init=forced?[forced]:[];
+ for(const h of available){
+  const key=heroKey(h);
+  if(!choices.has(key))choices.set(key,[]);
+  choices.get(key).push(h);
+ }
+ const dp=Array.from({length:count+1},()=>[]);
+ dp[init.length]=[{heroes:init,score:forced?.points||0}];
+ for(const copies of choices.values()){
+  for(let n=count;n>init.length;n--){
+   let score=0;const taken=[];
+   for(let k=1;k<=n-init.length&&(repeat||k<=copies.length);k++){
+    const h=copies[repeat?0:k-1];taken.push(h);score+=h.points;
+    for(const prev of dp[n-k])dp[n].push({heroes:prev.heroes.concat(taken),score:prev.score+score});
+   }
+   dp[n].sort((a,b)=>b.score-a.score);dp[n].splice(5);
+  }
+ }
+ return dp[count];
+}
+function rankModels(results,roster,repeat,forced){
+ const expanded=[],cache=new Map();
+ for(const row of results){
+  let variants=[{heroes:[],score:0}];
+  for(const r of new Set(row.team.map(p=>p.r))){
+   const n=row.team.filter(p=>p.r===r).length,key=r+'-'+n;
+   if(!cache.has(key))cache.set(key,heroVariants(roster[r],n,repeat,forced?.r===r?forced:null));
+   variants=variants.flatMap(a=>cache.get(key).map(b=>({heroes:a.heroes.concat(b.heroes),score:a.score+b.score})))
+    .sort((a,b)=>b.score-a.score).slice(0,5);
+  }
+  for(const v of variants){
+   const ordered=v.heroes.sort((a,b)=>a.r-b.r||b.points-a.points);
+   const team=row.team.map((t,i)=>({...t,hero:ordered[i],score:t.score-t.hero.points+ordered[i].points}));
+   expanded.push({...row,team,base:v.score,score:row.score-row.base+v.score});
+  }
+ }
+ return expanded.sort((a,b)=>b.score-a.score).slice(0,5);
+}
+// BWIKI 日冕尖碑. Values use the same order as STATS (力、魔、技、速、体).
+// Each family has [full class monument, one 30-level sun cycle].
+const MONUMENTS=[
+ [[280,0,280,280,560],[30,0,30,20,40]],
+ [[560,0,0,560,280],[50,0,20,30,20]],
+ [[0,560,560,0,280],[0,50,50,0,20]],
+ [[0,0,560,560,280],[20,0,50,30,20]],
+ [[280,0,560,280,280],[30,0,50,20,20]],
+ [[0,560,280,0,560],[0,50,40,0,30]]
+];
+const MONUMENT_FAMILY=[0,1,0,2,3,4,5];
+const SUN_SOURCES=[
+ ['m','主线',[26,27,27,28,29,29,30,31,32,33,34,35]],
+ ['b','战测',[5400,6000,6800,7600,8000]],
+ ['c','裂隙',[97]],
+ ['y','遗迹',[15,16]]
+];
+function monumentProgress(z){
+ // Each confirmed reward is a batch of 30 stones. No partial cycles are inferred.
+ const unlocked=z.m>=26;
+ const sources=SUN_SOURCES.map(([key,label,steps])=>{
+  const thresholds=[...new Set(steps)].map(at=>({at,levels:30*steps.filter(n=>n===at).length,earned:unlocked&&z[key]>=at}));
+  return {key,label,thresholds,levels:thresholds.reduce((sum,t)=>sum+(t.earned?t.levels:0),0)};
+ });
+ const level=Math.min(600,sources.reduce((sum,s)=>sum+s.levels,0));
+ const roles=MONUMENT_FAMILY.map((family,r)=>{
+  const [stats,step]=MONUMENTS[family],sunStats=step.map(n=>n*(level/30));
+  const shrine=scaled(stats,WEIGHTS[r]),sun=scaled(sunStats,WEIGHTS[r]);
+  return {stats,sunStats,shrine,sun,total:shrine+sun};
+ });
+ return {level,unlocked,sources,roles};
+}
 function solve(z){
+ const refs=heroReferences(z),roster=eligibleRoster(z,refs),progress=monumentProgress(z);
+ const repeat=z.heroMode!=='mine';
+ const forced=z.heroMode==='auto'&&z.pinned?refs.find(h=>heroKey(h)===z.pinned):null;
+ const bonuses=progress.roles.map(row=>z.heroMode==='gear'?{shrine:0,sun:0,total:0}:row);
  const candidates=pool(z),rs=runes(z),bins=Array.from({length:6},()=>[]);
  for(const d of candidates){
    const [,red,slot,made]=d,group=(slot==="饰品"?4:slot==="防具"?2:0)+red;
@@ -895,26 +1166,33 @@ function solve(z){
   return arr.sort((a,b)=>b.upper-a.upper);
  });
  const plans=[];
- function jobs(arr,start,upper){
-  if(arr.length===4){plans.push({arr,upper});return}
-  for(let r=start;r<7;r++)if(outfits[r].length)jobs([...arr,r],r,upper+outfits[r][0].upper);
+ function jobs(arr,start,upper,heroes=[],fixed=0){
+  if(arr.length===4){
+   if(!forced||arr.includes(forced.r))plans.push({arr,heroes,fixed,upper:upper+fixed});
+   return;
+  }
+  for(let r=start;r<7;r++){
+   const used=arr.filter(a=>a===r).length;
+   const h=forced?.r===r&&!used?forced:roster[r][repeat?0:used];
+   if(h&&outfits[r].length)jobs([...arr,r],r,upper+outfits[r][0].upper,[...heroes,h],fixed+h.points+bonuses[r].total);
+  }
  }
  jobs([],0,0);plans.sort((a,b)=>b.upper-a.upper);
  const ranking=[],keys=["","","","","",""],chosen=[];
  // One optimum for each unordered class multiset. Prune only with an admissible upper bound.
- for(const {arr,upper} of plans){
+ for(const {arr,upper,heroes,fixed} of plans){
   const threshold=ranking.length>=5?ranking[4].score:-Infinity;
   if(upper<threshold)break;
   let best=null;
   function visit(index,ceil,previous){
    if(index===4){
-    let v=0;
+    let v=fixed;
     for(let k=0;k<6;k++){
      if(!keys[k])continue;
      v+=groups[k].match(keys[k]).v;
      if(v===-Infinity)return;
     }
-    if(v>=(threshold)&&(!best||v>best.score))best={score:v,arr,outfit:chosen.slice(),keys:keys.slice()};
+    if(v>=(threshold)&&(!best||v>best.score))best={score:v,arr,heroes,fixed,outfit:chosen.slice(),keys:keys.slice()};
     return;
    }
    const r=arr[index],opts=outfits[r];
@@ -943,12 +1221,20 @@ function solve(z){
     const bin=picked[k],e=bin.splice(bin.findIndex(x=>x.r===r),1)[0].e;
     return {d:e.d,score:e.v[r],rune:e.d[3]?rs[e.d[1]][r]:null};
    });
-   return {r,gear,score:gear.reduce((s,x)=>s+x.score,0)};
+   return {r,gear,equipment:gear.reduce((s,x)=>s+x.score,0)};
   });
-  team.sort((a,b)=>a.r-b.r||b.score-a.score);
-  return {score:p.score,team};
+  team.sort((a,b)=>a.r-b.r||b.equipment-a.equipment);
+  let base=0,shrine=0,sun=0;
+  team.forEach((t,i)=>{
+   t.hero=p.heroes[i];t.shrine=bonuses[t.r].shrine;t.sun=bonuses[t.r].sun;
+   t.score=t.equipment+t.hero.points+t.shrine+t.sun;
+   base+=t.hero.points;shrine+=t.shrine;sun+=t.sun;
+  });
+  return {score:p.score,base,shrine,sun,equipment:p.score-p.fixed,team};
  });
- return {results,count:candidates.length};
+ // A sixth class group cannot beat the five preceding groups' best teams.
+ const byModel=z.rankMode==='models'&&z.heroMode!=='gear';
+ return {results:byModel?rankModels(results,roster,repeat,forced):results,count:candidates.length,progress};
 }
 const glyphs={
  map:"M3 5 9 3l6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15",
@@ -959,6 +1245,9 @@ const glyphs={
  sliders:"M3 6h5m4 0h9M3 17h10m4 0h4M8 4h4v4H8zM13 15h4v4h-4z",
  copy:"M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM3 16V4a2 2 0 0 1 2-2h10",
  help:"M12 21c-3-3-6-3-10-3V4c4 0 7 0 10 3q4-3 10-3v14q-6 0-10 3ZM12 7v14",
+ heart:"M20.7 5.8a5.4 5.4 0 0 0-7.7 0l-1 1-1-1a5.4 5.4 0 0 0-7.7 7.6l8.7 8 8.7-8a5.4 5.4 0 0 0 0-7.6Z",
+ hero:"M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
+ download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
  arrow:"m9 5 7 7-7 7",
  block:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6 6l12 12",
  close:"M5 5l14 14M5 19 19 5",minus:"M5 12h14",plus:"M5 12h14M12 5v14",
@@ -1063,17 +1352,35 @@ try{
   for(const k of Object.keys(limits))z[k]=mem[k];
   z.craft=mem.craft!==false;
   if(Array.isArray(mem.ban))z.ban=DB.filter(x=>mem.ban.includes(x[0])).map(x=>x[0]);
+  if(Number.isInteger(mem.level)&&mem.level>=1&&mem.level<=150)z.level=mem.level;
+  if(Array.isArray(mem.roster)){
+   const known=[12,17].flatMap(m=>heroReferences({...z,m}));
+   z.roster=mem.roster.filter(a=>Array.isArray(a)&&known.some(h=>h.name===a[0])&&Number.isInteger(a[1])&&a[1]>0&&a[1]<=99999)
+    .map(([n,v,m])=>[n,v,known.some(h=>h.name===n&&h.model===m)?m:'']);
+  }
+  if(mem.rankMode==='models')z.rankMode='models';
+  if(mem.pinned&&heroReferences(z).some(h=>heroKey(h)===mem.pinned))z.pinned=mem.pinned;
+  if(mem.heroMode==='gear'||(mem.heroMode==='mine'&&eligibleRoster({...z,heroMode:'mine'}).flat().length>=4))z.heroMode=mem.heroMode;
  }
 }catch{}
 function keep(){try{localStorage.setItem(key,JSON.stringify(z))}catch{}}
 function toast(x){clearTimeout(notifyId);$('toast').textContent=x;$('toast').hidden=false;notifyId=setTimeout(()=>$('toast').hidden=true,2300)}
-function names(row){
- const all=row.team.map(t=>t.r);
- return [...new Set(all)].map(x=>{const n=all.filter(r=>r===x).length;return ROLES[x]+(n>1?' ×'+n:'')}).join(' ＋ ');
+function names(row,markup=false){
+ const pairs=new Map();
+ for(const {hero} of row.team){
+  const key=heroKey(hero);
+  if(!pairs.has(key))pairs.set(key,{hero,count:0});
+  pairs.get(key).count++;
+ }
+ return [...pairs.values()].map(({hero:h,count})=>{
+  const suffix=count>1?' ×'+count:'';
+  if(!markup)return h.name+(h.model||h.actual?' · '+modelFull(h.model):'')+suffix;
+  return '<span class="modelPair">'+jobLabel(h.name)+(h.model||h.actual?'<i>·'+modelLabel(h.model)+'</i>':'')+suffix+'</span>';
+ }).join(markup?'':' ＋ ');
 }
 function roleName(team,i){
- const r=team[i].r,repeated=team.filter(u=>u.r===r).length>1;
- return ROLES[r]+(repeated?' '+('甲乙丙丁'[team.slice(0,i).filter(t=>t.r===r).length]):'');
+ const key=heroKey(team[i].hero),same=t=>heroKey(t.hero)===key;
+ return team[i].hero.name+(team.filter(same).length>1?' '+('甲乙丙丁'[team.slice(0,i).filter(same).length]):'');
 }
 function need(d){
  const [m,b,c,y]=d[4];
@@ -1126,6 +1433,16 @@ function step(k,dir){
 }
 function prefs(){
  $('nb').textContent=z.ban.length?'('+z.ban.length+')':'';
+ $('heroStatus').textContent=z.heroMode==='gear'?'不计裸分':z.heroMode==='mine'?'实测 · '+eligibleRoster(z).flat().length+' 人':'SS 估算 · '+tierName(z);
+ $('rankBasis').textContent=z.heroMode==='gear'?'按装备总分':'按预估总分';
+ $('rankTabs').hidden=z.heroMode==='gear';
+ $('groupRanks').setAttribute('aria-pressed',String(z.rankMode!=='models'));
+ $('modelRanks').setAttribute('aria-pressed',String(z.rankMode==='models'));
+ const pin=z.heroMode==='auto'&&z.pinned&&heroReferences(z).find(h=>heroKey(h)===z.pinned);
+ $('activePin').hidden=!pin;
+ $('pinText').textContent=pin?'指定 '+pin.name+' · '+modelLabel(pin.model):'';
+ $('progressInfo').hidden=z.heroMode==='gear';
+ $('progressInfo').innerHTML='圣迹满级 · 日冕预估 <b>'+monumentProgress(z).level+' 级</b>'+icon('info',15);
 }
 function setFields(){
  for(const k of Object.keys(entry))$(k).value=z[k];
@@ -1150,6 +1467,10 @@ function calc(){
  $('error').hidden=!errors.length;$('error').textContent=errors.join('，');
  $('workspace').hidden=!!errors.length;
  if(errors.length){$('count').textContent='请检查进度';return}
+ if(next.heroMode==='mine'&&(z.m<13)!==(next.m<13)){
+  next.heroMode='auto';toast('转职阶段已改变，已切换到 SS 估算。实测记录仍保留。');
+ }
+ if(next.pinned&&(z.m<13)!==(next.m<13))next.pinned=null;
  z=next;z.craft=$('craft').checked;
  const b=STAGES.filter(u=>u[0]<=z.b).pop();
  $('hint-m').textContent=MAPS[z.m];
@@ -1164,8 +1485,8 @@ function calc(){
  prefs();keep();
  const start=solve(z);ranking=start.results;
  $('count').textContent='可选 '+start.count+' 件装备';
- $('ranks').innerHTML=ranking.map((v,i)=>'<button class="ranking" data-row="'+i+'" aria-pressed="false" aria-controls="details" aria-label="第 '+(i+1)+' 名 '+names(v)+' '+fmt(v.score)+'"><span class="ranknum">0'+(i+1)+'</span><span class="rankinfo"><span class="teamname">'+names(v)+'</span><span class="rankpoints">'+fmt(v.score)+' '+(i?'<small class="diff">−'+fmt(ranking[0].score-v.score)+'</small>':'<small class="win">最高分</small>')+'</span></span>'+icon('arrow',15)+'</button>').join('')+
- (ranking.length<5?'<p class="empty">当前可组成 '+ranking.length+' 套完整阵容。可检查排除列表或更新进度。</p>':'');
+ $('ranks').innerHTML=ranking.map((v,i)=>'<button class="ranking" data-row="'+i+'" aria-pressed="false" aria-controls="details" title="'+names(v)+'" aria-label="第 '+(i+1)+' 名 '+names(v)+' '+fmt(v.score)+'"><span class="ranknum">0'+(i+1)+'</span><span class="rankinfo"><span class="teamname">'+names(v,true)+'</span><span class="rankpoints">'+fmt(v.score)+' '+(i?'<small class="diff">−'+fmt(ranking[0].score-v.score)+'</small>':'<small class="win">最高分</small>')+'</span></span>'+icon('arrow',15)+'</button>').join('')+
+ (ranking.length<5?'<p class="empty">当前可组成 '+ranking.length+' 套完整阵容。'+(z.heroMode==='mine'?'可在「职业与模型」补充英雄。':'可检查排除列表或更新进度。')+'</p>':'');
  const heart=DB.find(d=>d[0]==='肇始之心');
  $('tip').innerHTML='<strong>'+icon("tip",17)+'随机装备怎么计分？</strong>'+(z.c>=50?'以普通战士的肇始之心为例，按 90% 饱和度得 '+fmt(scaled(randomStats(heart,0),WEIGHTS[0]))+' 分，再乘 70% 得 <b>'+fmt(discounted(heart,0))+'</b> 分。':'所有浮动属性按区间的 90% 取值。若装备有随机词条，整件得分再乘 70%。')+'<br><button id="rngOpen">查看随机装备计分 '+icon('arrow',13)+'</button>';
  $('rngOpen').onclick=showRandom;
@@ -1174,18 +1495,19 @@ function calc(){
 function select(i){
  pick=i;
  document.querySelectorAll('.ranking').forEach((e,k)=>{e.classList.toggle('active',i===k);e.setAttribute('aria-pressed',String(k===i))});
- const row=ranking[i];$('copy').disabled=!row;$('recipe').hidden=true;
+ const row=ranking[i];$('copy').disabled=!row;$('recipe').hidden=true;$('split').hidden=!row||z.heroMode==='gear';
  if(!row){
    $('place').textContent="暂无合适的四人组合";$('total').textContent='—';
    $('loadout').innerHTML='<p class="empty">当前候选装备无法填满四人的 16 个装备位。前期仅收录部分金装和红装，未纳入低品质装备。</p>';
    $('guide').textContent='请按实际进度填写，也可以取消装备排除。';return
  }
- $('place').innerHTML='<b>第 '+(i+1)+' 名</b><span>装备加分合计</span>';
+ $('place').innerHTML='<b>第 '+(i+1)+' 名</b><span>'+(z.heroMode==='gear'?'装备加分合计':'预估总分')+'</span>';
+ $('split').innerHTML=scoreParts(row);
  const [sum,dec]=fmt(row.score).split('.');
  $('total').innerHTML=sum+'<small>.'+dec+'</small><em>120 锻 · '+SATURATION+'%</em>';
  const recipes=new Map();
- $('loadout').innerHTML='<div class="row labels"><span>职业 / 加分</span>'+buttons.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
-  row.team.map((person,j)=>'<div class="row member"><div class="person">'+crest(person.r)+'<div><strong>'+roleName(row.team,j)+'</strong><small>'+fmt(person.score)+'</small></div></div>'+
+ $('loadout').innerHTML='<div class="row labels"><span>'+(z.heroMode==='gear'?'职业 / 得分':'职业 / 模型')+'</span>'+buttons.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
+  row.team.map((person,j)=>'<div class="row member"><button class="person" data-person="'+j+'" aria-haspopup="dialog" title="'+(z.heroMode==='gear'?'查看英雄得分':modelFull(person.hero.model)+' · 查看得分')+'">'+crest(person.r)+'<div><strong>'+roleName(row.team,j)+'</strong>'+(z.heroMode==='gear'?'':'<small class="modelNote">'+modelLabel(person.hero.model)+'</small>')+'<small>'+fmt(person.score)+'</small>'+(z.heroMode==='gear'?'':'<small class="baseNote">裸分 '+(person.hero.points/10000).toLocaleString('zh-CN')+'</small>')+'</div></button>'+
    person.gear.map((g,t)=>{
     if(g.rune){const str=g.d[0]+'|'+g.rune.name;recipes.set(str,(recipes.get(str)||0)+1)}
     return '<button class="gear '+(g.d[1]?'red':'gold')+'" data-gear="'+j+'-'+t+'" title="查看 '+g.d[0]+' 的属性与来源"><span>'+g.d[0]+'</span><small><i class="slotName">'+buttons[t]+'</i>'+fmt(g.score)+(g.d[7]?'<i class="discount">已折算</i>':'')+'</small></button>'
@@ -1194,12 +1516,167 @@ function select(i){
   $('recipe').hidden=false;
   $('recipe').innerHTML=[...recipes].map(([key,n])=>{const [item,rune]=key.split('|');return '<div class="recipeRow">'+icon('hammer',16)+'<span>'+item+' × '+n+'　每件用 2 枚'+rune+'，共 '+(n*2)+' 枚。</span></div>'}).join('');
  }
- $('guide').textContent=(z.m<17?'按月阶每人最多 1 件红装估算，前期装备收录有限。':'战士含黑骑士等非剑魔职业。')+'点击装备查看属性、来源或排除该件。';
+ $('guide').textContent=(z.heroMode==='auto'?'按 '+tierName(z)+' 的 SS 成长期望估算。':z.heroMode==='mine'?'仅使用已录入的英雄，装备属性仍按估算值。':'仅看装备时不区分英雄模型。')+'点击职业看分数，点击装备看来源或排除。';
 }
 function openDialog(title,html){
  $('modalTitle').textContent=title;$('modalBody').innerHTML=html;
  if(!$('modal').open)$('modal').showModal();
  $('modal').scrollTop=0;
+}
+const heroFmt=v=>(v/10000).toLocaleString('zh-CN',{maximumFractionDigits:2});
+function scoreParts(row){
+ return [['裸分',row.hero?row.hero.points:row.base],['圣迹',row.shrine],['日冕',row.sun],['装备',row.equipment]]
+  .map(([name,value])=>'<span>'+name+'<b>'+heroFmt(value)+'</b></span>').join('');
+}
+function showMonuments(){
+ const pr=monumentProgress(z);
+ const rewards=pr.sources.map(s=>{
+  const steps=s.thresholds.map(t=>'<span class="'+(t.earned?'earned':'')+'">'+(t.earned?'✓ ':'')+t.at+(s.key==='b'?'万':'')+(t.levels===60?' ×2':'')+'</span>').join('');
+  return '<tr><td>'+s.label+'</td><td class="sourceSteps">'+steps+'</td><td>+'+s.levels+'</td></tr>';
+ }).join('');
+ const rows=pr.roles.map((v,r)=>'<tr><td>'+ROLES[r]+'</td><td>'+heroFmt(v.shrine)+'</td><td>'+heroFmt(v.sun)+'</td><td>'+heroFmt(v.total)+'</td></tr>').join('');
+ openDialog('圣迹与日冕尖碑','<div class="solarDetails">'+
+  '<div class="solarStats"><span>日冕预估等级</span><strong>'+pr.level+' / 600</strong></div>'+
+  '<div class="solarMeter"><div style="width:'+pr.level/6+'%"></div></div>'+
+  '<p class="micro">图 26 可获得日冕蓝图。按已通关进度估算，图 26 通关前统一按 0 级。默认对应支线、日炎石奖励全部拿齐，且有足够的魂升级。</p>'+
+  '<h3>日炎石来源</h3><table><thead><tr><th>来源</th><th class="sourceSteps">进度档位</th><th>加级</th></tr></thead><tbody>'+rewards+'</tbody></table>'+
+  '<p class="micro">✓ 表示已计入。每档 +30 级，图 27、29 各 +60 级。遗迹 15 可提前领取，本站以通关为准。每 30 级各职业获得一轮属性。</p>'+
+  '<h3>每名英雄的加分</h3><table><thead><tr><th>职业</th><th>满级圣迹</th><th>日冕</th><th>合计</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p class="micro">六座职业圣迹统一按满级计算。剑魔使用战士的属性加成，单独按剑魔系数计分。点配队中的职业可查看各项属性。</p>'+
+  '<div class="buttons">'+wiki('圣迹')+wiki('日冕尖碑')+wiki('冒险系统解析')+'</div></div>');
+}
+function attributeBonus(r){
+ const pr=monumentProgress(z),v=pr.roles[r];
+ const rows=v.stats.map((n,i)=>'<tr><td>'+STATS[i]+'</td><td>'+n+'</td><td>'+v.sunStats[i]+'</td><td>'+WEIGHTS[r][i]/100+'</td><td>'+heroFmt((n+v.sunStats[i])*WEIGHTS[r][i]*100)+'</td></tr>').join('');
+ return '<h3>满级圣迹 · 日冕 '+pr.level+' 级</h3><table><thead><tr><th>属性</th><th>圣迹</th><th>日冕</th><th>系数</th><th>加分</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p class="micro">两项共加 '+heroFmt(v.total)+' 分，独立于英雄裸分和装备饱和度。'+(r===2?'剑魔沿用战士圣迹和日冕属性，力量、魔力的评分系数均为 1.37。':'')+'</p>';
+}
+function heroDetail(h,person,back){
+ const base=heroFmt(h.points);
+ let body=person?'<p class="heroTotal">个人得分 <b class="heroValue">'+fmt(person.score)+'</b></p>'+(z.heroMode==='gear'?'':'<div class="miniGrid">'+scoreParts(person)+'</div>'+attributeBonus(h.r)):'';
+ if(h.actual)body+='<p>使用你录入的酒馆裸分。这个数字已经包含模型成长和转职，不会重复计算。</p>';
+ else if(!h.model)body+='<p>当前仅比较装备。可在「职业与模型」切换到 SS 估算或录入自己的英雄。</p>';
+ else{
+  const weights=WEIGHTS[h.r].slice(0,7);
+  const tr=(label,arr)=>'<tr><td>'+label+'</td>'+arr.map(v=>'<td>'+Number(v.toFixed(2))+'</td>').join('')+'</tr>';
+  const additions=h.ups.map((v,i)=>tr(['至五星','月阶','日阶'][i],v)).join('');
+  body+='<h3>'+modelFull(h.model)+' → '+h.name+' · '+tierName({...z,level:back?.level||z.level})+'</h3>'+
+   '<p>参考裸分 <b>'+base+'</b>，含固定转职加成。下表按各项裸属性乘评分系数后合计。</p>'+
+   '<table><thead><tr><th>属性</th><th>初始</th><th>成长</th><th>转职</th><th>裸属性</th><th>系数</th></tr></thead><tbody>'+
+   weights.map((w,i)=>tr(STATS[i],[h.start[i],h.growth[i],h.promo[i],h.stats[i],w/100])).join('')+'</tbody></table>'+
+   '<p class="micro">成长按 '+h.steps+' 次升级的期望值计算。'+(h.factor>1?'日阶 10 级后，初始、成长和转职之和再乘 '+pretty(h.factor)+'。':'')+'表内显示值四舍五入，裸分按未舍入的属性加权求和后向下取整。</p>'+
+   '<h3>转职加成明细</h3><table><thead><tr><th>进阶</th><th>力</th><th>魔</th><th>技</th><th>速</th><th>体</th><th>甲</th><th>抗</th></tr></thead><tbody>'+additions+'</tbody></table>'+
+   '<p class="micro">'+wiki('SS升级攻略')+'　'+wiki('英雄和职业介绍')+'　'+wiki('冒险系统解析')+'</p>';
+ }
+ openDialog(h.name+(h.model||h.actual?' · '+modelFull(h.model):' · 得分明细'),'<div class="heroDetails">'+body+'<button id="heroBack" class="ghost">'+(back?'返回模型对比':'职业与模型')+'</button></div>');
+ $('heroBack').onclick=()=>heroSetup(back||{focusJob:h.name});
+}
+function heroSetup(previous){
+ const draft={...z,...previous},sun=z.m>=17;
+ const choices=[['auto','SS 估算'],['mine','我的英雄'],['gear','仅看装备']];
+ const options=(pairs,value)=>pairs.map(([k,label])=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+label+'</option>').join('');
+ const refs=heroReferences(draft),jobNames=new Set(refs.map(t=>t.name));
+ const labels=[...jobNames].map(name=>[name,name+(name==='岩浆法师'?'（火法）':'')]);
+ const pin=refs.find(h=>heroKey(h)===draft.pinned);
+ if(!jobNames.has(draft.focusJob))draft.focusJob=pin?.name||labels[0][0];
+ let rows=previous?.pendingRows||draft.roster.filter(([name])=>jobNames.has(name)).map(t=>t.slice());
+ if(!rows.length)rows=(z.m>=13?['剑魔','狂战神','黑骑士','岩浆法师']:[...jobNames].slice(0,4)).map(n=>[n,'','']);
+ openDialog('职业与模型','<div class="heroEditor">'+
+  '<div class="heroForm"><label>计分方式<select id="heroMode">'+options(choices,draft.heroMode)+'</select></label>'+
+  '<label id="levelLabel">参考等级<select id="heroLevel" '+(sun?'':'disabled')+'>'+options(sun?Array.from({length:150},(_,i)=>[150-i,'日阶 '+(150-i)+' 级']):[[draft.level,tierName(z)]],draft.level)+'</select></label></div>'+
+  '<div id="autoBox"><label for="refJob" class="micro">选择职业对比模型 · '+jobNames.size+' 个职业 / '+refs.length+' 种搭配</label>'+
+  '<select id="refJob">'+options(labels,draft.focusJob)+'</select>'+
+  '<div id="refList"></div><p class="modelHint" id="modelHint"></p>'+
+  '<p class="micro">点模型名查看属性明细。指定一名英雄上阵后，系统会为其搭配另外三人。只切换对比职业不影响排名。</p>'+
+  '<div class="modelPin" id="draftPin" hidden><span id="draftPinText"></span><button type="button" id="clearDraft">取消指定</button></div></div>'+
+  '<div id="mineBox"><p class="micro">每人选择职业、模型并填写酒馆裸分，至少 4 人。模型可留空，已包含在你的实测分数里。空白分数行不参与计算。</p><div id="rosterList"></div><button id="addHero" class="plain">'+icon('plus',15)+' 添加英雄</button></div>'+
+  '<p class="micro" id="gearBox">仅计算装备加分，不计英雄裸分、圣迹和日冕。剑魔独立计分，其他战士合并比较。</p>'+
+  '<div id="heroError" role="alert" hidden></div><div class="buttons heroActions"><span class="micro">设置只保存在本机</span><button class="primary" id="applyHero">应用并重算</button></div></div>');
+ function modelOptions(name,model){
+  return options([['','模型（选填）'],...refs.filter(h=>h.name===name).map(h=>[h.model,modelFull(h.model)])],model||'');
+ }
+ function refreshRows(){
+  $('rosterList').innerHTML=rows.map(([name,v,model],i)=>'<div class="heroInput"><select aria-label="英雄 '+(i+1)+' 职业" data-job="'+i+'">'+options(labels,name)+'</select><select aria-label="英雄 '+(i+1)+' 模型" data-model="'+i+'">'+modelOptions(name,model)+'</select><input inputmode="numeric" aria-label="英雄 '+(i+1)+' 裸分" placeholder="当前裸分" data-points="'+i+'" maxlength="5" value="'+String(v).replace(/[^0-9]/g,'')+'"><button aria-label="移除英雄 '+(i+1)+'" data-remove="'+i+'">'+icon('close',16)+'</button></div>').join('');
+ }
+ function update(){
+  draft.heroMode=$('heroMode').value;
+  draft.level=Number($('heroLevel').value);
+  const auto=draft.heroMode==='auto';
+  $('levelLabel').hidden=$('autoBox').hidden=!auto;
+  $('mineBox').hidden=draft.heroMode!=='mine';$('gearBox').hidden=draft.heroMode!=='gear';
+  $('heroError').hidden=true;
+  if(auto){
+   draft.focusJob=$('refJob').value;
+   const all=heroReferences(draft),list=all.filter(h=>h.name===draft.focusJob);
+   const selected=all.find(h=>heroKey(h)===draft.pinned);
+   $('draftPin').hidden=!selected;
+   $('draftPinText').textContent=selected?'已指定 '+selected.name+' · '+modelLabel(selected.model):'';
+   const mainStat=[3,6].includes(list[0].r)?1:0;
+   $('refList').innerHTML='<table><thead><tr><th>模型 / 明细</th><th>'+STATS[mainStat]+'</th><th>技巧</th><th>裸分</th><th>上阵</th></tr></thead><tbody>'+
+    list.map((h,i)=>{
+     const on=heroKey(h)===draft.pinned,alias=modelLabel(h.model);
+     return '<tr class="'+(on?'chosen':'')+'"><td><button data-ref="'+i+'">'+alias+(alias===h.model?'':'<small>'+h.model+'</small>')+'</button></td><td>'+Math.round(h.stats[mainStat])+'</td><td>'+Math.round(h.stats[2])+'</td><td>'+heroFmt(h.points)+'</td><td><button aria-label="'+(on?'取消指定':'指定')+h.name+' · '+alias+'" aria-pressed="'+on+'" data-pick="'+i+'">'+(on?'取消':'指定')+'</button></td></tr>';
+    }).join('')+'</tbody></table>';
+   $('modelHint').innerHTML=draft.focusJob==='幻境先知'?'主减速的幻境看重技巧，'+wiki('SS潜力英雄的转职推荐与评价标准','Wiki 推荐鹿角')+'。冒险排名综合七项裸属性。':'按冒险裸分从高到低排列，实际成长会有差异。';
+   $('refList').onclick=e=>{
+    const b=e.target.closest('[data-ref]'),pick=e.target.closest('[data-pick]');
+    if(b)heroDetail(list[+b.dataset.ref],null,{...draft,pendingRows:rows});
+    if(pick){
+     const key=heroKey(list[+pick.dataset.pick]);
+     draft.pinned=draft.pinned===key?null:key;
+     update();
+    }
+   };
+  }
+ }
+ $('clearDraft').onclick=()=>{draft.pinned=null;update()};
+ $('heroMode').onchange=$('heroLevel').onchange=$('refJob').onchange=update;
+ $('rosterList').onchange=e=>{
+  const {job,model}=e.target.dataset;
+  if(job!=null){
+   const row=rows[+job];row[0]=e.target.value;
+   if(!refs.some(h=>h.name===row[0]&&h.model===row[2]))row[2]='';
+   e.target.parentElement.querySelector('[data-model]').innerHTML=modelOptions(row[0],row[2]);
+  }
+  if(model!=null)rows[+model][2]=e.target.value;
+ };
+ $('rosterList').oninput=e=>{
+  if(e.target.dataset.points!=null){
+   const v=e.target.value.normalize('NFKC').replace(/[,，\s]/g,'');
+   e.target.value=rows[+e.target.dataset.points][1]=v.replace(/\D/g,'');
+  }
+ };
+ $('rosterList').onclick=e=>{const b=e.target.closest('[data-remove]');if(b){rows.splice(+b.dataset.remove,1);refreshRows()}};
+ $('addHero').onclick=()=>{rows.push([refs[0].name,'']);refreshRows();$('rosterList').lastElementChild.querySelector('input').focus()};
+ $('applyHero').onclick=()=>{
+  if(draft.heroMode==='mine'){
+   const filled=rows.filter(([,n])=>n!=='').map(([name,n,model])=>[name,Number(n),model||'']);
+   if(filled.length<4||filled.some(([,n])=>!Number.isInteger(n)||n<1||n>99999)){
+    $('heroError').textContent='请填写至少 4 名英雄的当前裸分，每人填 1 至 99999 的整数。';$('heroError').hidden=false;return;
+   }
+   draft.roster=[...draft.roster.filter(([n])=>!jobNames.has(n)),...filled];
+  }
+  z={...z,level:draft.level,heroMode:draft.heroMode,roster:draft.roster,pinned:draft.pinned};
+  $('modal').close();calc();
+ };
+ refreshRows();update();
+}
+const SUPPORT_IMAGE='';
+function showSupport(){
+ const code=SUPPORT_IMAGE;
+ openDialog('微信打赏',`<div class="support-card">
+   <p>感谢城主的支持，祝你锻造出极品！</p>
+   <img id="supportCode" width="466" height="457" alt="冒险配队助手作者的微信收款码" hidden>
+   <small id="supportHint" role="status">收款码加载中…</small>
+   <a id="supportSave" href="${code}" download="冒险配队助手-微信收款码.png" hidden>${icon('download',16)}保存收款码</a>
+ </div>`);
+ const image=$('supportCode'),hint=$('supportHint'),save=$('supportSave');
+ image.onload=()=>{
+  image.hidden=false;save.hidden=false;
+  hint.textContent='用微信扫一扫，或长按保存后从相册识别。';
+ };
+ image.onerror=()=>{hint.textContent='收款码暂时无法加载，请稍后再试。'};
+ image.src=code;
 }
 function showRandom(){
  const entries=pool(z).filter(d=>d[7]);
@@ -1242,19 +1719,25 @@ function manage(){
  $('save').onclick=()=>{z.ban=Array.from(blocked);$('modal').close();calc()};refresh()
 }
 function help(){
- openDialog('评分说明','<h3>怎么看前五名</h3><p>每支队伍有 4 人。普通战士、剑魔、野蛮人、法师、刺客、枪手和圣职共 7 种选择，最多比较 210 种职业组合。每个组合只列分数最高的一套，同职业换位不重复上榜。排名旁的负数表示与第 1 名相差的装备分。</p>'+
+ openDialog('评分说明','<h3>怎么看前五名</h3><p>预估总分 = 4 人裸分 ＋ 圣迹加分 ＋ 日冕加分 ＋ 16 件装备的加分。负数表示与第 1 名的分差。</p>'+
+ '<p>「不同阵容」按战士、剑魔、野蛮人、法师、刺客、枪手、圣职 7 个评分组区分，最多 210 种组合。每种组合只列最佳方案。「按模型细分」会为不同转职或不同模型单独排名。同一队换站位不会重复上榜。</p>'+
+ '<h3>圣迹和日冕</h3><p>SS 估算和我的英雄均按六座职业圣迹满级计算，包括早期进度。日冕从通关图 26 起按四项进度可获的日炎石估算，最高 600 级。点击进度栏的「圣迹满级」可核对来源。两者按各职业属性系数单独加分，不计入裸分。仅看装备时全部排除。</p>'+
+ '<h3>英雄裸分</h3><p>默认按 SS 估算。图 13 前按五星 60 级，通关图 13 后按月阶 100 级，通关图 17 后按日阶 150 级，可在「职业与模型」修改日阶等级。这是统一的参考等级，实际等级受酒馆和培养进度影响。</p>'+
+ '<p>按 33 种模型的典型初始属性、每级加点期望和 29 条转职路线的固定加成计算。月阶和日阶各有 162 种合法搭配。日阶 10 级后每级增加日阶 10 级属性的 0.5%。SS 估算可重复用同职业、同模型，分数会与实际酒馆成长有差异。点「职业与模型」可以指定一名英雄再重算。</p>'+
+ '<p>选「我的英雄」可直接输入酒馆裸分，已含转职和等级，系统不会再次叠加。选「仅看装备」可回到原有排名。</p>'+
  '<h3>怎么填进度</h3><p>输入已经完成的地图、战测、裂隙、遗迹。尚未解锁的项目填 0。战测以万为单位，也可以输入 ZZZ+、3700 万或 1.2 亿，加减按钮会跳到相邻奖励档位。B+ 以下不计战测奖励。</p>'+
  '<h3>怎么取属性值</h3><p>按 120 锻计算。每条浮动属性取下限 ＋（上限 − 下限）× 90%，包括自制符文和随机词条，固定数值保持不变。属性乘以职业权重后加总，显示时保留两位小数。</p>'+
- '<p>只算装备贡献，不含人物基础分、圣迹、魔石、域之环、战利品、辉印和战斗特效。点击装备可查看详细权重。</p>'+
- '<h3>装备可用范围</h3><p>图 17 通关起按 4 名日阶英雄、每人最多 2 件红装计算。更早按每人 1 件红装估算。未录入所有低阶装备，早期可能凑不齐 5 支队伍。职业下的具体转职任选，普通战士不含剑魔。</p>'+
+ '<p>不额外计算魔石、域之环、战利品、晶络、辉印、界域契约和战斗特效。点击职业查看各项得分，点击装备查看加分。</p>'+
+ '<h3>装备可用范围</h3><p>图 17 通关起按每人最多 2 件红装计算。更早按每人 1 件红装估算。未录入所有低阶装备，早期可能凑不齐 5 支队伍。</p>'+
  '<p>以 Wiki 公开数据为基础，收录 '+DB.length+' 条金装、红装记录。默认具备进度内支线、副本及各路线奖励，部分升级装备按已合成处理。攻略进度不能保证实际持有，缺件请点选排除。非自制装备按每种 1 件估算，自制只收录可指定属性的进阶蓝图，同品质符文按两枚叠加。</p>'+
  '<p>肇始之心、亘古之冠、龙纹包、自然守则等含随机词条的装备，按职业选取权重较高的属性，再按上述规则算出整件分数，最后乘以 70%。同组随机属性不重复，允许与固定属性或另一组重叠。70% 是估算系数，不代表出货概率。页面设定只在本机保存。</p>'+
- '<h3>数据来源</h3><p>'+['冒险系统解析','装备','战力测试','蓝图★','符文★','Wiki测试服-装备数据'].map(x=>wiki(x)).join('　')+'</p><p class="micro">非官方工具 · 数据快照 2026 年 12 月 · 不会自动更新</p>')
+ '<h3>数据来源</h3><p>'+['SS升级攻略','英雄和职业介绍','冒险系统解析','圣迹','日冕尖碑','装备','战力测试','蓝图★','符文★','Wiki测试服-装备数据'].map(x=>wiki(x)).join('　')+'</p><p class="micro">非官方工具 · 数据快照 2026 年 12 月 · 不会自动更新</p>')
 }
 async function copyPlan(){
  const p=ranking[pick];if(!p)return;
- const msg=['地下城堡2 · 冒险配队 第'+(pick+1)+'名','图'+z.m+' / 战测'+z.b+'万 / 裂隙'+z.c+' / 遗迹'+z.y,'120锻 · 饱和度'+SATURATION+'% · 随机装备另乘70% · 装备加分 '+fmt(p.score),
- ...p.team.map((x,i)=>roleName(p.team,i)+'（'+fmt(x.score)+'） '+x.gear.map(g=>g.d[0]+(g.d[7]?'〔70%〕':'')+(g.rune?'〔'+g.rune.name+'×2〕':'')).join(' / '))].join('\n');
+ const msg=['地下城堡2 · 冒险配队 第'+(pick+1)+'名','图'+z.m+' / 战测'+z.b+'万 / 裂隙'+z.c+' / 遗迹'+z.y,'120锻 · 饱和度'+SATURATION+'% · 随机装备另乘70%',
+ z.heroMode==='gear'?'装备加分 '+fmt(p.score):modeName(z)+(z.heroMode==='auto'?' · '+tierName(z):'')+' · 预估总分 '+fmt(p.score)+'\n裸分 '+heroFmt(p.base)+' ＋ 满级圣迹 '+heroFmt(p.shrine)+' ＋ 日冕（预估 '+monumentProgress(z).level+' 级）'+heroFmt(p.sun)+' ＋ 装备 '+fmt(p.equipment),
+ ...p.team.map((x,i)=>roleName(p.team,i)+(z.heroMode==='gear'?'':' · '+modelFull(x.hero.model))+'（'+fmt(x.score)+(x.hero.points?'，裸分 '+heroFmt(x.hero.points):'')+'） '+x.gear.map(g=>g.d[0]+(g.d[7]?'〔70%〕':'')+(g.rune?'〔'+g.rune.name+'×2〕':'')).join(' / '))].join('\n');
  try{await navigator.clipboard.writeText(msg);toast('已复制第 '+(pick+1)+' 名的配装')}
  catch{openDialog('复制配装','<p>可全选下方文字复制。</p><textarea id="clipboard" rows="10" readonly></textarea>');$('clipboard').value=msg;$('clipboard').select()}
 }
@@ -1264,10 +1747,17 @@ $('ranks').onclick=e=>{
  select(+b.dataset.row);
  if(matchMedia('(max-width:880px)').matches)$('details').scrollIntoView({behavior:'auto',block:'start'});
 };
-$('loadout').onclick=e=>{const b=e.target.closest('[data-gear]');if(b)showGear(...b.dataset.gear.split('-').map(Number))};
+$('loadout').onclick=e=>{const b=e.target.closest('[data-gear]');if(b){showGear(...b.dataset.gear.split('-').map(Number));return}const t=e.target.closest('[data-person]');if(t){const person=ranking[pick].team[+t.dataset.person];heroDetail(person.hero,person)}};
+$('heroSetup').onclick=()=>heroSetup();
+$('groupRanks').onclick=()=>{z.rankMode='groups';calc()};
+$('modelRanks').onclick=()=>{z.rankMode='models';calc()};
+$('removePin').onclick=()=>{z.pinned=null;calc()};
+$('progressInfo').onclick=showMonuments;
 $('craft').onchange=calc;$('manage').onclick=manage;$('help').onclick=help;
+$('support').hidden=!SUPPORT_IMAGE;
+if(SUPPORT_IMAGE)$('support').onclick=showSupport;
 $('copy').onclick=copyPlan;$('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('modal').close()}};
-$('reset').onclick=()=>{z={...DEFAULT,ban:[]};setFields();calc();toast('已恢复默认进度和配装设置')};
+$('reset').onclick=()=>{z={...DEFAULT,ban:[],roster:z.roster};setFields();calc();toast('已恢复默认进度和设置，保留实测英雄记录')};
 calc();
 </script></body></html>
